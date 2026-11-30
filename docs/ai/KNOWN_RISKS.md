@@ -1,97 +1,64 @@
 # ⚠️ Known Risks and Required Proof
 
-## Reduced risk — FactsPack silently dropped distinct records (PR #509, draft, not merged)
+## 2026-11-30 — PR #509 candidate: conservative exact-record key
 
-Base `main@1a7141c6d3a6363ceda856f855d1e5e92ae1924e`. `FactsPackBuilder._dedup_semantic`
-removed a record when its whitespace-token overlap with another exceeded 0.7, keeping the
-higher confidence. It is always on for every route that calls `pipeline.run`: `/query`,
-`/chat` and `/chat/stream` (`server.py` 2126, 1460, 1715). Records differing only by
-negation, condition, identifier (`L1`/`L2`), status, number or argument order were dropped
-before the LLM prompt, without an `excluded_facts` entry. Same text under different
-`fact_id`s lost separate provenance. The branch replaces it with
-`_dedup_exact_record_repeats`: only the same real `fact_id` with an identical record
-payload collapses (the first copy is kept, with the highest `retrieval_score`). The payload is
-every `PackedFact` field except `retrieval_score` (claim, epistemic_state, source, confidence,
-`context_applicability`, `causal_summary`, `living_context`); dict values are compared
-independent of key order, and a value that is not JSON-serializable never raises. An external
-review found that the first version ignored the last three fields, so two copies that differed
-only in enrichment collapsed and one copy's context was lost; today the production caller does
-not pass these fields, so this was an API-level defect. A test fails if a field is added to
-`PackedFact` without being covered by the key.
+The prior JSON/repr key can coerce tuple/list and numeric/string mapping keys to the same representation, or compare unrelated custom objects by repr; mixed key types and cyclic values may raise. The proposed key uses bounded type-preserving plain-value encoding, refuses unsupported values, and preserves both records when identity is uncertain. This is a branch candidate, not an accepted main fix. Fresh hosted CI and independent review are required. No claim-level support, admission, erasure or runtime authority changes.
 
-Tests (fail on base, pass on the branch):
-`tests/test_facts_pack_distinct_records_preserved.py`,
-`tests/test_query_prompt_preserves_distinct_facts.py` (fake provider at
-`core.llm_router.chat_complete`; checks the provider-bound system prompt and the
-`sanitize_remote_system_prompt` output). Mutation check: dropping any one of fact_id,
-claim, source, confidence or epistemic_state from the key, dropping the empty-id guard, or
-keeping the last copy instead of the highest score each fails a test.
+## 2026-11-27 — Draft: notebook GET no longer runs background analysis (not in main)
 
-Remaining limits:
-- Prompt growth is bounded by the retrieval `k`: 3 by default, up to 6 with the budget planner.
-- `core/pipeline.py::build_facts_pack` keys its metadata/modality/canonical lookups by
-  `fact_id`. Two records with one `fact_id` but different payload would share them.
-  Latent: canonical payloads come from `get_fact`, so one id gives one payload.
-- Prompt serialization still omits `fact_id` and `epistemic_state` by the PR #453 contract
-  (`tests/test_prompt_epistemic_boundary.py`). Whether to add them is an open policy
-  decision, not a bug fix.
-- Other context paths still trim silently (`core/llm_stream.py` history `[-20:]`,
-  `core/console_memory.py` caps). `WorkingMemoryGate`/`ContextPack` remain shadow-only.
+Base: `main@a83ed9ffba151a93732a5eb6e354e42e23e15b30`. In that main commit, `GET /agent/notebook` called `SleepTimeWorker.get_notebook()`, which ran `think()` and could persist new model proposals, gaps, synthesis and a version increment on an ordinary read. This violates the read/write separation even though accepted goals still require a signed decision.
 
-## Reduced risk — Observer folded a failed check into a clean verdict (PR #509, draft, not merged)
+The draft changes `get_notebook()` to read the latest persisted notebook without saving, returning a coherent frozen snapshot and generating only a non-durable suggested next step from that snapshot. `think()` remains callable on the separate background path; `POST /agent/episode` and signed `accept_goal` retain their existing write behavior. If a separate process accepts a goal during the GET's LLM call, that GET consistently presents its earlier snapshot; the following GET reads the new state. Regression tests inspect SQLite before/after, reject implicit analysis on GET, test blocked writes and concurrent owner decisions.
 
-`core/observer.py::observe` turned a check exception into `res = None`, so a broken check
-looked like `allow` / `clean`. On the branch a raised check adds flag `check_unavailable`
-(decision at least `warn`) and `details["unavailable_checks"]` = check name + exception
-type. Exception text is not included. Tests: `tests/test_observer_check_unavailable.py`
-(each of the four checks, all at once, audit chain, clean verdict).
+Status: **DRAFT PATCH — NOT MERGED, NOT ACTIVATED**; fresh exact-head CI is required. This is a read-side containment, not proof of end-to-end authorization or Canon semantics. Documentation impact: `GITHUB_AND_NOTION`.
 
-Reality status: default off in code (`enable_observer: False`), but
-`docker-compose.prod.yml:100` sets `ENABLE_OBSERVER=1`, so in that profile `/query`
-responses carry the `observer` block. Only `/query` calls it (`server.py:2288`). Observer
-stays passive: it does not change the delivered answer. The prod compose file is a profile,
-not an authorized deployment (see the P0 operator-GO risk).
+## 2026-11-27 — SleepTimeWorker accepted-goal protection (merged in main via #539)
 
-Consumer contract and limits:
-- The decision for an unavailable check is a flat `warn`, also for `no_admissible_evidence`,
-  whose normal failing outcome is `reject`. A future gate must key on `check_unavailable` in
-  `flags` (or `not is_clean`), not on `decision == reject`, or it fails open.
-- The audit event records the flags but not `details`, so it cannot say which check was down.
-- A failed check can leave its partial `details` entry in place. Latent: each current check
-  writes `details` as its last fallible step.
+`SleepTimeWorker.think()` used to ask the LLM for the "main goal", overwrite `ResearchNotebook.current_goal`, rewrite the `CoreMemoryBlocks` slot `current_goals` and save to SQLite without an owner decision. A background result could also overwrite a fresher state written by another process.
 
-## Open risk — LLM answers are not checked claim-by-claim against evidence
+Now:
+- **One authority.** The accepted goal is the notebook row in `NotebookStore`. The `current_goals` block is a derived projection written after the notebook commit and re-aligned on start, think and accept; if that second write fails or the process dies between the writes, the decision stands and `SleepTimeWorker.system_context()` reads the goal from the notebook, not from the projection.
+- **Proposal vs decision.** The model's output is only `proposed_goal` with a `proposed_goal_id`. `current_goal` changes only through `SleepTimeWorker.accept_goal(OwnerGoalDecision)`. The decision is HMAC-SHA256-signed (the same primitive and `key_id` pattern as Reader Core operator decisions) and bound to the project, the goal revision and — for accepting a proposal — the exact `proposal_id`. The signature, expiry, project and key are re-checked after the worker lock is acquired and on every write retry, so a decision that expires or whose key is revoked while waiting is refused. A worker built without an `OwnerGoalAuthority` cannot accept goals at all. The server does not pass one, so the path is unavailable in production until the owner wires it.
+- **No stale overwrite.** Every notebook write (`update_from_episode`, `think`, `accept_goal`) reads the stored state and writes by version compare; concurrent decisions on one revision have one winner. A background result is applied only if its basis still holds: the goal framing is unchanged and the facts/questions it was computed from still exist. Otherwise the proposal, gaps and synthesis are dropped; new facts arriving meanwhile do not invalidate it.
+- **`mutation_gate`** on `NotebookStore.save`, `compare_and_save` and `CoreMemoryBlocks.update`.
+- **Read isolation.** `get_system_context(project_id)` / `all_as_dict(project_id)` show a project only its own goal slot (`current_goals:<project_id>`); the default project sees `current_goals`.
+- **Legacy goals.** A goal without an owner decision (`goal_revision=0`, no `goal_decided_by`) is `UNCONFIRMED_LEGACY`: stored data is untouched, the prompt context labels it as unconfirmed, the `current_goals` block is aligned to the same unconfirmed label (never an "accepted" goal), the block text it replaces is kept in the notebook row (`goal_projection_archive`, append-only, not duplicated on retries), and the owner can confirm it with a signed `set_goal`. The same alignment resets a stale block when the project has no goal (`NONE`).
 
-- `core/output_faithfulness.py` uses word-set overlap with tokens of 3+ characters. It
-  scores negation, `L1`↔`L2`, `7`↔`30` days, `принято`↔`отменено` and a dropped condition
-  as fully grounded (1.0). Its docstring says TF-IDF; the code is plain overlap.
-- Where it runs:
-  - On the pipeline template answer, as `result["faithfulness"]` after `ResponseGuardian`
-    (`core/pipeline.py`). `QueryResponse` has no such field, so no production route returns it.
-  - Through Observer on the `/query` LLM answer (`core/observer.py:80`) when
-    `ENABLE_OBSERVER=1` (set in `docker-compose.prod.yml`), independent of
-    `ENABLE_OUTPUT_FAITHFULNESS`. Observer flags only when the overlap score is below 0.30,
-    so a contradicting answer is reported clean. On a Validated fact "Руслан одобрил
-    миграцию на PostgreSQL", the answers "Руслан не одобрил миграцию на PostgreSQL." and
-    "Миграцию на PostgreSQL отклонили." both give `allow` / `clean` (score 1.0).
-- `/chat`, `/chat/stream` and `/query/roles` have neither this checker nor Observer.
-- `ResponseGuardian` does not compare claims with evidence.
-- A claim-level support check is a separate proposed change: shadow-first, with distinct
-  `CHECK_UNAVAILABLE` and `INSUFFICIENT_EVIDENCE`, and never `SUPPORTED` merely because no
-  contradiction was found.
+Covered by `tests/test_sleep_worker_goal_authority.py` (SQLite rows) and `tests/test_sleep_worker_cross_process.py` (separate processes, file SQLite, concurrent writers, a process dying between the two writes).
 
-## Latent risk — embedding writers can republish an erased fact if wired as-is (writers unwired)
+Remaining, not closed here:
+- **No owner-facing entry point and no issuing tool.** Signing decisions needs code run by whoever holds the key; there is no HTTP/MCP route or CLI. Deliberately not added.
+- **The key is symmetric.** The worker holds the verifying secret, so code in the same process could also sign; the protection is against callers without the key (LLM output, background analysis, other routes), not against a compromised process. A signed decision is a bearer token for 5 minutes until used or until the goal revision changes.
+- **`decided_by` is a signed label**, not an authenticated session; key revocation is by `OwnerGoalAuthority.revoked_key_ids` or the policy gate.
+- **Legacy goals still reach the model as context** (labelled unconfirmed) and `_reassess_goal` / `suggest_next_step` still see `current_goal` text, confirmed or not.
+- **Other shared blocks** (`user_profile`, `agent_persona`) remain global across projects; only the goal slot is scoped. Raw `CoreMemoryBlocks.get` / `blocks` are unfiltered; `system_context()` is the isolated reader.
+- **The server still uses one worker, one `project_id` and no session key**; `/agent/episode` calls from different sessions share one notebook.
+- **`SLEEP_WORKER_ENABLED` defaults are unchanged**; in main as of `a83ed9f`, `GET /agent/notebook` still runs `think()` (persisting analysis fields, not the goal). The draft read-only GET patch above targets that separate issue.
+- **SQLite on one host only.** Cross-process behaviour is tested on a local filesystem; network filesystems and write contention beyond the default 5 s busy timeout are not covered.
+- **Separate pre-existing defect, not changed:** `_detect_gaps` counts a question as answered by its own source episode, so "question without an answer" gaps are rarely produced.
 
-`EmbeddingProjectionStore.rebuild` (`core/embedding_projection.py`) and
-`EmbeddingStore.store` / `store_batch` (`core/embedding_store.py`, unconditional
-`INSERT OR REPLACE`) write caller-prepared vectors without re-checking erasure in the same
-transaction. `ErasureCoordinator` generations detect residual data after the fact; they do
-not prevent the write. No non-test caller of these writers exists today, and
-`docs/ai/PHASE3A_EMBEDDING_SPACE_IDENTITY.md` marks the projection contract `UNWIRED`, so no
-production path currently exposes it. Before any writer is wired it needs an atomic
-conditional write: a revision/tombstone check and the publish in one transaction. A late
-task must not resurrect an erased record, and that must stay distinct from a new,
-explicitly admitted input.
+## 2026-11-16 — Audit remediation: runtime data preservation and interface contracts (draft branch, not merged)
+
+Audit A02/A05/A06/A07/A08/A09/A10/A11/A12/A13/A14/A15/A16/A17/A21/A22/A25 and C12: localhost-only dev port; PATCH/idempotency CORS; edge insertion preserves node properties; EventBus has an owned background consumer with inline fallback when absent; SleepTimeWorker start/stop owns all tasks and coalesces bursts; memory blocks read committed snapshots; archive recursion uses context-local depth and preserves complete child text; real MHI fields and DI/store/causal ownership are reconciled; embedding connections close on failure and failed commits report zero; graph loading/cycle search is bounded and failures explicit; roles apply supplied domain/mode through the existing policy owner; branch retrieval uses bounded policy results and reports degradation; facade session bridges use real APIs. Graph domain filtering remains explicitly unsupported rather than silently ignored. This branch is stacked on PR #523; no feature flag is activated.
+
+Base: `main@485c4b0906ec35829ff7231c6276bf7d817f096f`. Implemented and tested in this branch; not merged, deployment not enabled or observed. No production authorization or new canonical owner is introduced.
+
+Focused runtime regressions: **95 passed**; earlier component suite: **104 passed, 5 skipped**. Additional bounded-cycle oracle test and full suite/coverage are running. Ruff core/changed server/tests and mypy core passed. Existing optional parser skips remain explicit. Operational limits: EventBus is volatile process-local delivery, not a durable outbox; mutable injected objects remain caller-owned; GraphLab truncation/budget exhaustion is not proof of no path/cycle.
+
+Decision history synchronized to the Notion record **Titan audit remediation — 2026-11-16 — draft implementation** (internal reference `41aac84d-0547-81b0-955a-d32cb01f6a7a`). Exact commit and PR evidence will be appended there. Fresh exact-head CI remains required; local tests are not CI or deployment evidence.
+
+
+## 2026-11-16 — Audit remediation: canonical admission and evidence integrity (draft branch, not merged)
+
+Both single and batch writes resolve claim/origin before the mandatory gate, reject classification failure and invalid explicit types, and preserve structured durable-write results. BM25 retains matching nonpositive scores without admitting nonmatching documents. The main query path requires FactsPack policy and returns bounded insufficiency when unavailable. Consolidation no longer manufactures confidence from lexical repetition. Explicit invalid promotion modes are rejected before durable reads/writes. This narrows audit A01/C05/C06/C07/C09; semantic support and distinct-record dedup remain separate open PRs.
+
+Base: `main@485c4b0906ec35829ff7231c6276bf7d817f096f`. Implemented and tested in this branch; not merged, deployment not enabled or observed. No production authorization or new canonical owner is introduced.
+
+Focused regression suite: **110 passed** (new regressions plus pipeline, model-free core and consolidation contracts). Earlier full suite with admission/BM25: **4962 passed, 17 skipped, 1 xfailed**; that earlier run does not cover the later FactsPack/consolidation/mode changes. Ruff core and changed tests, mypy (356 core sources), branding, hygiene and project-state checks passed.
+
+Decision history synchronized to the Notion record **Titan audit remediation — 2026-11-16 — draft implementation** (internal reference `41aac84d-0547-81b0-955a-d32cb01f6a7a`). Exact commit and PR evidence will be appended there. Fresh exact-head CI remains required; local tests are not CI or deployment evidence.
+
+
 ## Reduced risk — records in the LLM prompt cannot be referenced (opt-in evidence labels; draft PR, not merged)
 
 Until now the `/query` prompt carries record text only. Internal `fact_id` and epistemic fields are kept out of it on purpose (PR #453, `tests/test_prompt_epistemic_boundary.py`), so an answer cannot point at a record and nothing can check what an answer relied on.
@@ -640,3 +607,97 @@ which that focused repair does not claim to close:
 - An explicit retry is a fresh unconditional UPSERT, with no expected-version/CAS or idempotency token. Retrying an older candidate after another writer succeeds can overwrite that newer value. Failure rollback does not imply freshness-safe retry.
 
 Real SQLite writer contention (`SQLITE_BUSY`) and a deferred foreign-key failure at `commit()` preserved the prior content, timestamps and context, with successful retry after removal of the injected fault. The existing synthetic commit test raises before the real commit. Neither those probes nor this patch certify commit-then-error ambiguity, power-loss behavior, arbitrary external schema changes, or actual live-model delivery of `get_system_context()`.
+
+
+## Reduced risk — FactsPack silently dropped distinct records (PR #509, draft, not merged)
+
+Base `main@1a7141c6d3a6363ceda856f855d1e5e92ae1924e`. `FactsPackBuilder._dedup_semantic`
+removed a record when its whitespace-token overlap with another exceeded 0.7, keeping the
+higher confidence. It is always on for every route that calls `pipeline.run`: `/query`,
+`/chat` and `/chat/stream` (`server.py` 2126, 1460, 1715). Records differing only by
+negation, condition, identifier (`L1`/`L2`), status, number or argument order were dropped
+before the LLM prompt, without an `excluded_facts` entry. Same text under different
+`fact_id`s lost separate provenance. The branch replaces it with
+`_dedup_exact_record_repeats`: only the same real `fact_id` with an identical record
+payload collapses (the first copy is kept, with the highest `retrieval_score`). The payload is
+every `PackedFact` field except `retrieval_score` (claim, epistemic_state, source, confidence,
+`context_applicability`, `causal_summary`, `living_context`); dict values are compared
+independent of key order for supported plain values; unsupported or over-budget values do not collapse (2026-11-30 candidate hardening). An external
+review found that the first version ignored the last three fields, so two copies that differed
+only in enrichment collapsed and one copy's context was lost; today the production caller does
+not pass these fields, so this was an API-level defect. A test fails if a field is added to
+`PackedFact` without being covered by the key.
+
+Tests (fail on base, pass on the branch):
+`tests/test_facts_pack_distinct_records_preserved.py`,
+`tests/test_query_prompt_preserves_distinct_facts.py` (fake provider at
+`core.llm_router.chat_complete`; checks the provider-bound system prompt and the
+`sanitize_remote_system_prompt` output). Mutation check: dropping any one of fact_id,
+claim, source, confidence or epistemic_state from the key, dropping the empty-id guard, or
+keeping the last copy instead of the highest score each fails a test.
+
+Remaining limits:
+- Prompt growth is bounded by the retrieval `k`: 3 by default, up to 6 with the budget planner.
+- `core/pipeline.py::build_facts_pack` keys its metadata/modality/canonical lookups by
+  `fact_id`. Two records with one `fact_id` but different payload would share them.
+  Latent: canonical payloads come from `get_fact`, so one id gives one payload.
+- Prompt serialization still omits `fact_id` and `epistemic_state` by the PR #453 contract
+  (`tests/test_prompt_epistemic_boundary.py`). Whether to add them is an open policy
+  decision, not a bug fix.
+- Other context paths still trim silently (`core/llm_stream.py` history `[-20:]`,
+  `core/console_memory.py` caps). `WorkingMemoryGate`/`ContextPack` remain shadow-only.
+
+## Reduced risk — Observer folded a failed check into a clean verdict (PR #509, draft, not merged)
+
+`core/observer.py::observe` turned a check exception into `res = None`, so a broken check
+looked like `allow` / `clean`. On the branch a raised check adds flag `check_unavailable`
+(decision at least `warn`) and `details["unavailable_checks"]` = check name + exception
+type. Exception text is not included. Tests: `tests/test_observer_check_unavailable.py`
+(each of the four checks, all at once, audit chain, clean verdict).
+
+Reality status: default off in code (`enable_observer: False`), but
+`docker-compose.prod.yml:100` sets `ENABLE_OBSERVER=1`, so in that profile `/query`
+responses carry the `observer` block. Only `/query` calls it (`server.py:2288`). Observer
+stays passive: it does not change the delivered answer. The prod compose file is a profile,
+not an authorized deployment (see the P0 operator-GO risk).
+
+Consumer contract and limits:
+- The decision for an unavailable check is a flat `warn`, also for `no_admissible_evidence`,
+  whose normal failing outcome is `reject`. A future gate must key on `check_unavailable` in
+  `flags` (or `not is_clean`), not on `decision == reject`, or it fails open.
+- The audit event records the flags but not `details`, so it cannot say which check was down.
+- A failed check can leave its partial `details` entry in place. Latent: each current check
+  writes `details` as its last fallible step.
+
+## Open risk — LLM answers are not checked claim-by-claim against evidence
+
+- `core/output_faithfulness.py` uses word-set overlap with tokens of 3+ characters. It
+  scores negation, `L1`↔`L2`, `7`↔`30` days, `принято`↔`отменено` and a dropped condition
+  as fully grounded (1.0). Its docstring says TF-IDF; the code is plain overlap.
+- Where it runs:
+  - On the pipeline template answer, as `result["faithfulness"]` after `ResponseGuardian`
+    (`core/pipeline.py`). `QueryResponse` has no such field, so no production route returns it.
+  - Through Observer on the `/query` LLM answer (`core/observer.py:80`) when
+    `ENABLE_OBSERVER=1` (set in `docker-compose.prod.yml`), independent of
+    `ENABLE_OUTPUT_FAITHFULNESS`. Observer flags only when the overlap score is below 0.30,
+    so a contradicting answer is reported clean. On a Validated fact "Руслан одобрил
+    миграцию на PostgreSQL", the answers "Руслан не одобрил миграцию на PostgreSQL." and
+    "Миграцию на PostgreSQL отклонили." both give `allow` / `clean` (score 1.0).
+- `/chat`, `/chat/stream` and `/query/roles` have neither this checker nor Observer.
+- `ResponseGuardian` does not compare claims with evidence.
+- A claim-level support check is a separate proposed change: shadow-first, with distinct
+  `CHECK_UNAVAILABLE` and `INSUFFICIENT_EVIDENCE`, and never `SUPPORTED` merely because no
+  contradiction was found.
+
+## Latent risk — embedding writers can republish an erased fact if wired as-is (writers unwired)
+
+`EmbeddingProjectionStore.rebuild` (`core/embedding_projection.py`) and
+`EmbeddingStore.store` / `store_batch` (`core/embedding_store.py`, unconditional
+`INSERT OR REPLACE`) write caller-prepared vectors without re-checking erasure in the same
+transaction. `ErasureCoordinator` generations detect residual data after the fact; they do
+not prevent the write. No non-test caller of these writers exists today, and
+`docs/ai/PHASE3A_EMBEDDING_SPACE_IDENTITY.md` marks the projection contract `UNWIRED`, so no
+production path currently exposes it. Before any writer is wired it needs an atomic
+conditional write: a revision/tombstone check and the publish in one transaction. A late
+task must not resurrect an erased record, and that must stay distinct from a new,
+explicitly admitted input.
