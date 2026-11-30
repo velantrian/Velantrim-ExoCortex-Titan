@@ -288,24 +288,26 @@ class FactsPack:
 
 def _record_key_part(value: object, *, depth: int, remaining: list[int]) -> tuple:
     """Encode supported plain values without lossy coercion or custom repr."""
+    # Exact ``type(...)`` checks are deliberate (not ``isinstance``): ``True`` must not equal ``1``
+    # and a subclass must not be treated as its base, or two different records could collapse.
     if depth >= _RECORD_KEY_MAX_DEPTH or remaining[0] <= 0:
         raise ValueError("record key budget exceeded")
     remaining[0] -= 1
-    if value is None or type(value) in (str, int, bool):
+    if value is None or type(value) in (str, int, bool):  # noqa: E721 - exact type on purpose
         return (type(value), value)
-    if type(value) is float:
+    if type(value) is float:  # noqa: E721 - exact type on purpose
         if not math.isfinite(value):
             raise ValueError("non-finite record value")
         return (float, value.hex())
-    if type(value) is list:
+    if type(value) is list:  # noqa: E721 - exact type on purpose
         if len(value) > remaining[0]:
             raise ValueError("record key budget exceeded")
         return (
             list,
             tuple(_record_key_part(v, depth=depth + 1, remaining=remaining) for v in value),
         )
-    if type(value) is dict:
-        if len(value) > remaining[0] or any(type(k) is not str for k in value):
+    if type(value) is dict:  # noqa: E721 - exact type on purpose
+        if len(value) > remaining[0] or any(type(k) is not str for k in value):  # noqa: E721
             raise ValueError("unsupported record mapping")
         return (
             dict,
@@ -377,7 +379,7 @@ class FactsPackBuilder:
         positions: dict[tuple, int] = {}
         out: list[PackedFact] = []
         for f in facts:
-            if type(f.fact_id) is not str or f.fact_id.strip() in {"", "unknown"}:
+            if type(f.fact_id) is not str or f.fact_id.strip() in {"", "unknown"}:  # noqa: E721
                 out.append(f)
                 continue
             key = _record_key(f)
