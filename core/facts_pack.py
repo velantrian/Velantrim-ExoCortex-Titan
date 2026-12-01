@@ -15,8 +15,8 @@ Sprint 1a — Этап G1
 """
 from __future__ import annotations
 
+import math
 import re
-import json
 from dataclasses import dataclass, field, fields, replace
 from datetime import UTC, datetime
 
@@ -118,6 +118,9 @@ def _is_weakest_rrf_rank_shape(score: float) -> bool:
 
 # The only PackedFact field that may differ between two copies of one record.
 _RECORD_KEY_IGNORED_FIELDS = frozenset({"retrieval_score"})
+# A budget miss only disables dedup for this record; it never drops evidence.
+_RECORD_KEY_MAX_DEPTH = 64
+_RECORD_KEY_MAX_NODES = 4096
 
 @dataclass
 class PackedFact:
@@ -283,22 +286,50 @@ class FactsPack:
 
 # ── FactsPackBuilder ──────────────────────────────────────────────────────────
 
-def _record_key_part(value: object) -> object:
-    """Hashable, order-independent stand-in for a field value (dicts and lists included)."""
-    if value is None or isinstance(value, (str, int, float, bool)):
-        return value
-    # default=repr: a value that is not JSON-serializable never raises here; two different
-    # objects have different reprs, so they are never taken for the same record.
-    return ("json", json.dumps(value, sort_keys=True, default=repr, ensure_ascii=False))
+def _record_key_part(value: object, *, depth: int, remaining: list[int]) -> tuple:
+    """Encode supported plain values without lossy coercion or custom repr."""
+    # Exact ``type(...)`` checks are deliberate (not ``isinstance``): ``True`` must not equal ``1``
+    # and a subclass must not be treated as its base, or two different records could collapse.
+    if depth >= _RECORD_KEY_MAX_DEPTH or remaining[0] <= 0:
+        raise ValueError("record key budget exceeded")
+    remaining[0] -= 1
+    if value is None or type(value) in (str, int, bool):  # noqa: E721 - exact type on purpose
+        return (type(value), value)
+    if type(value) is float:  # noqa: E721 - exact type on purpose
+        if not math.isfinite(value):
+            raise ValueError("non-finite record value")
+        return (float, value.hex())
+    if type(value) is list:  # noqa: E721 - exact type on purpose
+        if len(value) > remaining[0]:
+            raise ValueError("record key budget exceeded")
+        return (
+            list,
+            tuple(_record_key_part(v, depth=depth + 1, remaining=remaining) for v in value),
+        )
+    if type(value) is dict:  # noqa: E721 - exact type on purpose
+        if len(value) > remaining[0] or any(type(k) is not str for k in value):  # noqa: E721
+            raise ValueError("unsupported record mapping")
+        return (
+            dict,
+            tuple(
+                (k, _record_key_part(v, depth=depth + 1, remaining=remaining))
+                for k, v in sorted(value.items())
+            ),
+        )
+    raise ValueError("unsupported record value")
 
 
-def _record_key(fact: PackedFact) -> tuple:
-    """Identity of a memory record: every PackedFact field except ``retrieval_score``."""
-    return tuple(
-        _record_key_part(getattr(fact, f.name))
-        for f in fields(fact)
-        if f.name not in _RECORD_KEY_IGNORED_FIELDS
-    )
+def _record_key(fact: PackedFact) -> tuple | None:
+    """Exact key, or None when equality cannot be safely established."""
+    remaining = [_RECORD_KEY_MAX_NODES]
+    try:
+        return tuple(
+            _record_key_part(getattr(fact, f.name), depth=0, remaining=remaining)
+            for f in fields(fact)
+            if f.name not in _RECORD_KEY_IGNORED_FIELDS
+        )
+    except (ValueError, RecursionError):
+        return None
 
 
 class FactsPackBuilder:
@@ -348,10 +379,14 @@ class FactsPackBuilder:
         positions: dict[tuple, int] = {}
         out: list[PackedFact] = []
         for f in facts:
-            if not f.fact_id or f.fact_id == "unknown":
+            if type(f.fact_id) is not str or f.fact_id.strip() in {"", "unknown"}:  # noqa: E721
                 out.append(f)
                 continue
             key = _record_key(f)
+            if key is None:
+                # Unknown equality is not a license to remove a record.
+                out.append(f)
+                continue
             pos = positions.get(key)
             if pos is None:
                 positions[key] = len(out)

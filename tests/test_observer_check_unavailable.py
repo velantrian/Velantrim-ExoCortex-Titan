@@ -78,6 +78,24 @@ def test_failed_check_is_reported_and_not_clean(monkeypatch, target, check_name)
     assert SECRET not in repr(v.to_dict())
 
 
+def test_actual_lexical_checker_failure_preserves_509_metadata(monkeypatch, caplog):
+    monkeypatch.setattr("core.output_faithfulness.OutputFaithfulnessChecker.check", _boom)
+
+    v = _live_observer().observe(
+        "How does SQLite serialize writes?", _facts(),
+        "SQLite serializes writes through explicit transactions.",
+    )
+
+    assert v.decision == WARN
+    assert v.flags == ["semantic_support_unverified", "check_unavailable"]
+    assert v.details["semantic_support"]["status"] == "check_unavailable"
+    assert v.details["unavailable_checks"] == [
+        {"check": "semantic_support", "error_type": "RuntimeError"},
+    ]
+    assert SECRET not in repr(v.to_dict())
+    assert SECRET not in caplog.text
+
+
 def test_unavailable_check_does_not_mask_a_stronger_verdict(monkeypatch):
     monkeypatch.setattr("core.gap_detector.query_goal_alignment", _boom)
 

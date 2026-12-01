@@ -1,3 +1,7 @@
+## 2026-12-01 — Draft PR #521 reconciled against merged #509/#514
+
+Pinned main `cfd950035abafb3f82349b4af8cd24833566295b`; historical #521 head `8713852d6eab01cf1800d77da9f56d5247bd99e9`. The candidate uses the main tree as its base and preserves all FactsPack code/tests and unrelated main changes; only Observer, its focused/golden/availability tests and these two AI records differ. The genuine lexical-check failure must retain the #509 exception-type-only report alongside the unverified semantic status; added a regression for the real checker failure. #521 retains the existing low-overlap gap signal and passive contract; #522 remains a separate draft for sent-record alignment and removal of the lexical-only flag. The historical #521 validation below applies only to its old tree. Local checkout unavailable, fresh exact-head CI and independent review required. #512 OPEN; no merge to main, flag changes, activation, provider calls or deployment. Documentation impact: GITHUB_AND_NOTION (Notion synchronization pending).
+
 ## 2026-11-14 — Observer lexical-confidence mitigation (#512)
 
 ## 2026-11-16 — Observer availability and semantic-support integration
@@ -8,47 +12,79 @@ PR #521 is stacked on tested PR #509 (`0f1097e`) so an unavailable control canno
 - The warning intentionally applies even to genuinely supported answers: it prevents an unsupported semantic assurance but is not a semantic checker. No answer is blocked or rewritten. #512 remains open; per-claim assessment against the exact records sent to the model is not implemented.
 - Documentation impact: `GITHUB_AND_NOTION`; the accompanying Notion record tracks the review and limitations. Local checks and hosted CI are recorded in the PR rather than inferred here.
 
-## 2026-11-08 — FactsPack keeps distinct records; Observer reports unavailable checks
+## 2026-12-01 — PR #514 synchronized after #509/#540
 
-## 2026-11-17 — Observer regression isolation
+Base `a5486a9d27463207f03a539bbe43e4523a4338bd`; prior HEAD `0aa60be364c467d75455816b23d4eaf445c152e4` retained in history. Existing security hunks applied without changing their semantics. Both documentation histories preserved. The sleep-worker regression now uses the real constructor and a temporary NotebookStore rather than object.__new__, so #540 notebook initialization is exercised. No local full-suite run by this actor. Exact-head hosted CI and independent review required. Documentation impact: GITHUB_ONLY. No merge or activation.
 
-Use the live Observer module in all availability regressions. The full suite reloads core modules; an early imported observe function can retain stale globals and miss a monkeypatch on the live private check. This is fixed in the lowest owning PR #509 before #521/#522 are synchronized. No production behavior change.
+## 2026-11-30 — PR #509 candidate synchronized with main
 
-## 2026-11-16 — PR #509 synchronized with merged evidence labels
+Base `155f20ddecdadca3591cdcbcfcbe6c216ac77ab1`; prior HEAD `1a18c1455729ab8ba4b2b704eed5e9653b064fd4` retained in history. Existing FactsPack/Observer code and tests preserved except the exact-record key hardening and additional regression tests. The doc conflict is resolved by retaining both histories. No full local test run (repository checkout unavailable); exact-head hosted CI and review required. No merge to main, deployment or authorization. Documentation impact: GITHUB_ONLY.
 
-Merged main `485c4b0906ec35829ff7231c6276bf7d817f096f` into this PR without rewriting its history. Preserved the #515 evidence-label implementation and tests. Resolved documentation conflicts by retaining both records. Focused regression suite: **97 passed** on Python 3.12; no provider calls. Main and deployment remain unchanged. Fresh exact-head CI remains required.
+## 2026-11-27 — Draft #540 follow-up: CI failure root cause and regression hardening (not merged)
 
-- Base: `main@1a7141c6d3a6363ceda856f855d1e5e92ae1924e`. Branch `ccr-21271488-mmapps`, draft [PR #509](https://github.com/velantrian/Velantrim-ExoCortex-Titan/pull/509), not merged.
-- Origin: a cross-repository audit (Titan / Crystal / native-kernel) and its review. The review limited this first change to:
-  - provable repeats only;
-  - provenance preserved;
-  - the full path to the provider prompt;
-  - an explicit Observer failure status.
+First exact head `a50639c` failed `lint-and-test` and `Coverage ratchet` with one test: `test_legacy_goal_is_marked_unconfirmed_and_its_data_is_preserved` (`KeyError: 'goal_revision'`). Cause: the #539 test (and its `_revision` helper) implicitly relied on the old GET running `think()` and re-saving the legacy row with the new fields. With GET read-only, the legacy row correctly stays byte-for-byte unchanged; production code already reads a missing `goal_revision` as the dataclass default `0`. Fix is test-only: the legacy test now asserts GET leaves the row identical, and the helper reads revision 0 for a legacy row. Data preservation under background analysis stays covered by `test_background_analysis_never_confirms_a_legacy_goal`.
 
-  Claim-level answer support is a separate change.
-- **FactsPack** (`core/facts_pack.py`):
-  - `_dedup_semantic` (token overlap > 0.7, winner by confidence) is replaced by `_dedup_exact_record_repeats`. It collapses only the same real `fact_id` with an identical record payload (every `PackedFact` field except `retrieval_score`, enrichment fields included) and keeps the strongest `retrieval_score`. External review (same day): the first version left `context_applicability`, `causal_summary` and `living_context` out of the key; fixed, with tests per field, a guard against future fields, and a mutation control of 8 mutants (all killed).
-  - Before: records differing by negation, condition, `L1`/`L2`, status, number or argument order were dropped on `/query`, `/chat` and `/chat/stream` before the LLM, with no `excluded_facts` entry.
-- **Observer** (`core/observer.py`):
-  - Before: a raised check became `res = None`, so the verdict could stay `allow` / `clean`.
-  - Now: flag `check_unavailable`, decision at least `warn`, `details["unavailable_checks"]` with check name and exception type, no exception text.
-  - Observer is default-off in code, set to `1` in `docker-compose.prod.yml:100`, and passive (only `/query` calls it).
-- Reproduced before / passing after:
-  - `tests/test_facts_pack_distinct_records_preserved.py`: 10 failing on base.
-  - `tests/test_query_prompt_preserves_distinct_facts.py`: `server.query` → `pipeline.run` → FactsPack → `_build_system_prompt` → fake `core.llm_router.chat_complete`. It checks the provider-bound prompt line by line and after `sanitize_remote_system_prompt`. On base only the `*-a` records reached the API response (the prompt side was checked with a standalone script; the committed test stops at the API-response assertion).
-  - `tests/test_observer_check_unavailable.py`: 4 failing on base. With `truth_policy.decide` raising, the base verdict was `allow` / `clean`.
-- Not changed, deliberately:
-  - Prompt serialization still omits `fact_id` / `epistemic_state`. PR #453 pins that in `tests/test_prompt_epistemic_boundary.py`; changing it is an open policy decision.
-  - `OutputFaithfulnessChecker`, `ResponseGuardian` and the LLM answer path are unchanged.
-  - Residual risks recorded in `KNOWN_RISKS.md`: claim-level support, and prepared embedding batches after erasure.
-- Second-pass verification (2026-11-09; independent verifiers, some with a devil's-advocate second pass) corrected this entry and `KNOWN_RISKS.md`:
-  - The faithfulness checker is not pipeline-only: Observer runs it on the `/query` LLM answer when `ENABLE_OBSERVER=1`, which `docker-compose.prod.yml` sets. It reports a contradicting answer clean.
-  - The embedding-writer risk is latent: no non-test caller exists and the contract is marked `UNWIRED`.
-  - Tests were strengthened after a mutation check: key fields, empty-string id, max-score order, all four Observer checks, audit-chain path.
-  - Full-suite count: 4880 tests collected on the branch (4864 on main); the 4881 / 4865 in the first PR text counted one module skipped at collection.
-  - Separate issue: [#510](https://github.com/velantrian/Velantrim-ExoCortex-Titan/issues/510), the BM25 `s > 0` filter. Its blast radius is the NGram candidate set (at most 50), not store size.
-- Documentation impact: `GITHUB_ONLY` (focused bug fixes plus narrowed / recorded risks). Notion: not updated by this change.
+Added regressions: (1) repeated GET leaves every table of both SQLite files unchanged (`iterdump`), after an accepted goal and an episode; (2) the SAME worker handling an owner decision while its GET awaits the model returns one coherent snapshot. Mutation check: re-adding `think()` to GET fails 6 tests; reading response fields from the live notebook after the await is caught only by (2); reading the stale in-memory cache is caught by the cross-worker tests. The deep copy of the snapshot is defensive: every write goes through `_commit_locked` on a freshly loaded object, so removing it is not observable today. No production code change in this follow-up. Status: **DRAFT — NOT MERGED, NOT ACTIVATED**; exact-head CI recorded on the PR.
+
+## 2026-11-27 — Draft: read-only GET /agent/notebook (not merged)
+
+Base: `main@a83ed9ffba151a93732a5eb6e354e42e23e15b30` (where #523 and #539 are merged). `GET /agent/notebook` currently triggers `think()`, violating the read/write boundary by persisting model proposals and synthesis on a read. This draft makes GET return a fresh immutable-in-response snapshot and non-durable suggested step; the background `think()`, `update_from_episode` and signed goal acceptance are unchanged. Added regressions for no SQLite writes, cross-worker freshness, mutation-gate refusal and a concurrent goal change while the suggestion is generated. Exact-head tests and CI pending; no deployment or activation evidence. Documentation class: `GITHUB_AND_NOTION`; Notion record to be synced.
+
+## 2026-11-27 — Confirmed merge status of the earlier goal-authority patch
+
+PR #539 was merged to `main` as `a83ed9ffba151a93732a5eb6e354e42e23e15b30`, **not** only stacked on #523. The dated draft description below is retained as historical wording. CI, CodeQL and Docker for the merge SHA reported success at verification; this is not production authorization.
+
+## 2026-11-27 — SleepTimeWorker goal authority (draft, stacked on #523)
+
+Base: head of PR #523 (`fix/audit-c07-admission-20261116`, which already contains #525). PR #530 only touches `_llm_complete` and signatures in this file, so it does not overlap `think()`. Changed `core/sleep_time_worker.py`: proposal vs accepted goal (`proposed_goal`, `proposed_goal_id`, `goal_revision`, `goal_decided_by`), `accept_goal(OwnerGoalDecision)` with an HMAC-signed decision bound to project, revision and proposal and an `OwnerGoalAuthority` that the deployment supplies, a single compare-and-swap write path, the notebook row as the authority with `current_goals` as a projection that is reconciled and bypassed on read, `mutation_gate` on notebook and core-block writes, project-scoped `get_system_context`, `UNCONFIRMED_LEGACY` marking, and basis checks for proposal, gaps and synthesis. One existing test that asserted the LLM sets `current_goal` now asserts it only proposes. New `tests/test_sleep_worker_goal_authority.py` (26 cases, SQLite content) and `tests/test_sleep_worker_cross_process.py` (9 cases, separate processes and file SQLite; child `tests/fixtures/sleep_worker_child.py`). Local full suite on Python 3.13 with the CI environment variables: 5017 passed, 18 skipped, 1 xfailed; ruff clean for the changed files, mypy clean for `core/`. The tests were also run against deliberate breakages (no compare-and-swap, no signature check, no basis check, projection read as authority, leaking scoped view, no reconcile on start); each is caught. Hosted checks are resolved separately on the PR. Documentation impact: `GITHUB_ONLY`; Notion synchronization: `NOT_REQUIRED`. Bounded follow-up: the goal projection is aligned for `UNCONFIRMED_LEGACY` and `NONE` goals too (replaced block text archived in the notebook row, nothing deleted), and the signed decision is re-verified after the lock and on every write retry; two targeted regression groups added (8 cases). Keep Draft; no merge, no HTTP/MCP route for accepting goals, no runtime activation, no change to Canon or authority.
+
 ## 2026-11-09 — Opt-in per-request evidence labels ([ev_N]) in the `/query` prompt
+
+## 2026-11-17 — Final wired runtime full suite
+
+Code `2282007`: **4988 passed, 17 skipped, 1 xfailed**, Python 3.12, 261.32 seconds. This supersedes the earlier failing multilingual follow-up run and earlier green counts. Personal-domain, research-profile and irrelevant-query controls all remain asserted. Clean mypy core passed without incremental cache; actual startup/server integration and profile defaults were verified. Main is unchanged; fresh exact-head CI remains required.
+
+## 2026-11-17 — Preserve bounded retrieval and scope through multilingual wiring
+
+While verifying role scope through real startup wiring, the multilingual wrapper still called get_all_facts and dropped domain. It now reuses the existing bounded candidate owner, forwards domain, honors use_ngram, filters recall eligibility and returns an explicit lexical retrieval score. **69 focused tests passed**, including wrapper lifecycle, pipeline, restricted recall and runtime regressions; clean mypy core passed (356 files). The earlier full count predates this follow-up; a fresh complete suite is running.
+
+## 2026-11-17 — Runtime clean type-check follow-up
+
+Remote mypy exposed a nullable GraphLab path that the incremental local cache had missed. The path now has an explicit final nonempty default. Clean mypy is rerun with `--no-incremental`; focused graph/bridge regressions are rerun. This does not change a configured nonempty store path. Fresh remote exact-head checks remain required.
+
+## 2026-11-16 — Runtime final full regression
+
+On code commit `c3c2b90`: **4984 passed, 17 skipped, 1 xfailed**, Python 3.12, 225.33 seconds. Command: `python -m pytest tests/ -q -o addopts='' --tb=short --timeout=90`. The earlier coverage-instrumented run measured 78.74% but had two test failures; those were fixed and the full uninstrumented suite rerun green. Fresh remote coverage/CI is required at the published head. No production activation or merge.
+
+## 2026-11-16 — Runtime regression follow-up
+
+Initial full run: 4981 passed, 2 failed, 17 skipped, 1 xfailed; core coverage 78.74%. Failures exposed old test assumptions (source-spelling archive guard and locally constructed branch retriever). Replaced them with executed nested-archive rejection and restricted-result exclusion. Branch consumers additionally reuse recall policy on bounded results; nested child errors/warnings reach the enclosing archive report. Follow-up: **74 passed**, including the independent NetworkX cycle oracle. A fresh full run is required; the initial run is not reported green.
+
+## 2026-11-16 — Audit remediation: runtime data preservation and interface contracts (draft branch, not merged)
+
+Audit A02/A05/A06/A07/A08/A09/A10/A11/A12/A13/A14/A15/A16/A17/A21/A22/A25 and C12: localhost-only dev port; PATCH/idempotency CORS; edge insertion preserves node properties; EventBus has an owned background consumer with inline fallback when absent; SleepTimeWorker start/stop owns all tasks and coalesces bursts; memory blocks read committed snapshots; archive recursion uses context-local depth and preserves complete child text; real MHI fields and DI/store/causal ownership are reconciled; embedding connections close on failure and failed commits report zero; graph loading/cycle search is bounded and failures explicit; roles apply supplied domain/mode through the existing policy owner; branch retrieval uses bounded policy results and reports degradation; facade session bridges use real APIs. Graph domain filtering remains explicitly unsupported rather than silently ignored. This branch is stacked on PR #523; no feature flag is activated.
+
+Base: `main@485c4b0906ec35829ff7231c6276bf7d817f096f`. Implemented and tested in this branch; not merged, deployment not enabled or observed. No production authorization or new canonical owner is introduced.
+
+Focused runtime regressions: **95 passed**; earlier component suite: **104 passed, 5 skipped**. Additional bounded-cycle oracle test and full suite/coverage are running. Ruff core/changed server/tests and mypy core passed. Existing optional parser skips remain explicit. Operational limits: EventBus is volatile process-local delivery, not a durable outbox; mutable injected objects remain caller-owned; GraphLab truncation/budget exhaustion is not proof of no path/cycle.
+
+Decision history synchronized to the Notion record **Titan audit remediation — 2026-11-16 — draft implementation** (internal reference `41aac84d-0547-81b0-955a-d32cb01f6a7a`). Exact commit and PR evidence will be appended there. Fresh exact-head CI remains required; local tests are not CI or deployment evidence.
+
+
+## 2026-11-16 — PR #523 final local regression evidence
+
+Commit `a4c03a27d6b692754c84e6d75c8b1a121acf6459`: **4969 passed, 17 skipped, 1 xfailed**, core coverage **78.49%** (blocking threshold 74%), Python 3.12, 393.51 seconds. Command: `python -m pytest tests/ -q -o addopts='' --tb=short --timeout=90 --cov=core --cov-report=term --cov-fail-under=74`. This fallback environment has BM25/numpy and no sentence-transformers; embedding-enabled remote CI remains separate. Optional parser skips and the existing expected failure are preserved. No provider request or production activation.
+
+## 2026-11-16 — Audit remediation: canonical admission and evidence integrity (draft branch, not merged)
+
+Both single and batch writes resolve claim/origin before the mandatory gate, reject classification failure and invalid explicit types, and preserve structured durable-write results. BM25 retains matching nonpositive scores without admitting nonmatching documents. The main query path requires FactsPack policy and returns bounded insufficiency when unavailable. Consolidation no longer manufactures confidence from lexical repetition. Explicit invalid promotion modes are rejected before durable reads/writes. This narrows audit A01/C05/C06/C07/C09; semantic support and distinct-record dedup remain separate open PRs.
+
+Base: `main@485c4b0906ec35829ff7231c6276bf7d817f096f`. Implemented and tested in this branch; not merged, deployment not enabled or observed. No production authorization or new canonical owner is introduced.
+
+Focused regression suite: **110 passed** (new regressions plus pipeline, model-free core and consolidation contracts). Earlier full suite with admission/BM25: **4962 passed, 17 skipped, 1 xfailed**; that earlier run does not cover the later FactsPack/consolidation/mode changes. Ruff core and changed tests, mypy (356 core sources), branding, hygiene and project-state checks passed.
+
+Decision history synchronized to the Notion record **Titan audit remediation — 2026-11-16 — draft implementation** (internal reference `41aac84d-0547-81b0-955a-d32cb01f6a7a`). Exact commit and PR evidence will be appended there. Fresh exact-head CI remains required; local tests are not CI or deployment evidence.
+
 
 - Base: `main@1a7141c6d3a6363ceda856f855d1e5e92ae1924e`. Branch `feat/evidence-labels-20261109`, draft PR, not merged. Independent of PR #509 and PR #514 (disjoint hunks in `server.py`); all three add an entry at the top of this file and of `KNOWN_RISKS.md`, so the later merges need a trivial merge of those headers.
 - Change: new `core/evidence_labels.py` (labels, per-request map, neutralization, existence check); `server.py` adds the opt-in request field `evidence_labels`, the labelled prompt builder argument, and the response fields `evidence_labels` and `reference_check`; the map is saved in the request's trace metadata.
@@ -945,3 +981,60 @@ Incoming-head hosted evidence (the merge and head trees are identical):
 The above runs precede this follow-up; resolve its hosted checks separately. Remaining reproduced limits are recorded in `KNOWN_RISKS.md`: publication-order races, stale existing instances, concurrent context iteration and retries without CAS. They do not negate the sequential failed-write repair, and no broader coherence guarantee is introduced. Documentation impact: `GITHUB_ONLY`; Notion synchronization: `NOT_REQUIRED` (focused consistency fix and evidence, no deeper architecture or roadmap change). Keep PR #490 Draft; no automatic merge or runtime activation.
 
 Additional fault probes on the changed initialization path also passed: a real SQLite trigger abort on the second default insert, and a deferred foreign-key failure at commit. Both rolled back pending defaults and trigger side effects, left the failed constructor cache unpublished, preserved a pre-existing accepted goal and its timestamp, and allowed a later constructor retry. These probes are separate from the 42-case pytest result.
+
+
+## 2026-11-08 — FactsPack keeps distinct records; Observer reports unavailable checks
+
+## 2026-11-17 — Observer regression isolation
+
+Use the live Observer module in all availability regressions. The full suite reloads core modules; an early imported observe function can retain stale globals and miss a monkeypatch on the live private check. This is fixed in the lowest owning PR #509 before #521/#522 are synchronized. No production behavior change.
+
+## 2026-11-16 — PR #509 synchronized with merged evidence labels
+
+Merged main `485c4b0906ec35829ff7231c6276bf7d817f096f` into this PR without rewriting its history. Preserved the #515 evidence-label implementation and tests. Resolved documentation conflicts by retaining both records. Focused regression suite: **97 passed** on Python 3.12; no provider calls. Main and deployment remain unchanged. Fresh exact-head CI remains required.
+
+- Base: `main@1a7141c6d3a6363ceda856f855d1e5e92ae1924e`. Branch `ccr-21271488-mmapps`, draft [PR #509](https://github.com/velantrian/Velantrim-ExoCortex-Titan/pull/509), not merged.
+- Origin: a cross-repository audit (Titan / Crystal / native-kernel) and its review. The review limited this first change to:
+  - provable repeats only;
+  - provenance preserved;
+  - the full path to the provider prompt;
+  - an explicit Observer failure status.
+
+  Claim-level answer support is a separate change.
+- **FactsPack** (`core/facts_pack.py`):
+  - `_dedup_semantic` (token overlap > 0.7, winner by confidence) is replaced by `_dedup_exact_record_repeats`. It collapses only the same real `fact_id` with an identical record payload (every `PackedFact` field except `retrieval_score`, enrichment fields included) and keeps the strongest `retrieval_score`. External review (same day): the first version left `context_applicability`, `causal_summary` and `living_context` out of the key; fixed, with tests per field, a guard against future fields, and a mutation control of 8 mutants (all killed).
+  - Before: records differing by negation, condition, `L1`/`L2`, status, number or argument order were dropped on `/query`, `/chat` and `/chat/stream` before the LLM, with no `excluded_facts` entry.
+- **Observer** (`core/observer.py`):
+  - Before: a raised check became `res = None`, so the verdict could stay `allow` / `clean`.
+  - Now: flag `check_unavailable`, decision at least `warn`, `details["unavailable_checks"]` with check name and exception type, no exception text.
+  - Observer is default-off in code, set to `1` in `docker-compose.prod.yml:100`, and passive (only `/query` calls it).
+- Reproduced before / passing after:
+  - `tests/test_facts_pack_distinct_records_preserved.py`: 10 failing on base.
+  - `tests/test_query_prompt_preserves_distinct_facts.py`: `server.query` → `pipeline.run` → FactsPack → `_build_system_prompt` → fake `core.llm_router.chat_complete`. It checks the provider-bound prompt line by line and after `sanitize_remote_system_prompt`. On base only the `*-a` records reached the API response (the prompt side was checked with a standalone script; the committed test stops at the API-response assertion).
+  - `tests/test_observer_check_unavailable.py`: 4 failing on base. With `truth_policy.decide` raising, the base verdict was `allow` / `clean`.
+- Not changed, deliberately:
+  - Prompt serialization still omits `fact_id` / `epistemic_state`. PR #453 pins that in `tests/test_prompt_epistemic_boundary.py`; changing it is an open policy decision.
+  - `OutputFaithfulnessChecker`, `ResponseGuardian` and the LLM answer path are unchanged.
+  - Residual risks recorded in `KNOWN_RISKS.md`: claim-level support, and prepared embedding batches after erasure.
+- Second-pass verification (2026-11-09; independent verifiers, some with a devil's-advocate second pass) corrected this entry and `KNOWN_RISKS.md`:
+  - The faithfulness checker is not pipeline-only: Observer runs it on the `/query` LLM answer when `ENABLE_OBSERVER=1`, which `docker-compose.prod.yml` sets. It reports a contradicting answer clean.
+  - The embedding-writer risk is latent: no non-test caller exists and the contract is marked `UNWIRED`.
+  - Tests were strengthened after a mutation check: key fields, empty-string id, max-score order, all four Observer checks, audit-chain path.
+  - Full-suite count: 4880 tests collected on the branch (4864 on main); the 4881 / 4865 in the first PR text counted one module skipped at collection.
+  - Separate issue: [#510](https://github.com/velantrian/Velantrim-ExoCortex-Titan/issues/510), the BM25 `s > 0` filter. Its blast radius is the NGram candidate set (at most 50), not store size.
+- Documentation impact: `GITHUB_ONLY` (focused bug fixes plus narrowed / recorded risks). Notion: not updated by this change.
+
+
+## 2026-11-09 — Safe LLM failure reporting; unsafe API keys rejected before the request
+
+## 2026-11-16 — PR #514 synchronized with merged evidence labels
+
+Merged main `485c4b0906ec35829ff7231c6276bf7d817f096f` into this PR without rewriting its history. Preserved the #515 evidence-label implementation and tests. Resolved documentation conflicts by retaining both records. Focused regression suite: **113 passed** on Python 3.12; no provider calls. Main and deployment remain unchanged. Fresh exact-head CI remains required.
+
+- Base: `main@1a7141c6d3a6363ceda856f855d1e5e92ae1924e`. Branch `fix/llm-error-safe-codes-20261109`, draft PR, not merged. Independent of PR #509; both add an entry at the top of this file and of `KNOWN_RISKS.md`, so the second to merge needs a trivial merge of those two headers. Issue: #511.
+- Change: new `core/llm_errors.py` (fixed codes by exception type, event id, header-safe key check). Handlers in `server.py`, `api/llm_routes.py`, `core/llm_stream.py`, `core/llm_router.py`, `core/tts_router.py`, `core/gemini_models.py`, `core/sleep_time_worker.py`, `core/cross_domain.py` return or log only a code, a static hint, an event id and the exception type. Keys outside visible ASCII are rejected before a request is built. Provider failures keep their type through STT/TTS/streaming. Reader adapter: key and not-configured errors are permanent.
+- Evidence: on `main` a synthetic marker in the exception text was present in `llm_answer`, `llm_meta`, logs, the trace kwargs and the event kwargs (probe with the real `server.query`). `tests/test_llm_error_redaction.py` (41 tests): 15 of the first 28 failed on `main` plus the new module, all pass on the branch; later tests cover the surfaces the leak audit found. Full suite on the branch: 4884 passed, 5 failed, 17 skipped, 1 xfailed, 4906 collected; the 5 failures are the same as on `main` (see #510).
+- Process notes: the first full run exposed four tests that were order-dependent (other tests reload `core.*`, so exception classes captured at collection or import no longer matched); fixed by resolving classes from the live modules. One existing test (`test_remote_egress_policy`) asserted the policy reason code in the stream message; the reason code is now carried in a strict-shape `detail_code`.
+- Second review (same day), after the merge with `main` (#516): `LlmErrorInfo` enforces the shape of its fields; the log line names the cause chain by type and the raising code location; `llm_empty_response` separates an empty provider answer from an invalid request; environment keys are stripped of surrounding whitespace like request keys. `tests/test_llm_error_redaction.py` now has 48 tests; a targeted mutation control of 17 mutants (the earlier ten plus seven for these changes) was re-run on the merged tree and every mutant fails at least one test.
+- External review (same day), verified against the code: (1) regression fixed: OpenAI `/tts/stream` no longer ends a failed stream as if it were complete (pre-start failure: HTTP error with code; mid-stream failure: aborted transfer with a code-only error; empty audio: `llm_empty_response`); there was no test for the OpenAI branch, only for Gemini. (2) Gemini TTS without audio in the answer: `llm_empty_response` instead of a plain `ValueError`. (3) Not changed: the `(пустой ответ Gemini)` placeholder (pre-existing; recorded in `KNOWN_RISKS.md`). Tests: 53; targeted mutation control: 22 mutants, all killed.
+- Not covered: see the remaining limits in `KNOWN_RISKS.md` (generic exception handler, other event sinks, coarse codes).

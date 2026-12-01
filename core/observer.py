@@ -13,7 +13,8 @@ Hard constraints (canon / ТЗ) — Observer is PASSIVE:
     audit_chain event, but only if a chain is explicitly handed to it.
 
 Increment-1 checks (each delegates to an existing module):
-  unsupported_claim      → core.output_faithfulness.OutputFaithfulnessChecker
+  semantic_support       → unavailable until a semantic verifier exists
+  unsupported_claim      → low lexical overlap only (not semantic contradiction)
   no_admissible_evidence → core.truth_policy.decide (hard reject only)
   truth_scope_leak       → epistemic_state mix / known_false among the facts used
   goal_drift             → core.gap_detector.query_goal_alignment
@@ -77,18 +78,14 @@ class ObserverVerdict:
 def _check_semantic_support(answer: str, facts: list, details: dict):
     if not answer or not facts:
         return None
-    try:
-        from core.output_faithfulness import OutputFaithfulnessChecker
-
-        res = OutputFaithfulnessChecker().check(answer, facts)
-    except Exception:  # noqa: BLE001 — expose failed check without breaking Observer
-        details["semantic_support"] = {"status": "check_unavailable"}
-        return WARN, "semantic_support_unverified"
-    details["faithfulness"] = res.to_dict()
-    # Lexical overlap is not an entailment check. In particular, negation,
-    # numbers and conditions can change while overlap remains high. Until a
-    # semantic verifier is available, never present that result as verified.
+    # Establish semantic status before invoking the fallible lexical diagnostic.
+    # Let observe() report actual failures using the #509 mechanism contract.
     details["semantic_support"] = {"status": "check_unavailable"}
+    from core.output_faithfulness import OutputFaithfulnessChecker
+
+    res = OutputFaithfulnessChecker().check(answer, facts)
+    details["faithfulness"] = res.to_dict()
+    # Lexical overlap is not an entailment check, even for verbatim answers.
     if res.total_claims and res.score < _FAITHFULNESS_MIN:
         return GAP_NOTICE, "unsupported_claim"
     return WARN, "semantic_support_unverified"
@@ -162,6 +159,10 @@ def observe(
             # Content-free: only the check name and exception type are kept.
             logger.warning("observer check unavailable: %s (%s)", name, type(exc).__name__)
             unavailable.append({"check": name, "error_type": type(exc).__name__})
+            if name == "semantic_support" and "semantic_support" in details:
+                # A failed lexical diagnostic must retain both the unverified
+                # semantic status and the actual mechanism failure from #509.
+                flags.append("semantic_support_unverified")
             res = (WARN, CHECK_UNAVAILABLE)
         if res:
             sev, flag = res

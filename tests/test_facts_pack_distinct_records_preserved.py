@@ -234,3 +234,48 @@ def test_every_field_of_a_packed_fact_except_the_retrieval_score_is_part_of_the_
         out = FactsPackBuilder._dedup_exact_record_repeats([base, replace(base, **{field.name: changed[field.name]})])
         assert len(out) == 2, field.name
     assert len(FactsPackBuilder._dedup_exact_record_repeats([base, replace(base, retrieval_score=0.9)])) == 1
+
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ({"k": (1, 2)}, {"k": [1, 2]}),
+        ({1: "v"}, {"1": "v"}),
+        ({"k": True}, {"k": 1}),
+        ({"k": -0.0}, {"k": 0.0}),
+        ({1: "a", "2": "b"}, {1: "a", "2": "b"}),
+    ],
+)
+def test_lossy_or_unsupported_enrichment_never_collapses(first, second):
+    base = _raw("rec-1", "claim", 0.90)
+    pack = _build([{**base, "living_context": first}, {**base, "living_context": second}])
+    assert len(pack.facts) == 2
+
+
+def test_custom_objects_are_not_compared_by_repr():
+    class SameRepr:
+        def __repr__(self):
+            return "same"
+
+    base = _raw("rec-1", "claim", 0.90)
+    pack = _build([
+        {**base, "living_context": {"k": SameRepr()}},
+        {**base, "living_context": {"k": SameRepr()}},
+    ])
+    assert len(pack.facts) == 2
+
+
+def test_cyclic_and_oversized_enrichment_preserve_records():
+    cycle = {}
+    cycle["cycle"] = cycle
+    base = _raw("rec-1", "claim", 0.90)
+    for payload in (cycle, {"k": list(range(5000))}, {"k": float("nan")}):
+        pack = _build([{**base, "living_context": payload}, {**base, "living_context": payload}])
+        assert len(pack.facts) == 2
+
+
+def test_whitespace_or_placeholder_ids_do_not_collapse():
+    for fact_id in (" ", " unknown "):
+        base = _raw(fact_id, "claim", 0.90)
+        assert len(_build([dict(base), dict(base)]).facts) == 2
