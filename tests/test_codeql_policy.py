@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 WORKFLOW = Path(".github/workflows/codeql.yml")
-ACTION_SHA = "9b3254085494b55a0f7c4c2b3d2d52cc712ce370"
+ACTION_SHA = "915412ff23e8b7659517e607487dbeae018f2934"
 
 
 def test_codeql_candidate_is_python_only_and_low_noise() -> None:

@@ -328,8 +328,8 @@ class TestThink:
         await worker.stop()
 
     @pytest.mark.asyncio
-    async def test_think_with_llm_fn_updates_goal(self, worker_with_llm):
-        """think() с llm_fn обновляет цель если LLM предлагает новую."""
+    async def test_think_with_llm_fn_proposes_goal_without_accepting_it(self, worker_with_llm):
+        """think() с llm_fn только ПРЕДЛАГАЕТ цель; принятая цель остаётся за владельцем."""
         await worker_with_llm.start()
         # Добавим контекст для think()
         await worker_with_llm.update_from_episode({
@@ -337,8 +337,8 @@ class TestThink:
             "source": "user",
         })
         await worker_with_llm.think()
-        # Цель должна быть установлена
-        assert worker_with_llm.notebook.current_goal != ""
+        assert worker_with_llm.notebook.proposed_goal != ""
+        assert worker_with_llm.notebook.current_goal == ""
         await worker_with_llm.stop()
 
     @pytest.mark.asyncio
@@ -474,13 +474,13 @@ class TestGetNotebook:
         await worker.stop()
 
     @pytest.mark.asyncio
-    async def test_get_notebook_increments_version(self, worker):
-        """get_notebook() вызывает think() → версия растёт."""
+    async def test_get_notebook_does_not_write_or_run_think(self, worker):
+        """GET не выполняет фоновый анализ и не создаёт строку SQLite."""
         await worker.start()
         v1 = worker.notebook.version
         await worker.get_notebook()
-        v2 = worker.notebook.version
-        assert v2 >= v1
+        assert worker.notebook.version == v1
+        assert worker._nb_store.load(worker.project_id) is None
         await worker.stop()
 
 

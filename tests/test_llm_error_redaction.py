@@ -535,15 +535,17 @@ async def test_chat_stream_forwards_the_stream_error_code_and_event_id(monkeypat
 
 
 @pytest.mark.asyncio
-async def test_sleep_worker_logs_a_code_not_the_exception_text(monkeypatch, caplog):
+async def test_sleep_worker_logs_a_code_not_the_exception_text(monkeypatch, caplog, tmp_path):
     sleep = importlib.import_module("core.sleep_time_worker")
     caplog.set_level(logging.DEBUG)
-    worker = object.__new__(sleep.SleepTimeWorker)
 
     async def failing(prompt):
         raise RuntimeError(f"provider said Bearer {MARKER}")
 
-    worker._llm_fn = failing
+    worker = sleep.SleepTimeWorker(
+        notebook_store=sleep.NotebookStore(str(tmp_path / "notebook.db")),
+        llm_fn=failing,
+    )
     await worker._llm_complete("prompt")
 
     _assert_no_marker(logs=_log_blob(caplog))

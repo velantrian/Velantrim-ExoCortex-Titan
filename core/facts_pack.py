@@ -15,8 +15,9 @@ Sprint 1a — Этап G1
 """
 from __future__ import annotations
 
+import math
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields, replace
 from datetime import UTC, datetime
 
 # ── Политики ответа по CognitiveMode ─────────────────────────────────────────
@@ -114,6 +115,12 @@ def _is_weakest_rrf_rank_shape(score: float) -> bool:
 
 
 # ── PackedFact ────────────────────────────────────────────────────────────────
+
+# The only PackedFact field that may differ between two copies of one record.
+_RECORD_KEY_IGNORED_FIELDS = frozenset({"retrieval_score"})
+# A budget miss only disables dedup for this record; it never drops evidence.
+_RECORD_KEY_MAX_DEPTH = 64
+_RECORD_KEY_MAX_NODES = 4096
 
 @dataclass
 class PackedFact:
@@ -279,6 +286,52 @@ class FactsPack:
 
 # ── FactsPackBuilder ──────────────────────────────────────────────────────────
 
+def _record_key_part(value: object, *, depth: int, remaining: list[int]) -> tuple:
+    """Encode supported plain values without lossy coercion or custom repr."""
+    # Exact ``type(...)`` checks are deliberate (not ``isinstance``): ``True`` must not equal ``1``
+    # and a subclass must not be treated as its base, or two different records could collapse.
+    if depth >= _RECORD_KEY_MAX_DEPTH or remaining[0] <= 0:
+        raise ValueError("record key budget exceeded")
+    remaining[0] -= 1
+    if value is None or type(value) in (str, int, bool):  # noqa: E721 - exact type on purpose
+        return (type(value), value)
+    if type(value) is float:  # noqa: E721 - exact type on purpose
+        if not math.isfinite(value):
+            raise ValueError("non-finite record value")
+        return (float, value.hex())
+    if type(value) is list:  # noqa: E721 - exact type on purpose
+        if len(value) > remaining[0]:
+            raise ValueError("record key budget exceeded")
+        return (
+            list,
+            tuple(_record_key_part(v, depth=depth + 1, remaining=remaining) for v in value),
+        )
+    if type(value) is dict:  # noqa: E721 - exact type on purpose
+        if len(value) > remaining[0] or any(type(k) is not str for k in value):  # noqa: E721
+            raise ValueError("unsupported record mapping")
+        return (
+            dict,
+            tuple(
+                (k, _record_key_part(v, depth=depth + 1, remaining=remaining))
+                for k, v in sorted(value.items())
+            ),
+        )
+    raise ValueError("unsupported record value")
+
+
+def _record_key(fact: PackedFact) -> tuple | None:
+    """Exact key, or None when equality cannot be safely established."""
+    remaining = [_RECORD_KEY_MAX_NODES]
+    try:
+        return tuple(
+            _record_key_part(getattr(fact, f.name), depth=0, remaining=remaining)
+            for f in fields(fact)
+            if f.name not in _RECORD_KEY_IGNORED_FIELDS
+        )
+    except (ValueError, RecursionError):
+        return None
+
+
 class FactsPackBuilder:
     """
     Строит FactsPack из сырых фактов из памяти.
@@ -305,43 +358,42 @@ class FactsPackBuilder:
         return self
 
     @staticmethod
-    def _dedup_semantic(facts: list[PackedFact]) -> list[PackedFact]:
+    def _dedup_exact_record_repeats(facts: list[PackedFact]) -> list[PackedFact]:
         """
-        V8.8: Семантическая дедупликация — удалить факты с почти идентичным смыслом.
+        Collapse only provable repeats of the same memory record.
 
-        Алгоритм: pairwise Jaccard-сходство по токенам claim.
-        Если два факта имеют >70% общих токенов — оставляем с большим confidence.
-        Без LLM, без эмбеддингов — чистая токен-математика.
+        Two packed facts count as one record only when they carry the same real
+        ``fact_id`` and an identical record payload: every field of
+        ``PackedFact`` except ``retrieval_score`` (claim, epistemic_state, source,
+        confidence and the enrichment fields). Copies that differ in enrichment
+        are kept apart, because collapsing them would silently lose one copy's
+        context. The surviving copy keeps the strongest ``retrieval_score`` seen
+        for that record.
+
+        Wording similarity never authorizes removal. The former token-overlap
+        dedup (> 0.7, winner by confidence) silently dropped records that
+        differed only by a negation, a condition, an identifier, a status, a
+        number or argument order, and merged distinct records that share text,
+        losing their separate provenance.
         """
-        if len(facts) <= 1:
-            return facts
-
-        # Токенизировать все claims
-        tokenized = []
+        positions: dict[tuple, int] = {}
+        out: list[PackedFact] = []
         for f in facts:
-            tokens = frozenset(f.claim.lower().split())
-            tokenized.append(tokens)
-
-        keep: list[bool] = [True] * len(facts)
-        for i in range(len(facts)):
-            if not keep[i]:
+            if type(f.fact_id) is not str or f.fact_id.strip() in {"", "unknown"}:  # noqa: E721
+                out.append(f)
                 continue
-            for j in range(i + 1, len(facts)):
-                if not keep[j]:
-                    continue
-                # Jaccard similarity
-                a, b = tokenized[i], tokenized[j]
-                if not a or not b:
-                    continue
-                overlap = len(a & b) / min(len(a), len(b))
-                if overlap > 0.7:
-                    # Оставить с большим confidence
-                    if facts[j].confidence > facts[i].confidence:
-                        keep[i] = False
-                    else:
-                        keep[j] = False
-
-        return [f for f, k in zip(facts, keep) if k]
+            key = _record_key(f)
+            if key is None:
+                # Unknown equality is not a license to remove a record.
+                out.append(f)
+                continue
+            pos = positions.get(key)
+            if pos is None:
+                positions[key] = len(out)
+                out.append(f)
+            elif f.retrieval_score > out[pos].retrieval_score:
+                out[pos] = replace(out[pos], retrieval_score=f.retrieval_score)
+        return out
 
     def build(self, query: str) -> FactsPack:
         """
@@ -431,9 +483,9 @@ class FactsPackBuilder:
                 living_context=fact.get("living_context"),
             ))
 
-        # V8.8: Семантическая дедупликация — удалить дубликаты по смыслу
-        # перед отправкой LLM. Экономия token budget + качество ответа.
-        included = self._dedup_semantic(included)
+        # Only provable repeats of the same record are collapsed. Distinct
+        # records with overlapping wording all reach the LLM context.
+        included = self._dedup_exact_record_repeats(included)
 
         # Сортируем по confidence × retrieval_score DESC
         included.sort(key=lambda f: -(f.confidence * max(f.retrieval_score, 0.01)))
