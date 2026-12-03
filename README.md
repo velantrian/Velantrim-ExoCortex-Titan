@@ -8,7 +8,7 @@
 >
 > **What exists:** A research-grade memory and orchestration prototype with explicit trust/write boundaries, audit surfaces and optional integrations. **Not** a production-authorized service or a guarantee of correct answers.
 >
-> **Explore:** [60-second explanation](#-titan-in-60-seconds) · [Quick start](#quick-start) · [Engineering status](docs/PROJECT_STATUS.md)
+> **Explore:** [60-second explanation](#-titan-in-60-seconds) · [Quick start](#quick-start) · [Engineering status](docs/PROJECT_STATUS.md) · [📓 Engineering work log](docs/ai/WORK_LOG.md)
 
 > **Local-first verifiable memory for AI agents:** explicit epistemic states,
 > controlled write/admission boundaries, provenance, TRACE, retrieval, tools,
