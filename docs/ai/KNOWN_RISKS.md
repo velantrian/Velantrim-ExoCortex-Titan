@@ -1,5 +1,20 @@
 # ⚠️ Known Risks and Required Proof
 
+## Observer semantic support remains unavailable (#512)
+
+The lexical faithfulness score is word overlap, not evidence of semantic support.
+Observer reports `semantic_support_unverified` / `check_unavailable` when a
+lexical result would otherwise be clean. Even a verbatim answer is not certified;
+the warning is expected for ordinary grounded answers too. A low lexical score
+still raises `unsupported_claim`. This conservative mitigation is not semantic
+contradiction detection and does not resolve #512. It changes Observer verdicts
+when enabled, but does not block or rewrite answers. The `/query` caller passes
+pipeline facts rather than the exact prompt subset; this warning does not check
+the evidence actually sent to the model. Per-claim semantic support, handling of
+insufficient evidence, and a calibrated verifier remain future work.
+
+**2026-12-01 reconciliation (draft #521):** Base `cfd950035abafb3f82349b4af8cd24833566295b` includes #509 (`a5486a9`) and #514. The historical #509 draft wording below is retained as history, not current merge status. All FactsPack changes and regression files are retained from main. A genuine lexical-check exception retains both `semantic_support_unverified` and #509's `check_unavailable` flag, with only check name and exception type in `unavailable_checks`. The renamed check is `semantic_support`. The low-overlap flag remains a lexical gap signal, not a contradiction finding. #522 must separately reconcile its diagnostic failure branch without dropping that failure metadata, use only sent records for answer-support diagnostics and preserve other observations over pipeline facts. #512 remains open. No activation or deployment; exact-head hosted CI and independent acceptance pending.
+
 ## 2026-12-01 — PR #514 synchronization candidate
 
 The provider-error redaction candidate is synchronized with main after #509 and #540. Existing evidence-label lifecycle and notebook snapshot behavior are preserved. Fresh exact-head CI and independent review remain required; no production authorization.
