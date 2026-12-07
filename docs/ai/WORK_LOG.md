@@ -1,3 +1,17 @@
+## 2026-12-01 — Draft PR #521 reconciled against merged #509/#514
+
+Pinned main `cfd950035abafb3f82349b4af8cd24833566295b`; historical #521 head `8713852d6eab01cf1800d77da9f56d5247bd99e9`. The candidate uses the main tree as its base and preserves all FactsPack code/tests and unrelated main changes; only Observer, its focused/golden/availability tests and these two AI records differ. The genuine lexical-check failure must retain the #509 exception-type-only report alongside the unverified semantic status; added a regression for the real checker failure. #521 retains the existing low-overlap gap signal and passive contract; #522 remains a separate draft for sent-record alignment and removal of the lexical-only flag. The historical #521 validation below applies only to its old tree. Local checkout unavailable, fresh exact-head CI and independent review required. #512 OPEN; no merge to main, flag changes, activation, provider calls or deployment. Documentation impact: GITHUB_AND_NOTION (Notion synchronization pending).
+
+## 2026-11-14 — Observer lexical-confidence mitigation (#512)
+
+## 2026-11-16 — Observer availability and semantic-support integration
+
+PR #521 is stacked on tested PR #509 (`0f1097e`) so an unavailable control cannot become clean while lexical overlap is marked semantically unverified. Renamed the internal support check at the lowest owning parent and updated inherited availability regressions to the new passive contract. **60 focused tests passed** (Observer, unavailable controls, golden evaluation, distinct records). No semantic verifier or answer blocking is introduced. Dependency order: #509 → #521 → #522; main is unchanged.
+
+- Base: main `485c4b0906ec35829ff7231c6276bf7d817f096f`. A lexical match no longer produces a clean Observer verdict: the semantic support check is explicitly unavailable. Low overlap still produces the existing unsupported-claim flag. A failure of the lexical check also returns an unverified warning.
+- The warning intentionally applies even to genuinely supported answers: it prevents an unsupported semantic assurance but is not a semantic checker. No answer is blocked or rewritten. #512 remains open; per-claim assessment against the exact records sent to the model is not implemented.
+- Documentation impact: `GITHUB_AND_NOTION`; the accompanying Notion record tracks the review and limitations. Local checks and hosted CI are recorded in the PR rather than inferred here.
+
 ## 2026-12-01 — PR #514 synchronized after #509/#540
 
 Base `a5486a9d27463207f03a539bbe43e4523a4338bd`; prior HEAD `0aa60be364c467d75455816b23d4eaf445c152e4` retained in history. Existing security hunks applied without changing their semantics. Both documentation histories preserved. The sleep-worker regression now uses the real constructor and a temporary NotebookStore rather than object.__new__, so #540 notebook initialization is exercised. No local full-suite run by this actor. Exact-head hosted CI and independent review required. Documentation impact: GITHUB_ONLY. No merge or activation.
