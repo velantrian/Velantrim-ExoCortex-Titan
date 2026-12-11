@@ -1,5 +1,20 @@
 # ⚠️ Known Risks and Required Proof
 
+## 2026-12-11 — O-5 (`reasoning_content` returned as the answer): narrowed on the non-streaming OpenAI-compatible path (draft PR, not merged)
+
+Risk: `_openai_message_text` returned `message.reasoning_content` as the answer when the visible `content` was empty, so reasoning text could reach `/query` `llm_answer`, `/chat` replies and `reasoning_traces.answer`.
+
+This change (base `2a7154cd`, commits `ab4b183`, `bea792f`): the function returns only visible content; an empty answer raises `LlmEmptyResponseError`, and the error carries `reason` / `finish_reason` attributes plus a log line. **Tested** offline with synthetic transport (17 structural + 16 diagnostic tests; T8e reads a real isolated SQLite `reasoning_traces` row for openai, deepseek, openrouter). **Not enabled in main, not observed live.**
+
+Remaining, not closed here:
+- **Streaming (S1):** `_openai_stream_delta_text` still falls back to `reasoning_content`; the live `/chat/stream` path does not use it, and `_parse_openai_sse_chunk` is dead code. Separate work.
+- **Gemini and Anthropic** are not changed (only no-regression checks).
+- **Error text** is stored in `reasoning_traces.answer` without a marker.
+- **`finish_reason` diagnostics:** the value is shape-checked, not a closed set (proposal KL-1); `llm_stream.py:336` raises without the attributes (proposal KL-2). Both deferred by the owner.
+- Absence of the symptom in a live pilot is not evidence of a fix; the O-5-GUARD detector rule (P-027) stays in force.
+
+Documentation impact: `GITHUB_ONLY`.
+
 ## 2026-12-01 — PR #514 synchronization candidate
 
 The provider-error redaction candidate is synchronized with main after #509 and #540. Existing evidence-label lifecycle and notebook snapshot behavior are preserved. Fresh exact-head CI and independent review remain required; no production authorization.
