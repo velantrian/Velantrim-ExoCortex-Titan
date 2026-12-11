@@ -319,9 +319,8 @@ def _openai_message_text(message: dict[str, Any]) -> str:
         joined = "\n".join(p for p in parts if p).strip()
         if joined:
             return joined
-    reasoning = message.get("reasoning_content")
-    if isinstance(reasoning, str) and reasoning.strip():
-        return reasoning.strip()
+    # O-5: reasoning_content намеренно НЕ возвращается как ответ.
+    # Пустой видимый content -> "" -> LlmEmptyResponseError выше по стеку.
     return ""
 
 
