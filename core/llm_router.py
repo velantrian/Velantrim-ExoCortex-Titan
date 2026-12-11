@@ -307,6 +307,27 @@ def message_content_char_limit_for_provider(provider: str) -> int | None:
     return message_char_limit_for_provider(provider)
 
 
+def _empty_response_error(provider: str, finish_reason: object) -> LlmEmptyResponseError:
+    """Ошибка пустого ответа с кодом причины (O-5, часть 2 §1).
+
+    ``finish_reason`` берётся из уже разобранного ответа провайдера; решение
+    «ошибка или ответ» от него не зависит. Значение провайдера в текст ошибки
+    не попадает (только в атрибуты и лог) и проходит через белый список формы.
+    """
+    fr = finish_reason if isinstance(finish_reason, str) and finish_reason.isidentifier() and len(finish_reason) <= 32 else None
+    if fr == "length":
+        reason = "length_truncated"
+    elif fr is None:
+        reason = "empty"
+    else:
+        reason = f"empty_finish_{fr}"
+    exc = LlmEmptyResponseError(f"{provider}: пустой ответ модели")
+    setattr(exc, "reason", reason)
+    setattr(exc, "finish_reason", fr)
+    logger.warning("llm_empty_response provider=%s reason=%s finish_reason=%s", provider, reason, fr)
+    return exc
+
+
 def _openai_message_text(message: dict[str, Any]) -> str:
     content = message.get("content")
     if isinstance(content, str) and content.strip():
@@ -319,9 +340,8 @@ def _openai_message_text(message: dict[str, Any]) -> str:
         joined = "\n".join(p for p in parts if p).strip()
         if joined:
             return joined
-    reasoning = message.get("reasoning_content")
-    if isinstance(reasoning, str) and reasoning.strip():
-        return reasoning.strip()
+    # O-5: reasoning_content намеренно НЕ возвращается как ответ.
+    # Пустой видимый content -> "" -> LlmEmptyResponseError выше по стеку.
     return ""
 
 
@@ -449,10 +469,11 @@ async def _openai_compatible_chat(
         if resp.status_code >= 400:
             raise _http_error(cfg.provider, resp)
         data = resp.json()
-        message = data["choices"][0]["message"]
+        choice = data["choices"][0]
+        message = choice["message"]
         text = _openai_message_text(message)
         if not text:
-            raise LlmEmptyResponseError(f"{cfg.provider}: пустой ответ модели")
+            raise _empty_response_error(cfg.provider, choice.get("finish_reason"))
         return text
 
 

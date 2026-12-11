@@ -1,3 +1,12 @@
+## 2026-12-11 — O-5 / P1: reasoning text is no longer returned as the answer (draft, not merged)
+
+Base `main@2a7154cd1f83635c9fb9a0ff6b7a6665102e0ddc`. Branch carries two accepted commits: `ab4b1833f3c949ad1d05c813a770afaf6cdb95da` (structural: `_openai_message_text` returns visible `content` only) and `bea792f852b5a1ac20b144d6884bceec14d1df02` (diagnostics: `reason` / `finish_reason` on the empty-response error), plus this documentation commit.
+
+- Evidence: structural tests 17/17 (13 failed on base), diagnostic tests 16/16 (12 failed on base); existing router/LLM regression files 115/115; full suite on base 4 failed / 4924 passed / 8 collection errors, with the change 4 failed / 4957 passed / 8 collection errors (same failures, no numpy in the author's environment). Independent acceptance (Muse, 12/12 AC): 69/69 targeted tests, T8e 3/3 providers, 5253 passed with the same 4 baseline failures. No live API calls.
+- Pre-existing failures (not caused by this change): `tests/test_forgetting.py` x4 in the author's environment; `tests/test_audit_runtime_contracts.py` x3 and `tests/test_production_profile.py` x1 in the acceptance environment.
+- Deliberately not changed: streaming (S1), Gemini/Anthropic, `finish_reason` closed set (KL-1), diagnostics in `llm_stream.py:336` (KL-2).
+- Documentation impact: `GITHUB_ONLY`. Notion: not updated by this change.
+
 ## 2026-12-01 — PR #514 synchronized after #509/#540
 
 Base `a5486a9d27463207f03a539bbe43e4523a4338bd`; prior HEAD `0aa60be364c467d75455816b23d4eaf445c152e4` retained in history. Existing security hunks applied without changing their semantics. Both documentation histories preserved. The sleep-worker regression now uses the real constructor and a temporary NotebookStore rather than object.__new__, so #540 notebook initialization is exercised. No local full-suite run by this actor. Exact-head hosted CI and independent review required. Documentation impact: GITHUB_ONLY. No merge or activation.
