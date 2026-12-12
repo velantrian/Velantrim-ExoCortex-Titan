@@ -129,7 +129,7 @@ def _install_query_harness(monkeypatch, *, cfg):
         "confidence": 0.9, "epistemic_state": "Validated", "claim_type": "WORLD_FACT",
         "origin_type": "USER_REPORTED", "metadata": {},
     }
-    monkeypatch.setattr(pipeline_mod, "retrieve", lambda q, domain=None: [{"id": "llm-err-1", "text": fact["claim"], "retrieval_score": 0.9}])
+    monkeypatch.setattr(pipeline_mod, "retrieve", lambda q, k=3, domain=None: [{"id": "llm-err-1", "text": fact["claim"], "retrieval_score": 0.9}])
     monkeypatch.setattr(pipeline_mod, "get_fact", lambda fid: dict(fact) if fid == "llm-err-1" else None)
     monkeypatch.setattr(
         truth_mod, "evaluate_configured_truth_policy_runtime",

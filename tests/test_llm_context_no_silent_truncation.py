@@ -682,7 +682,7 @@ def _query_harness(monkeypatch: pytest.MonkeyPatch, facts: list[dict[str, Any]])
                        "epistemic_state": "Validated", "metadata": {}}
         for f in facts
     }
-    monkeypatch.setattr(pipeline_mod, "retrieve", lambda q, domain=None: [
+    monkeypatch.setattr(pipeline_mod, "retrieve", lambda q, k=3, domain=None: [
         {"id": f["fact_id"], "text": f["claim"], "retrieval_score": 0.9} for f in facts])
     monkeypatch.setattr(pipeline_mod, "get_fact",
                         lambda fid: dict(persisted[fid]) if fid in persisted else None)

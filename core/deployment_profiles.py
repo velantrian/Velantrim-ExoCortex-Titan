@@ -337,10 +337,12 @@ def resolve_query_params(
     domain: str | None,
     top_k: int,
     use_llm: bool | None,
+    top_k_is_set: bool | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any] | None]:
     """
     Слить профиль с полями запроса.
-    Явно переданные значения (≠ заводских) имеют приоритет над профилем.
+    Для top_k учитывается присутствие поля; без top_k_is_set действует
+    прежнее сравнение с заводским значением. Другие поля не меняются.
     use_llm=None — взять из профиля или True по умолчанию.
     """
     default_use_llm = True if use_llm is None else use_llm
@@ -355,6 +357,9 @@ def resolve_query_params(
         }, None
 
     p = get_profile(profile)
+    explicit_top_k = (
+        top_k != _QUERY_DEFAULTS["top_k"] if top_k_is_set is None else top_k_is_set
+    )
     eff_use_llm = p.query_use_llm if use_llm is None else use_llm
     effective = {
         "mode": mode if mode != _QUERY_DEFAULTS["mode"] else p.query_mode,
@@ -364,7 +369,7 @@ def resolve_query_params(
             else p.query_lens
         ),
         "domain": domain if domain is not None else p.query_domain,
-        "top_k": top_k if top_k != _QUERY_DEFAULTS["top_k"] else p.query_top_k,
+        "top_k": top_k if explicit_top_k else p.query_top_k,
         "use_llm": eff_use_llm,
     }
     landmark = {

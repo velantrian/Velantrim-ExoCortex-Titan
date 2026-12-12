@@ -2499,6 +2499,7 @@ async def query(req: QueryRequest):
             domain=req.domain,
             top_k=req.top_k,
             use_llm=req.use_llm,
+            top_k_is_set="top_k" in req.model_fields_set,
         )
         eff_mode = effective["mode"]
         eff_lens = effective["response_lens"]
@@ -2510,7 +2511,7 @@ async def query(req: QueryRequest):
     # Шаг 1-4: Velantrim pipeline (sync → thread)
     try:
         result = await asyncio.to_thread(
-            pipeline_run, req.query, eff_mode, eff_domain
+            pipeline_run, req.query, eff_mode, eff_domain, top_k=effective["top_k"]
         )
     except Exception as exc:
         logger.exception("pipeline.run() упал: %s", exc)

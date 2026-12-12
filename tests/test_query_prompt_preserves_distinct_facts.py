@@ -84,7 +84,7 @@ async def test_distinct_overlapping_records_reach_the_provider_prompt(monkeypatc
         for fid, claim, _ in RECORDS
     ]
 
-    monkeypatch.setattr(pipeline_mod, "retrieve", lambda query, domain=None: list(retrieved))
+    monkeypatch.setattr(pipeline_mod, "retrieve", lambda query, k=3, domain=None: list(retrieved))
     monkeypatch.setattr(pipeline_mod, "get_fact", lambda fid: dict(persisted[fid]) if fid in persisted else None)
     monkeypatch.setattr(
         truth_policy_runtime_mod,

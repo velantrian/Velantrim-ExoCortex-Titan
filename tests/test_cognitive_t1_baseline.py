@@ -54,6 +54,8 @@ def t1_client(tmp_path, monkeypatch):
     monkeypatch.setenv("ENABLE_CAUSAL_GRAPH", "0")
     monkeypatch.setenv("ENABLE_VELUM", "0")
     monkeypatch.setenv("ENABLE_ETIR", "0")
+    monkeypatch.setenv("ENABLE_BUDGET_PLANNER", "0")
+    monkeypatch.setenv("ENABLE_CROSS_DOMAIN", "0")
 
     try:
         from fastapi.testclient import TestClient
@@ -155,6 +157,72 @@ class TestCognitiveT1Baseline:
         claims = [str(fact.get("claim", "")) for fact in data.get("facts", [])]
         assert any(T1_MARKER in claim for claim in claims), data
         assert data.get("llm_answer") is None
+
+    def test_query_honors_retrieval_budget_with_real_local_store(self, t1_client):
+        client, _ = t1_client
+        fact_ids = {f"t10-edition-{i}" for i in range(6)}
+
+        for i, fact_id in enumerate(sorted(fact_ids)):
+            response = client.post(
+                "/facts",
+                json={
+                    "fact_id": fact_id,
+                    "claim": f"Cobalt orchard edition register: entry {i} is filed.",
+                    "source": f"synthetic-edition-register-{i}",
+                    "confidence": 0.95,
+                    "metadata": {
+                        "domain": "science",
+                        "evidence_refs": [f"synthetic-register-entry-{i}"],
+                    },
+                },
+            )
+            assert response.status_code in (200, 201), response.text
+            for state in ("Hypothesized", "Supported"):
+                response = client.patch(
+                    f"/facts/{fact_id}/transition", json={"new_state": state}
+                )
+                assert response.status_code == 200, response.text
+                assert response.json()["epistemic_state"] == state
+
+        def query(**overrides):
+            body = {
+                "query": "Cobalt orchard edition register",
+                "mode": "EXPLORATION",
+                "domain": "science",
+                "use_llm": False,
+            }
+            response = client.post("/query", json=body | overrides)
+            assert response.status_code == 200, response.text
+            data = response.json()
+            assert data["llm_answer"] is None
+            return data["effective_params"]["top_k"], {
+                fact["fact_id"] for fact in data["facts"]
+            }
+
+        default_k, default_ids = query()
+        assert default_k == 3
+        assert len(default_ids) == 3
+        assert default_ids < fact_ids
+        assert query(top_k=6) == (6, fact_ids)
+        assert query(profile="research") == (10, fact_ids)
+        explicit_default_k, explicit_default_ids = query(profile="research", top_k=3)
+        assert explicit_default_k == 3
+        assert explicit_default_ids == default_ids
+        assert query(profile="research", top_k=6) == (6, fact_ids)
+
+        # A multi-word query still uses one ordinary retrieval budget.
+        multiword_k, multiword_ids = query(
+            profile="research", top_k=3, query="Cobalt orchard edition register filed"
+        )
+        assert multiword_k == 3
+        assert len(multiword_ids) == 3
+        assert multiword_ids < fact_ids
+        smaller_k, smaller_ids = query(profile="research", top_k=2)
+        assert smaller_k == 2
+        assert len(smaller_ids) == 2
+        assert smaller_ids < default_ids
+        assert query(query="uniquely unrelated greenhouse") == (3, set())
+        assert _fact_count(client) == len(fact_ids)
 
     def test_user_chat_uses_context_and_read_path_does_not_create_facts(self, t1_client):
         client, _ = t1_client
