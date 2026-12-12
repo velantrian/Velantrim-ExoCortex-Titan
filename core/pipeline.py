@@ -1263,6 +1263,8 @@ def run(
     query: str,
     cognitive_mode: str | None = None,
     domain: str | None = None,
+    *,
+    top_k: int = 3,
 ) -> dict[str, Any]:
     cross_plan = None
     try:
@@ -1274,13 +1276,13 @@ def run(
         if is_cross_domain_enabled():
             cross_plan = plan_query(query, domain)
             retrieved, cross_plan = get_cross_domain_layer().retrieve(
-                query, k=3, domain=domain, plan=cross_plan
+                query, k=top_k, domain=domain, plan=cross_plan
             )
         else:
-            retrieved = retrieve(query, domain=domain)
+            retrieved = retrieve(query, k=top_k, domain=domain)
     except Exception as exc:  # noqa: BLE001
         logger.debug("cross_domain retrieve: %s", exc)
-        retrieved = retrieve(query, domain=domain)
+        retrieved = retrieve(query, k=top_k, domain=domain)
     if not retrieved:
         return _insufficient_evidence(query, reason_code="no_local_retrieval_results")
     _retrieval_mode = retrieved[0].get("retrieval_mode") if retrieved else None

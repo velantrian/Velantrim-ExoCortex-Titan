@@ -51,8 +51,8 @@ async def test_source_fact_ids_do_not_establish_use_or_answer_support(monkeypatc
         ]
     )
 
-    def fake_pipeline_run(query: str, mode: str, domain: str | None):
-        del query, mode, domain
+    def fake_pipeline_run(query: str, mode: str, domain: str | None, *, top_k: int):
+        del query, mode, domain, top_k
         return {
             "facts": next(runs),
             "answer": CONTROLLED_ANSWER,

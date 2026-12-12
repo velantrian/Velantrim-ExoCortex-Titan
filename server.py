@@ -2510,7 +2510,7 @@ async def query(req: QueryRequest):
     # Шаг 1-4: Velantrim pipeline (sync → thread)
     try:
         result = await asyncio.to_thread(
-            pipeline_run, req.query, eff_mode, eff_domain
+            pipeline_run, req.query, eff_mode, eff_domain, top_k=effective["top_k"]
         )
     except Exception as exc:
         logger.exception("pipeline.run() упал: %s", exc)
