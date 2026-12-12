@@ -2499,6 +2499,7 @@ async def query(req: QueryRequest):
             domain=req.domain,
             top_k=req.top_k,
             use_llm=req.use_llm,
+            top_k_is_set="top_k" in req.model_fields_set,
         )
         eff_mode = effective["mode"]
         eff_lens = effective["response_lens"]

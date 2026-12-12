@@ -205,6 +205,18 @@ class TestCognitiveT1Baseline:
         assert default_ids < fact_ids
         assert query(top_k=6) == (6, fact_ids)
         assert query(profile="research") == (10, fact_ids)
+        explicit_default_k, explicit_default_ids = query(profile="research", top_k=3)
+        assert explicit_default_k == 3
+        assert explicit_default_ids == default_ids
+        assert query(profile="research", top_k=6) == (6, fact_ids)
+
+        # A multi-word query still uses one ordinary retrieval budget.
+        multiword_k, multiword_ids = query(
+            profile="research", top_k=3, query="Cobalt orchard edition register filed"
+        )
+        assert multiword_k == 3
+        assert len(multiword_ids) == 3
+        assert multiword_ids < fact_ids
         smaller_k, smaller_ids = query(profile="research", top_k=2)
         assert smaller_k == 2
         assert len(smaller_ids) == 2
