@@ -172,7 +172,7 @@ def _query_with_real_db(monkeypatch, tmp_path, provider):
     monkeypatch.setattr(
         pipeline_mod,
         "retrieve",
-        lambda q, domain=None: [
+        lambda q, k=3, domain=None: [
             {"id": "f-a", "text": "ALPHA opens at 09:00", "retrieval_score": 0.9}
         ],
     )

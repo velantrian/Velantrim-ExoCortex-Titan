@@ -152,7 +152,7 @@ def _harness(monkeypatch, facts, *, answer, provider="openai", blocks_llm=False)
     monkeypatch.setattr(memory_ops, "_GLOBAL_MEMORY_OPS", None)
     monkeypatch.setattr(goal_stack, "_stack", None)
     persisted = {f["fact_id"]: {**f, "claim_type": "WORLD_FACT", "origin_type": "USER_REPORTED", "metadata": {}} for f in facts}
-    monkeypatch.setattr(pipeline_mod, "retrieve", lambda q, domain=None: [
+    monkeypatch.setattr(pipeline_mod, "retrieve", lambda q, k=3, domain=None: [
         {"id": f["fact_id"], "text": f["claim"], "retrieval_score": 0.9} for f in facts])
     monkeypatch.setattr(pipeline_mod, "get_fact", lambda fid: dict(persisted[fid]) if fid in persisted else None)
     monkeypatch.setattr(truth, "evaluate_configured_truth_policy_runtime",
