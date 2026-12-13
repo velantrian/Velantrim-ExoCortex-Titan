@@ -1,18 +1,14 @@
 name: Aggregate merge evidence
 
+# PR metadata/head changes arrive through the unprivileged `Merge evidence PR
+# events` relay. `pull_request_target` is blocked by default in public
+# repositories since 2026-12-02 and caused startup failures here.
 on:
-  pull_request_target:
-    types:
-      - opened
-      - reopened
-      - synchronize
-      - ready_for_review
-      - converted_to_draft
-      - edited
   push:
     branches: [main]
   workflow_run:
     workflows:
+      - Merge evidence PR events
       - CI — Velantrim Titan 9.0
       - Continuity contracts
       - Docker — build and runtime hardening checks
@@ -26,12 +22,12 @@ permissions:
   statuses: write
 
 concurrency:
-  group: merge-evidence-${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha || github.sha }}
+  group: merge-evidence-${{ github.event.workflow_run.head_sha || github.sha }}
   cancel-in-progress: true
 
 jobs:
   evaluate-pull-request:
-    if: ${{ github.event_name == 'pull_request_target' || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.pull_requests[0].number != null) }}
+    if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.pull_requests[0].number != null }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -44,7 +40,7 @@ jobs:
       - name: Evaluate exact-head merge evidence
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number || github.event.workflow_run.pull_requests[0].number }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
         run: >-
           python scripts/check_pr_merge_evidence_handoff.py
           --pull-request "${PR_NUMBER}"
