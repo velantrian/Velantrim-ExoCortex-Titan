@@ -164,8 +164,11 @@ extras/configuration и деградируют к более узким путя
 Офлайн-эксперимент на синтетике 2026-12-17 показал: semantic-only
 конфигурация подняла paraphrase/cross-lingual recall@3 (0/64 → 52/64), но
 сломала честное поведение `unknown` (false accepts 0/22 → 17/22): **FAIL**
-по замороженному правилу нуля роста. Runtime retriever этим экспериментом
-не изменялся и не включался. См.
+по замороженному правилу нуля роста. Safety-first продолжения тоже не
+прошли: v2 — INCONCLUSIVE_DEV (допустимых dev-точек 0/168, test не
+открывался), v3 удержал false accepts 0/64, но recall не спас
+(paraphrase/cross-lingual 0/96 → 0/96, FAIL). Runtime retriever этими
+экспериментами не изменялся и не включался. См.
 [эксперимент Observer retrieval](research/OBSERVER_RETRIEVAL_2026_12_17.ru.md).
 
 ### MCP precision

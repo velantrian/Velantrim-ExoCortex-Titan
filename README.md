@@ -164,8 +164,11 @@ and degrade to narrower paths when unavailable.
 An offline synthetic experiment on 2026-12-17 found that a semantic-only
 configuration raised paraphrase/cross-lingual recall@3 (0/64 → 52/64) but
 broke honest `unknown` behaviour (false accepts 0/22 → 17/22): **FAIL**
-under the frozen zero-growth rule. No runtime retriever was changed or
-enabled by that experiment. See
+under the frozen zero-growth rule. Safety-first follow-ups also did not
+pass: v2 was INCONCLUSIVE_DEV (0/168 admissible dev points, test not
+opened) and v3 kept false accepts at 0/64 but rescued no recall
+(paraphrase/cross-lingual 0/96 → 0/96, FAIL). No runtime retriever was
+changed or enabled by these experiments. See
 [Observer retrieval experiment](research/OBSERVER_RETRIEVAL_2026_12_17.en.md).
 
 ### MCP precision

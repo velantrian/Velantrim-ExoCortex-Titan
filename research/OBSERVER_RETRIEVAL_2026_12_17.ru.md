@@ -40,13 +40,38 @@ Test split, 122 синтетических запроса, keyword-only (A) пр
 этого замороженного runner; он **не** доказывает невозможность safety-first
 дизайна keyword+semantic.
 
-## Safety-first продолжение
+## Safety-first продолжения: v2 INCONCLUSIVE_DEV, v3 FAIL (recall)
 
-Подготовлен второй дизайн: новый frozen split, лексикографический выбор по
-dev (сначала false accepts = 0, потом recall), `alpha` ограничен ниже 1,
-двойной гейт cosine/margin для abstain. Первый запуск **BLOCKED**
-замороженным RAM-гейтом (available 0.514 GiB < 1 GiB); модель не
-загружалась, dev/test не запускались. Результат для него не заявляется.
+Второй дизайн (v2): новый frozen split, лексикографический выбор по dev
+(сначала false accepts = 0, потом recall), `alpha` ограничен ниже 1,
+двойной гейт cosine/margin для abstain. После понижения владельцем
+RAM-гейта v2 запустился и дал **INCONCLUSIVE_DEV**: допустимых точек на dev
+0/168, потому что keyword-путь (`keyword hit >= 1`) обходил abstention
+keyword-only (`min_kw=3`); test split не открывался.
+
+Третий дизайн (v3) исправил гейт: кандидат проходит только по
+`kw_count >= a_min_kw` либо как единственный semantic top-1 при
+`cosine >= tau` и `margin >= delta`; иначе ответ — честный `unknown`.
+Новый frozen split (dev 108 / test 216 синтетических запросов), пороги
+заморожены до запуска, ноль роста false accepts по категориям. Выбор по dev:
+56/168 допустимых точек, заморожено `alpha=0.2, tau=0.92, delta=0.06`
+(A `min_kw=3`). Результат на test: **FAIL**.
+
+| Метрика (v3 test) | A | B | Вердикт |
+|---|---:|---:|---|
+| Paraphrase + cross-lingual recall@3 | 0/96 | 0/96 | **FAIL (прирост 0 п.п., нужно +15 п.п. и >=70%)** |
+| Exact recall@3 | 48/48 | 48/48 | PASS |
+| Hard-negative false accepts | 0/48 | 0/48 | PASS (рост 0) |
+| No-match false / correct unknown | 0/16, 16/16 | 0/16, 16/16 | PASS |
+| Все unknown-expected false accepts | 0/64 | 0/64 | PASS (рост 0) |
+| Conflict both-in-top3 | 8/8 | 8/8 | PASS |
+| Контекст max, символов | 365 | 251 | PASS (<=1200) |
+
+Safety соблюдена точно, но допустимая semantic-rescue точка ничего не
+спасла: каждая dev-точка с нулём false accepts имела и нулевой
+paraphrase/cross-lingual recall. Это честная граница safety/recall для
+этой синтетики и этого encoder, а не доказательство, что никакой дизайн
+её не перейдёт. Runtime retriever не изменялся и не включался.
 
 ## Следствие для Titan
 

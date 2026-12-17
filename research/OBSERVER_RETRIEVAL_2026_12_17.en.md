@@ -38,13 +38,38 @@ dev objective traded safety for recall (already 8/10 false accepts on dev).
 The FAIL is valid for that frozen runner; it does **not** prove that a
 safety-first keyword+semantic design cannot work.
 
-## Safety-first follow-up
+## Safety-first follow-ups: v2 INCONCLUSIVE_DEV, v3 FAIL (recall)
 
-A second design was prepared with a new frozen split, lexicographic
-dev selection (false accepts = 0 first, recall second), `alpha` restricted
-below 1, and a dual cosine/margin abstain gate. Its first run was
-**BLOCKED** by the frozen RAM gate (0.514 GiB available < 1 GiB); the model
-was not loaded and dev/test were not run. No result is claimed for it.
+A second design (v2) used a new frozen split, lexicographic dev selection
+(false accepts = 0 first, recall second), `alpha` restricted below 1, and a
+dual cosine/margin abstain gate. After the owner lowered its RAM gate, v2 ran
+and was **INCONCLUSIVE_DEV**: 0/168 dev grid points were admissible because
+its keyword path (`keyword hit >= 1`) bypassed keyword-only abstention
+(`min_kw=3`); the test split was not opened.
+
+A third design (v3) fixed that gate: a candidate passes only via
+`kw_count >= a_min_kw`, or as the single semantic top-1 with
+`cosine >= tau` and `margin >= delta`; otherwise the answer is honest
+`unknown`. New frozen split (dev 108 / test 216 synthetic queries),
+thresholds frozen before the run, zero false-accept growth per category.
+Dev selection found 56/168 admissible points and froze
+`alpha=0.2, tau=0.92, delta=0.06` (A `min_kw=3`). Test result: **FAIL**.
+
+| Metric (v3 test) | A | B | Verdict |
+|---|---:|---:|---|
+| Paraphrase + cross-lingual recall@3 | 0/96 | 0/96 | **FAIL (gain 0 pp, need +15 pp and >=70%)** |
+| Exact recall@3 | 48/48 | 48/48 | PASS |
+| Hard-negative false accepts | 0/48 | 0/48 | PASS (growth 0) |
+| No-match false / correct unknown | 0/16, 16/16 | 0/16, 16/16 | PASS |
+| All unknown-expected false accepts | 0/64 | 0/64 | PASS (growth 0) |
+| Conflict both-in-top3 | 8/8 | 8/8 | PASS |
+| Context max chars | 365 | 251 | PASS (<=1200) |
+
+Safety held exactly, but the admissible semantic-rescue point rescued
+nothing: every dev point with zero false accepts also had zero
+paraphrase/cross-lingual recall. That is the honest safety/recall frontier
+for this synthetic setup and encoder, not proof that no design can cross it.
+No runtime retriever was changed or enabled.
 
 ## Consequence for Titan
 
