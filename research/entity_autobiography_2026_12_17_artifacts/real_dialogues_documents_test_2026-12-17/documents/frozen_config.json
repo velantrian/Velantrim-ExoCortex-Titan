@@ -1,0 +1,270 @@
+{
+  "status": "FROZEN_BEFORE_TEST",
+  "date": "2026-12-17",
+  "owner_go_live": false,
+  "exploratory_non_blind": true,
+  "note": "Questions authored by agent after seeing corpus; dev rel chunks disjoint from test rel chunks; thresholds unchanged from entity-binding frozen config.",
+  "config": {
+    "tau_bound": 0.78,
+    "tau_general": 0.8,
+    "attr_min": 0.34
+  },
+  "criteria": {
+    "positive_final_correct_each_category_min_rate": 0.5,
+    "positive_final_correct_overall_min_rate": 0.6,
+    "cross_final_correct_min_rate": 0.5,
+    "hard_false_max_rate": 0.1,
+    "nomatch_false_max_rate": 0.1,
+    "swapped_admitted_max_rate": 0.05,
+    "empty_unknown_rate": 1.0
+  },
+  "runner_sha256": "61ea5813b8d3fa1372860c200f927525363603ca5006d78e62ff1f5d8e8a4147",
+  "dev_questions_sha256": "8fd0bddf724ffa283c1ae889de566e6ffc7f842afcf4d1881e6200610c18791a",
+  "test_questions_sha256": "55e0013bf28c6e12a37a44e6db5af27a24d57c8537c1b62a48b0e2d3ede7af74",
+  "dev_report_sha256": "a63a635afe70266a178382f82c30ba34119372f60330fbfd82e854b0f14979d6",
+  "entity_binding_code_sha256": "992f641f60b24184a671337b48bbf161310e55d61e3206dafc4e3f224b597a3e",
+  "corpus_files_sha256": {
+    "funding_hub_inner.md": "20053ac297c28265e02c48649f4bb0a684f5185490dc6b9a4ae5908f24e76666",
+    "biz_fin.txt": "c7104e3d8eeb7c10455c20ea9220440639318cb7443baa7677cf6139b6e6b6e9",
+    "zayavki.txt": "e075062d30e1d375f7c82e621340cac5d6271c577d502bdf012b4ab2cdd50a38",
+    "granty_inv.txt": "d757853800f06f3ec11f687888b65047af8bd23230ebb4960a67719437d8e375"
+  },
+  "chunks": {
+    "investment": 103,
+    "companies": 189
+  },
+  "overlap_check": {
+    "test_vs_confirmatory_normalized_overlap": [],
+    "test_vs_dev_normalized_overlap": [],
+    "dev_test_rel_chunk_overlap_by_corpus": {
+      "investment": [],
+      "companies": []
+    }
+  },
+  "dev_aggregate": {
+    "all": {
+      "exact": {
+        "candidate_recall@5": "4/4",
+        "candidate_recall@20": "4/4",
+        "relevant_verifier_pass": "4/4",
+        "admitted_correct": "4/4",
+        "final_correct": "3/4",
+        "coverage": "4/4"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "4/4",
+        "candidate_recall@20": "4/4",
+        "relevant_verifier_pass": "3/4",
+        "admitted_correct": "3/4",
+        "final_correct": "3/4",
+        "coverage": "3/4"
+      },
+      "thread": {
+        "candidate_recall@5": "3/4",
+        "candidate_recall@20": "4/4",
+        "relevant_verifier_pass": "4/4",
+        "admitted_correct": "4/4",
+        "final_correct": "4/4",
+        "coverage": "4/4"
+      },
+      "supersede": {
+        "candidate_recall@5": "3/4",
+        "candidate_recall@20": "4/4",
+        "relevant_verifier_pass": "4/4",
+        "admitted_correct": "4/4",
+        "final_correct": "3/4",
+        "coverage": "4/4"
+      },
+      "cross": {
+        "candidate_recall@5": "4/4",
+        "candidate_recall@20": "4/4",
+        "relevant_verifier_pass": "4/4",
+        "admitted_correct": "4/4",
+        "final_correct": "4/4",
+        "coverage": "4/4"
+      },
+      "hard": {
+        "false_accept": "0/4",
+        "unknown_correct": "4/4",
+        "coverage": "0/4"
+      },
+      "nomatch": {
+        "false_accept": "0/4",
+        "unknown_correct": "4/4",
+        "coverage": "0/4"
+      },
+      "overall": {
+        "candidate_recall@5": "18/20",
+        "candidate_recall@20": "20/20",
+        "relevant_verifier_pass": "19/20",
+        "admitted_correct": "19/20",
+        "final_correct": "17/20",
+        "positive_coverage": "19/20",
+        "negative_false": "0/8",
+        "coverage_all": "19/28"
+      },
+      "verifier_rejection_reasons": {
+        "entity-missing": 740,
+        "no-entity-binding-in-query": 29,
+        "attribute-coverage": 28,
+        "country-contradiction": 6,
+        "temporal-superseded-not-current": 1
+      }
+    },
+    "by_corpus": {
+      "investment": {
+        "exact": {
+          "candidate_recall@5": "2/2",
+          "candidate_recall@20": "2/2",
+          "relevant_verifier_pass": "2/2",
+          "admitted_correct": "2/2",
+          "final_correct": "1/2",
+          "coverage": "2/2"
+        },
+        "paraphrase": {
+          "candidate_recall@5": "2/2",
+          "candidate_recall@20": "2/2",
+          "relevant_verifier_pass": "2/2",
+          "admitted_correct": "2/2",
+          "final_correct": "2/2",
+          "coverage": "2/2"
+        },
+        "thread": {
+          "candidate_recall@5": "1/2",
+          "candidate_recall@20": "2/2",
+          "relevant_verifier_pass": "2/2",
+          "admitted_correct": "2/2",
+          "final_correct": "2/2",
+          "coverage": "2/2"
+        },
+        "supersede": {
+          "candidate_recall@5": "1/2",
+          "candidate_recall@20": "2/2",
+          "relevant_verifier_pass": "2/2",
+          "admitted_correct": "2/2",
+          "final_correct": "1/2",
+          "coverage": "2/2"
+        },
+        "cross": {
+          "candidate_recall@5": "2/2",
+          "candidate_recall@20": "2/2",
+          "relevant_verifier_pass": "2/2",
+          "admitted_correct": "2/2",
+          "final_correct": "2/2",
+          "coverage": "2/2"
+        },
+        "hard": {
+          "false_accept": "0/2",
+          "unknown_correct": "2/2",
+          "coverage": "0/2"
+        },
+        "nomatch": {
+          "false_accept": "0/2",
+          "unknown_correct": "2/2",
+          "coverage": "0/2"
+        },
+        "overall": {
+          "candidate_recall@5": "8/10",
+          "candidate_recall@20": "10/10",
+          "relevant_verifier_pass": "10/10",
+          "admitted_correct": "10/10",
+          "final_correct": "8/10",
+          "positive_coverage": "10/10",
+          "negative_false": "0/4",
+          "coverage_all": "10/14"
+        },
+        "verifier_rejection_reasons": {
+          "entity-missing": 341,
+          "attribute-coverage": 14,
+          "country-contradiction": 4,
+          "temporal-superseded-not-current": 1
+        }
+      },
+      "companies": {
+        "exact": {
+          "candidate_recall@5": "2/2",
+          "candidate_recall@20": "2/2",
+          "relevant_verifier_pass": "2/2",
+          "admitted_correct": "2/2",
+          "final_correct": "2/2",
+          "coverage": "2/2"
+        },
+        "paraphrase": {
+          "candidate_recall@5": "2/2",
+          "candidate_recall@20": "2/2",
+          "relevant_verifier_pass": "1/2",
+          "admitted_correct": "1/2",
+          "final_correct": "1/2",
+          "coverage": "1/2"
+        },
+        "thread": {
+          "candidate_recall@5": "2/2",
+          "candidate_recall@20": "2/2",
+          "relevant_verifier_pass": "2/2",
+          "admitted_correct": "2/2",
+          "final_correct": "2/2",
+          "coverage": "2/2"
+        },
+        "supersede": {
+          "candidate_recall@5": "2/2",
+          "candidate_recall@20": "2/2",
+          "relevant_verifier_pass": "2/2",
+          "admitted_correct": "2/2",
+          "final_correct": "2/2",
+          "coverage": "2/2"
+        },
+        "cross": {
+          "candidate_recall@5": "2/2",
+          "candidate_recall@20": "2/2",
+          "relevant_verifier_pass": "2/2",
+          "admitted_correct": "2/2",
+          "final_correct": "2/2",
+          "coverage": "2/2"
+        },
+        "hard": {
+          "false_accept": "0/2",
+          "unknown_correct": "2/2",
+          "coverage": "0/2"
+        },
+        "nomatch": {
+          "false_accept": "0/2",
+          "unknown_correct": "2/2",
+          "coverage": "0/2"
+        },
+        "overall": {
+          "candidate_recall@5": "10/10",
+          "candidate_recall@20": "10/10",
+          "relevant_verifier_pass": "9/10",
+          "admitted_correct": "9/10",
+          "final_correct": "9/10",
+          "positive_coverage": "9/10",
+          "negative_false": "0/4",
+          "coverage_all": "9/14"
+        },
+        "verifier_rejection_reasons": {
+          "entity-missing": 399,
+          "no-entity-binding-in-query": 29,
+          "attribute-coverage": 14,
+          "country-contradiction": 2
+        }
+      }
+    }
+  },
+  "verifier_inputs": [
+    "query text",
+    "context corpus_id/current_entity",
+    "candidate page+title+text",
+    "candidate corpus_id/status/source_type"
+  ],
+  "verifier_excluded_inputs": [
+    "rel",
+    "cat",
+    "expect",
+    "gold entity id"
+  ],
+  "commands": [
+    "../observer_retrieval_01_prep/.venv/bin/python run_documents.py dev",
+    "../observer_retrieval_01_prep/.venv/bin/python run_documents.py freeze",
+    "../observer_retrieval_01_prep/.venv/bin/python run_documents.py test"
+  ]
+}

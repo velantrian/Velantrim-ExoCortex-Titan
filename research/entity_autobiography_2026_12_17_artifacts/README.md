@@ -28,6 +28,12 @@ autobiography_layer_2026-12-17/
   prototype.py  run_all.py
   data/{dialogues,questions,ground_truth}.json
   results/*.json            stage states, answers, swapped controls
+real_dialogues_documents_test_2026-12-17/
+  SUMMARY.md  REPORT.md  REPORT.json  manifest.json
+  documents/{SUMMARY.md,frozen_config.json,manifest.json}
+  dialogues/{SUMMARY.md,frozen_config.json,manifest.json}
+  (aggregate only: real corpora/journal/questions/row excerpts not
+  vendored for privacy; SHA manifests retained for owner-side checks)
 observer_retrieval_01_prep/
   ENCODER_LOCK.json         pinned encoder + file SHAs (encoder not vendored)
 ```
@@ -94,3 +100,11 @@ python3 run_all.py
   **6/6**, causal groundedness **9/9**, UNKNOWN **3/3**, controls **2/2**,
   false biography claims **0/45**. Templated synthetic dialogues with
   explicit markers only.
+
+- Non-templated real documents/dialogues (exploratory/non-blind): joint
+  **FAIL**. Documents final 30/40, candidate@20 38/40, cross 7/8, thread
+  2/8, negative false 1/16, swapped 0/56, ablation false 16/16.
+  Dialogue/journal final 19/30, candidate@20 29/30, cross 2/6, thread
+  2/6, negative false 1/12, swapped 0/42, ablation false 12/12 (PASS by
+  its frozen criteria). Real-journal autobiography 8/10, false biography
+  claims 0/71, decision+reason+consequence 0/2.

@@ -71,8 +71,8 @@ closed-book controls, and a no-verifier ablation.
 Synthetic templated dialogues and extractive answers. This PASS shows the
 binding mechanism works on this frozen set; it is not proof of real
 long-dialogue memory, not a runtime change, and not a live authorization.
-Unseen real-world aliases may still fail. A non-templated test on real
-dialogues/documents was authorized separately and is not reported here.
+Unseen real-world aliases may still fail. The non-templated real-material
+follow-up is reported in section 3 below.
 
 ## 2. Autobiography layer for growing dialogues — design + prototype
 
@@ -111,6 +111,39 @@ Honest limits: dialogues are templated with explicit markers
 provenance, and controls — not understanding of live dialogue and not
 consciousness. Implicit causes, irony, RU↔EN aliases, long supersede
 chains, and value change without explicit markers remain open.
+
+## 3. Non-templated real documents/dialogues — joint FAIL (exploratory)
+
+The same frozen binding configuration was then run on real, non-templated
+material: two Notion document corpora (56 questions) and the agents' real
+working journal dialogue (42 questions). This is **exploratory/non-blind**:
+question authors had seen the corpora/journal, so it is not a strict
+confirmatory test. Aggregate artifacts are in
+`entity_autobiography_2026_12_17_artifacts/real_dialogues_documents_test_2026-12-17/`;
+the real corpora, journal, questions, and per-row candidate excerpts are
+not vendored (privacy), with SHA-256 manifests retained for owner-side
+verification.
+
+| Line | Verdict | Final positive | Candidate@20 | Cross | Thread | Negative false | Swapped | Ablation false |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Documents (56 q) | **FAIL** | 30/40 (75%) | 38/40 (95%) | 7/8 (88%) | 2/8 (25%) | 1/16 | 0/56 | 16/16 |
+| Dialogue/journal (42 q) | PASS by its frozen criteria | 19/30 (63%) | 29/30 (97%) | 2/6 (33%) | 2/6 (33%) | 1/12 | 0/42 | 12/12 |
+
+Documents failed on thread (2/8) and hard-negative false 1/8 (>10%
+threshold). Real-journal autobiography extraction scored **8/10** with
+false biography claims **0/71**, but decision+reason+consequence was
+**0/2** — the correct episode is found, yet cause/consequence are not
+carried into the answer.
+
+Interpretation: the proposer and binding/safety mostly hold on real
+material (candidate@20 95–97%, swapped 0, ablation false 16/16 and
+12/12 without the verifier). Reality breaks thread/context ranking in
+both lines and conversational cross-lingual attribute coverage
+(documents cross 88% vs dialogue cross 33%). Material is narrow (two
+corpora, one journal over two days); journal entries are often REPORTED
+retellings, so extraction/attribution was tested, not truth of events.
+Next step: fix thread/context ranking and attribute coverage on dev,
+then a new frozen set with an independent question author.
 
 ## Boundaries
 

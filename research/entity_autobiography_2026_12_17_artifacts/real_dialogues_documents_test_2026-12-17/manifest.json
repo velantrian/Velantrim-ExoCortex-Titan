@@ -1,0 +1,23 @@
+{
+  "owner_go_live": false,
+  "exploratory_non_blind": true,
+  "commands": [
+    "cd ~/workspace/sandbox/real_dialogues_documents_test_2026-12-17/documents && ../../observer_retrieval_01_prep/.venv/bin/python run_documents.py test",
+    "cd ~/workspace/sandbox/real_dialogues_documents_test_2026-12-17/dialogues && ../../observer_retrieval_01_prep/.venv/bin/python run_real_dialogues.py test"
+  ],
+  "sha256": {
+    "SUMMARY.md": "0048305a1059ea39573d0a26512213b499ee2da9dc7376eac3b89d781aacf58c",
+    "REPORT.md": "b8361e1cd0b360d9cf53e9e90cfd4429a7be170627a18200b8e9b960160117c3",
+    "REPORT.json": "7f2fd8f66bfd0c2ae54ed29bb3a61481ac2dc9c646c0deea37c473155dec3b59",
+    "documents/SUMMARY.md": "08b88269118f72632fe2f0ecd89c99b275c9931999f71c7c258a91bf7bf7386d",
+    "documents/REPORT.md": "380175baaad51e99ccfdf067ed4d9da6193b1e28165101af3f42906b73497069",
+    "documents/REPORT.json": "c8177d18458c06e2566615c90eef5ad68a325b9abbef2b775f7d521424fd5a83",
+    "documents/frozen_config.json": "d154636a111e159123c501b24ccbb0043e2fdd2654ad19afea98016d55ea756b",
+    "documents/manifest.json": "933a34d9536e0fc0036610b392fbb75a7503637ca30893a432b4a4f59532b06e",
+    "dialogues/SUMMARY.md": "494210e07b27885fdc59fe63446eb0d55d44025462fcf6aa8df6e612701f7222",
+    "dialogues/REPORT.md": "9b5176930a81dcbc73e0d67ae49e3925342e9bcd0edd49041dc1023918639375",
+    "dialogues/REPORT.json": "7bd034b77b3f05465c0351363692e8700c1515b0d49c0c98dfa3063cb6b3741e",
+    "dialogues/frozen_config.json": "bb1c20fb35f4643ad4041b75fb54d2fce63f823b838871d7eef93afc7d1f0e8f",
+    "dialogues/manifest.json": "2c8a4037f24b46796300b543647952872bbed268ff88e792b6a7e383641c2fc3"
+  }
+}

@@ -194,6 +194,12 @@ retrieval и не доказывает реальную память длинн�
 [entity-binding + автобиографический слой](research/ENTITY_BINDING_AUTOBIOGRAPHY_2026_12_17.ru.md);
 первичные артефакты — в
 [entity_autobiography_2026_12_17_artifacts](research/entity_autobiography_2026_12_17_artifacts/README.md).
+Нешаблонное продолжение на реальном материале (exploratory/non-blind) —
+совместный **FAIL**: документы final 30/40, thread 2/8, negative false
+1/16, swapped 0/56; диалог/журнал final 19/30, cross 2/6, thread 2/6,
+negative false 1/12, swapped 0/42; автобиография реального журнала 8/10,
+false biography claims 0/71. Открытые слабые места — thread/context
+ranking и разговорный cross по attribute coverage.
 
 ### MCP precision
 

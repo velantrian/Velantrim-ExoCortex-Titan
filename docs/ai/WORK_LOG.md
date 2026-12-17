@@ -31,8 +31,17 @@ claims 0/45.
 
 Neither result proves real long-dialogue memory or understanding, changes
 or enables runtime retrieval, or lifts DEF-08/11 HOLD. `OWNER_GO_LIVE=FALSE`.
-A non-templated test on real dialogues/documents is a separate authorized
-line and is not reported here. Documentation impact: `GITHUB_ONLY`.
+Non-templated real-material follow-up (exploratory/non-blind; question
+authors saw the corpora/journal): joint FAIL. Documents (56 questions)
+final 30/40, candidate@20 38/40, cross 7/8, thread 2/8, negative false
+1/16 (hard 1/8 above the 10% threshold), swapped 0/56, ablation false
+16/16 — FAIL on thread and hard false. Dialogue/journal (42 questions)
+final 19/30, candidate@20 29/30, cross 2/6, thread 2/6, negative false
+1/12, swapped 0/42, ablation false 12/12 — PASS by its frozen criteria.
+Real-journal autobiography 8/10, false biography claims 0/71,
+decision+reason+consequence 0/2. Aggregate artifacts only; real corpora,
+journal, questions, and per-row excerpts are not vendored (privacy), SHA
+manifests retained. Documentation impact: `GITHUB_ONLY`.
 
 ## 2026-12-17 — PR #558 review HOLD addressed: bases, ablation labels, primary artifacts
 

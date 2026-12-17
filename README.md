@@ -193,6 +193,12 @@ and neither proves real long-dialogue memory (`OWNER_GO_LIVE=FALSE`). See
 [entity binding + autobiography layer](research/ENTITY_BINDING_AUTOBIOGRAPHY_2026_12_17.en.md);
 primary artifacts are in
 [entity_autobiography_2026_12_17_artifacts](research/entity_autobiography_2026_12_17_artifacts/README.md).
+The non-templated real-material follow-up (exploratory/non-blind) was a
+joint **FAIL**: documents final 30/40, thread 2/8, negative false 1/16,
+swapped 0/56; dialogue/journal final 19/30, cross 2/6, thread 2/6,
+negative false 1/12, swapped 0/42; real-journal autobiography 8/10 with
+false biography claims 0/71. Thread/context ranking and conversational
+cross-lingual attribute coverage are the open weak points.
 
 ### MCP precision
 
