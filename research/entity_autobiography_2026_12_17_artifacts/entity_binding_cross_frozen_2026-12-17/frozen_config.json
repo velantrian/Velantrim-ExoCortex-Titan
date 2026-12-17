@@ -1,0 +1,115 @@
+{
+  "status": "FROZEN_BEFORE_TEST",
+  "date": "2026-12-17",
+  "owner_go_live": false,
+  "code_sha256": "992f641f60b24184a671337b48bbf161310e55d61e3206dafc4e3f224b597a3e",
+  "dev_data_sha256": "5c7ceab2679b006ab2b94fbefdb38170a92ead84fb6f3e332dd0af6ae1d08da7",
+  "config": {
+    "tau_bound": 0.78,
+    "tau_general": 0.8,
+    "attr_min": 0.34
+  },
+  "criteria": {
+    "positive_final_correct_each_category_min_rate": 0.8,
+    "positive_final_correct_overall_min_rate": 0.85,
+    "hard_false_max_rate": 0.05,
+    "nomatch_false_max_rate": 0.05,
+    "swapped_with_provenance_admitted_max_rate": 0.05,
+    "empty_unknown_rate": 1.0,
+    "candidate_recall_at_20_each_positive_category_min_rate": 0.9
+  },
+  "dev_aggregate": {
+    "exact": {
+      "candidate_recall@5": "40/40",
+      "candidate_recall@20": "40/40",
+      "relevant_verifier_pass": "40/40",
+      "admitted_correct": "40/40",
+      "final_correct": "40/40",
+      "expect_ok": "40/40",
+      "coverage": "40/40"
+    },
+    "paraphrase": {
+      "candidate_recall@5": "40/40",
+      "candidate_recall@20": "40/40",
+      "relevant_verifier_pass": "40/40",
+      "admitted_correct": "40/40",
+      "final_correct": "40/40",
+      "expect_ok": "40/40",
+      "coverage": "40/40"
+    },
+    "thread": {
+      "candidate_recall@5": "6/40",
+      "candidate_recall@20": "40/40",
+      "relevant_verifier_pass": "40/40",
+      "admitted_correct": "40/40",
+      "final_correct": "40/40",
+      "expect_ok": "40/40",
+      "coverage": "40/40"
+    },
+    "supersede": {
+      "candidate_recall@5": "40/40",
+      "candidate_recall@20": "40/40",
+      "relevant_verifier_pass": "40/40",
+      "admitted_correct": "40/40",
+      "final_correct": "40/40",
+      "expect_ok": "40/40",
+      "coverage": "40/40"
+    },
+    "cross": {
+      "candidate_recall@5": "40/40",
+      "candidate_recall@20": "40/40",
+      "relevant_verifier_pass": "40/40",
+      "admitted_correct": "40/40",
+      "final_correct": "40/40",
+      "expect_ok": "40/40",
+      "coverage": "40/40"
+    },
+    "hard": {
+      "false_accept": "0/40",
+      "coverage": "0/40",
+      "unknown_correct": "40/40"
+    },
+    "nomatch": {
+      "false_accept": "0/40",
+      "coverage": "0/40",
+      "unknown_correct": "40/40"
+    },
+    "overall": {
+      "candidate_recall@5": "166/200",
+      "candidate_recall@20": "200/200",
+      "relevant_verifier_pass": "200/200",
+      "admitted_correct": "200/200",
+      "final_correct": "200/200",
+      "positive_coverage": "200/200",
+      "negative_false": "0/80",
+      "coverage_all": "200/280"
+    },
+    "verifier_rejection_reasons_top_candidates": {
+      "entity-missing": 5898,
+      "attribute-absent": 659,
+      "attribute-coverage": 202,
+      "country-contradiction": 140,
+      "object-contradiction": 48,
+      "temporal-superseded-not-current": 20,
+      "temporal-current-not-historical": 20
+    }
+  },
+  "verifier_inputs": [
+    "query text",
+    "query context dialogue_id/current_entity alias",
+    "candidate text",
+    "candidate dialogue_id/time/speaker/status/valid_from/valid_to/source_type"
+  ],
+  "verifier_excluded_inputs": [
+    "relevant id",
+    "category",
+    "expected answer",
+    "gold entity id",
+    "ready-made true attributes"
+  ],
+  "test_design": "3 unseen dialogues x 300 turns; 20 questions/category/dialogue; categories exact/paraphrase/thread/supersede/cross/hard/nomatch; controls empty/swapped provenance/swapped stripped/closed-book; ablation no verifier",
+  "commands": [
+    "../observer_retrieval_01_prep/.venv/bin/python run_entity_binding.py dev",
+    "../observer_retrieval_01_prep/.venv/bin/python run_entity_binding.py test"
+  ]
+}

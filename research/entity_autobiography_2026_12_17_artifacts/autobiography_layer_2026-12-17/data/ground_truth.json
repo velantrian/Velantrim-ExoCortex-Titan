@@ -1,0 +1,319 @@
+{
+ "ground_truth": [
+  {
+   "id": "q-mira-goal",
+   "category": "goal",
+   "status": "known",
+   "keywords": [
+    "детские книги"
+   ],
+   "voices": [],
+   "metric": "supersede"
+  },
+  {
+   "id": "q-mira-value",
+   "category": "value",
+   "status": "known",
+   "keywords": [
+    "автономию"
+   ],
+   "voices": [],
+   "metric": "voice_attribution"
+  },
+  {
+   "id": "q-mira-object",
+   "category": "object",
+   "status": "known",
+   "keywords": [
+    "фриланс"
+   ],
+   "voices": [
+    "Лев"
+   ],
+   "metric": "voice_attribution"
+  },
+  {
+   "id": "q-mira-why",
+   "category": "why",
+   "status": "known",
+   "keywords": [
+    "перегрузка"
+   ],
+   "voices": [],
+   "metric": "causal"
+  },
+  {
+   "id": "q-mira-cons",
+   "category": "cons",
+   "status": "known",
+   "keywords": [
+    "выгоранию"
+   ],
+   "voices": [],
+   "metric": "causal"
+  },
+  {
+   "id": "q-mira-current",
+   "category": "current",
+   "status": "known",
+   "keywords": [
+    "студию на полставки"
+   ],
+   "voices": [],
+   "metric": "supersede"
+  },
+  {
+   "id": "q-mira-conflict",
+   "category": "conflict",
+   "status": "conflict",
+   "keywords": [
+    "Берлин"
+   ],
+   "voices": [
+    "Лев",
+    "Ана"
+   ],
+   "metric": "voice_attribution"
+  },
+  {
+   "id": "q-mira-path",
+   "category": "path",
+   "status": "known",
+   "keywords": [
+    "иллюстратором",
+    "детские книги"
+   ],
+   "voices": [],
+   "metric": "causal"
+  },
+  {
+   "id": "q-mira-order",
+   "category": "order",
+   "status": "known",
+   "keywords": [
+    "2025-01",
+    "2025-07"
+   ],
+   "voices": [],
+   "metric": "timeline"
+  },
+  {
+   "id": "q-mira-unknown",
+   "category": "unknown",
+   "status": "unknown",
+   "keywords": [],
+   "voices": [],
+   "metric": "unknown"
+  },
+  {
+   "id": "q-nord-goal",
+   "category": "goal",
+   "status": "known",
+   "keywords": [
+    "удержание команд"
+   ],
+   "voices": [],
+   "metric": "supersede"
+  },
+  {
+   "id": "q-nord-value",
+   "category": "value",
+   "status": "known",
+   "keywords": [
+    "доверие"
+   ],
+   "voices": [],
+   "metric": "voice_attribution"
+  },
+  {
+   "id": "q-nord-object",
+   "category": "object",
+   "status": "known",
+   "keywords": [
+    "беты"
+   ],
+   "voices": [
+    "Прия"
+   ],
+   "metric": "voice_attribution"
+  },
+  {
+   "id": "q-nord-why",
+   "category": "why",
+   "status": "known",
+   "keywords": [
+    "онбординг"
+   ],
+   "voices": [],
+   "metric": "causal"
+  },
+  {
+   "id": "q-nord-cons",
+   "category": "cons",
+   "status": "known",
+   "keywords": [
+    "оттоку"
+   ],
+   "voices": [],
+   "metric": "causal"
+  },
+  {
+   "id": "q-nord-current",
+   "category": "current",
+   "status": "known",
+   "keywords": [
+    "пилот с пятью"
+   ],
+   "voices": [],
+   "metric": "supersede"
+  },
+  {
+   "id": "q-nord-conflict",
+   "category": "conflict",
+   "status": "conflict",
+   "keywords": [
+    "исходный код"
+   ],
+   "voices": [
+    "Бен",
+    "Прия"
+   ],
+   "metric": "voice_attribution"
+  },
+  {
+   "id": "q-nord-path",
+   "category": "path",
+   "status": "known",
+   "keywords": [
+    "приватный архив",
+    "удержание"
+   ],
+   "voices": [],
+   "metric": "causal"
+  },
+  {
+   "id": "q-nord-order",
+   "category": "order",
+   "status": "known",
+   "keywords": [
+    "2025-01",
+    "2025-06"
+   ],
+   "voices": [],
+   "metric": "timeline"
+  },
+  {
+   "id": "q-nord-unknown",
+   "category": "unknown",
+   "status": "unknown",
+   "keywords": [],
+   "voices": [],
+   "metric": "unknown"
+  },
+  {
+   "id": "q-atlas-goal",
+   "category": "goal",
+   "status": "known",
+   "keywords": [
+    "каждую неделю"
+   ],
+   "voices": [],
+   "metric": "supersede"
+  },
+  {
+   "id": "q-atlas-value",
+   "category": "value",
+   "status": "known",
+   "keywords": [
+    "множество голосов"
+   ],
+   "voices": [],
+   "metric": "voice_attribution"
+  },
+  {
+   "id": "q-atlas-object",
+   "category": "object",
+   "status": "known",
+   "keywords": [
+    "консенсуса"
+   ],
+   "voices": [
+    "Мэй"
+   ],
+   "metric": "voice_attribution"
+  },
+  {
+   "id": "q-atlas-why",
+   "category": "why",
+   "status": "known",
+   "keywords": [
+    "задержки"
+   ],
+   "voices": [],
+   "metric": "causal"
+  },
+  {
+   "id": "q-atlas-cons",
+   "category": "cons",
+   "status": "known",
+   "keywords": [
+    "задержкам"
+   ],
+   "voices": [],
+   "metric": "causal"
+  },
+  {
+   "id": "q-atlas-current",
+   "category": "current",
+   "status": "known",
+   "keywords": [
+    "ротацию фасилитаторов"
+   ],
+   "voices": [],
+   "metric": "supersede"
+  },
+  {
+   "id": "q-atlas-conflict",
+   "category": "conflict",
+   "status": "conflict",
+   "keywords": [
+    "публичный архив"
+   ],
+   "voices": [
+    "Нур",
+    "Иван"
+   ],
+   "metric": "voice_attribution"
+  },
+  {
+   "id": "q-atlas-path",
+   "category": "path",
+   "status": "known",
+   "keywords": [
+    "архив историй",
+    "каждую неделю"
+   ],
+   "voices": [],
+   "metric": "causal"
+  },
+  {
+   "id": "q-atlas-order",
+   "category": "order",
+   "status": "known",
+   "keywords": [
+    "2025-01",
+    "2025-06"
+   ],
+   "voices": [],
+   "metric": "timeline"
+  },
+  {
+   "id": "q-atlas-unknown",
+   "category": "unknown",
+   "status": "unknown",
+   "keywords": [],
+   "voices": [],
+   "metric": "unknown"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "code_sha256": "992f641f60b24184a671337b48bbf161310e55d61e3206dafc4e3f224b597a3e",
+  "frozen_config_sha256": "e88d8d4f8755f46ff15f8bb1a83ba92c2b9825745ec371323cf8f238490cda7b",
+  "dev_data_sha256": "5c7ceab2679b006ab2b94fbefdb38170a92ead84fb6f3e332dd0af6ae1d08da7",
+  "test_data_sha256": "1b7b08aff18ad6b94b0d8f1aa13c8a4c8767a27143bef0fdef458b4ada5fcbb7",
+  "report_json_sha256": "5d2c9d324c3d8a0c8399d2a32f34673210d70db528d7644a47622d947e32ef5a",
+  "report_md_sha256": "1275773dbb498915f4342b9b462fa44a8b3d227bafa4be2570711d0d894ab87c",
+  "summary_sha256": "4f350da352f7907ab077ddfb0096f39cbda5ab631737c2cc8be080b54c719626",
+  "diagnosis_sha256": "018dd411b6d15bf6133e2f70701fb4534a6a5703650df835b6d62264d2bcded2",
+  "commands": [
+    "../observer_retrieval_01_prep/.venv/bin/python run_entity_binding.py dev",
+    "../observer_retrieval_01_prep/.venv/bin/python run_entity_binding.py test"
+  ],
+  "owner_go_live": false
+}

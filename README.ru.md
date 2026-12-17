@@ -181,6 +181,20 @@ recall@3 5/96 → 0/96, conflict 6/8, при этом false accepts упали �
 отчёты) — в
 [observer_retrieval_2026_12_17_artifacts](research/observer_retrieval_2026_12_17_artifacts/README.md).
 
+Продолжение того же дня добавило entity/dialogue-binding verifier с RU↔EN
+алиас-канонизацией: калибровка на dev, заморозка до test, совместный гейт
+пройден на шаблонной синтетике (final 300/300, cross RU↔EN 60/60, negative
+false accepts 0/120, чужая память допущена 0/420; ablation без verifier —
+false 120/120). Параллельный дизайн/прототип автобиографического слоя
+растущих диалогов (человек/компания/группа, отдельные voices, supersede,
+объяснение с provenance, честный `UNKNOWN`) дал voices 9/9, timeline 3/3,
+supersede 6/6, causal groundedness 9/9 и false biography claims 0/45 на
+шаблонной синтетике. Ни один результат не меняет и не включает runtime
+retrieval и не доказывает реальную память длинного диалога (`OWNER_GO_LIVE=FALSE`). См.
+[entity-binding + автобиографический слой](research/ENTITY_BINDING_AUTOBIOGRAPHY_2026_12_17.ru.md);
+первичные артефакты — в
+[entity_autobiography_2026_12_17_artifacts](research/entity_autobiography_2026_12_17_artifacts/README.md).
+
 ### MCP precision
 
 На текущей проверенной базе MCP — больше, чем dormant-модуль. `server.py` импортирует

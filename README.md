@@ -179,6 +179,21 @@ changed or enabled by these experiments. See
 primary v4/v4-blind artifacts (runners, frozen fixtures, raw reports) are in
 [observer_retrieval_2026_12_17_artifacts](research/observer_retrieval_2026_12_17_artifacts/README.md).
 
+A follow-up offline experiment the same day added an entity/dialogue-binding
+verifier with RU↔EN alias canonicalisation: calibrated on dev, frozen before
+test, it passed its joint gate on templated synthetic dialogues (final
+300/300, cross RU↔EN 60/60, negative false accepts 0/120, swapped-memory
+admitted 0/420; no-verifier ablation false 120/120). A parallel
+autobiography-layer design/prototype for growing dialogues
+(person/company/group, separate voices, supersede, provenance-cited
+explanation, honest `UNKNOWN`) scored voices 9/9, timeline 3/3, supersede
+6/6, causal groundedness 9/9 and false biography claims 0/45 on templated
+synthetic dialogues. Neither result changes or enables runtime retrieval,
+and neither proves real long-dialogue memory (`OWNER_GO_LIVE=FALSE`). See
+[entity binding + autobiography layer](research/ENTITY_BINDING_AUTOBIOGRAPHY_2026_12_17.en.md);
+primary artifacts are in
+[entity_autobiography_2026_12_17_artifacts](research/entity_autobiography_2026_12_17_artifacts/README.md).
+
 ### MCP precision
 
 MCP is more than a dormant module on the current audited base. `server.py` imports
