@@ -94,6 +94,35 @@ record often was not in the proposer's top-10 (paraphrase 22/48,
 cross-lingual 11/48 at recall@10). Next step, if pursued: blind verifier
 (attributes extracted from query text only) on a new frozen split.
 
+## v4-blind: blind verifier, FAIL (recall), safety held
+
+The oracle was removed: fixtures carry no `query_attributes`/`attributes`,
+and `verify(query_text, candidate_text)` sees only the two texts
+(intent/season/status parsed from text, RU/EN stems). Semantic proposer
+top-10, cosine gate, then blind verifier; semantic-only ablation at the
+same gate. New fixtures (216 records, 324 queries, dev 108 / test 216
+frozen), thresholds frozen before the run, zero false-accept growth per
+category. Dev selection (safety-first) froze A `min_kw=3`, B `tau=0.88`
+(2/6 admissible points). Test result: **FAIL**.
+
+| Metric (v4-blind test) | A | B | Verdict |
+|---|---:|---:|---|
+| Paraphrase + cross-lingual recall@3 | 5/96 | 0/96 | **FAIL (-5.2 pp, need +15 pp and >=70%)** |
+| Exact recall@3 | 48/48 | 48/48 | PASS |
+| Hard-negative false accepts | 48/48 | 0/48 | PASS (growth 0) |
+| No-match false / correct unknown | 8/16, 8/16 | 0/16, 16/16 | PASS |
+| All unknown-expected false accepts | 56/64 | 0/64 | PASS (growth 0) |
+| Conflict both-in-top3 | 8/8 | 6/8 | **FAIL (need >=7/8)** |
+| Context max chars | 378 | 252 | PASS (<=1200) |
+| Ablation: semantic-only unknown false | 48/64 | 0/64 with verifier | PASS (verifier reduces false) |
+
+Honest reading: the blind verifier works as a safety gate on this
+synthetic set (false accepts 48/64 semantic-only → 0/64), but at the
+safety-admissible cosine gate it rescues no paraphrase/cross-lingual
+recall. The bottleneck remains the proposer/gate frontier, not verifier
+oracle leakage. This is a dictionary attribute parser, not NLI or
+understanding; no runtime retriever was changed or enabled.
+
 ## Consequence for Titan
 
 - Do not wire semantic similarity into Titan retrieval on the basis of

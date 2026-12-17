@@ -96,6 +96,35 @@ top-10 proposer (paraphrase 22/48, cross-lingual 11/48 recall@10).
 Следующий шаг, если продолжать: blind verifier (атрибуты только из
 текста запроса) на новом frozen split.
 
+## v4-blind: blind verifier, FAIL (recall), safety удержана
+
+Oracle убран: в fixtures нет `query_attributes`/`attributes`, а
+`verify(query_text, candidate_text)` видит только два текста
+(intent/season/status парсятся из текста, стемы RU/EN). Semantic proposer
+top-10, cosine-гейт, затем blind verifier; semantic-only ablation при том
+же гейте. Новые fixtures (216 записей, 324 запроса, dev 108 / test 216
+frozen), пороги заморожены до запуска, ноль роста false accepts по
+категориям. Выбор по dev (safety-first) заморозил A `min_kw=3`, B
+`tau=0.88` (допустимых точек 2/6). Результат на test: **FAIL**.
+
+| Метрика (v4-blind test) | A | B | Вердикт |
+|---|---:|---:|---|
+| Paraphrase + cross-lingual recall@3 | 5/96 | 0/96 | **FAIL (-5,2 п.п., нужно +15 п.п. и >=70%)** |
+| Exact recall@3 | 48/48 | 48/48 | PASS |
+| Hard-negative false accepts | 48/48 | 0/48 | PASS (рост 0) |
+| No-match false / correct unknown | 8/16, 8/16 | 0/16, 16/16 | PASS |
+| Все unknown-expected false accepts | 56/64 | 0/64 | PASS (рост 0) |
+| Conflict both-in-top3 | 8/8 | 6/8 | **FAIL (нужно >=7/8)** |
+| Контекст max, символов | 378 | 252 | PASS (<=1200) |
+| Ablation: semantic-only unknown false | 48/64 | 0/64 с verifier | PASS (verifier снижает false) |
+
+Честное чтение: blind verifier работает как safety-гейт на этой
+синтетике (false accepts 48/64 semantic-only → 0/64), но на
+safety-допустимом cosine-гейте не спасает paraphrase/cross-lingual recall.
+Узкое место — граница proposer/гейт, а не oracle-утечка verifier. Это
+словарный парсер атрибутов, не NLI и не понимание; runtime retriever не
+изменялся и не включался.
+
 ## Следствие для Titan
 
 - Не подключать semantic similarity к retrieval Titan на основании одного

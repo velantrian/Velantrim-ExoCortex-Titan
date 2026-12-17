@@ -1,3 +1,7 @@
+## 2026-12-17 — Observer v4-blind: FAIL (recall), safety held, no runtime change
+
+Base `main@88b80a9a29fac71bec956e052529a80d7e5c2039`. Documentation-only EN/RU record: blind verifier (texts only, no oracle fields) ran in full on new frozen fixtures dev 108 / test 216; dev froze A `min_kw=3`, B `tau=0.88`. Test paraphrase/cross-lingual recall@3 5/96 → 0/96 FAIL, conflict 6/8 FAIL, unknown false accepts 56/64 → 0/64 (semantic-only ablation 48/64), exact 48/48. No runtime/DEF-08/11/HOLD change. Documentation impact: `GITHUB_ONLY`.
+
 ## 2026-12-17 — Observer v4 diagnostic: oracle verifier, no PASS claimed
 
 Base `main@88b80a9a29fac71bec956e052529a80d7e5c2039`. Documentation-only EN/RU record: v4 semantic
