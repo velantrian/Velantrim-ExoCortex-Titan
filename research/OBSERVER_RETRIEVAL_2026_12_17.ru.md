@@ -13,11 +13,15 @@
 false accepts. Пороги заморожены до запуска test split, включая строгое
 правило владельца: **ноль роста false accepts в каждой категории**.
 
-Состояние кода: Titan `main` на
+Состояния кода, раздельно: ранний эксперимент v1–v3 записан относительно
+Titan `main` на
 `d4007f8573479287ffd97b996ccb1dd01622ddcb`
-(`fix(query): honor the configured retrieval budget`). Это поведение
+(`fix(query): honor the configured retrieval budget`); разделы v4 /
+v4-blind ниже добавлены PR #558 поверх Titan `main` на
+`88b80a9a29fac71bec956e052529a80d7e5c2039` (merge PR #557). Это поведение
 retrieval budget уже в `main`; данная заметка не добавляет и не включает
-никакой retriever.
+никакой retriever, а офлайн-запуски на синтетике не исполняли и не
+меняли runtime-код Titan ни на одном из этих base.
 
 ## Результат: FAIL (честный отрицательный)
 
@@ -116,7 +120,10 @@ frozen), пороги заморожены до запуска, ноль рос�
 | Все unknown-expected false accepts | 56/64 | 0/64 | PASS (рост 0) |
 | Conflict both-in-top3 | 8/8 | 6/8 | **FAIL (нужно >=7/8)** |
 | Контекст max, символов | 378 | 252 | PASS (<=1200) |
-| Ablation: semantic-only unknown false | 48/64 | 0/64 с verifier | PASS (verifier снижает false) |
+
+Абляция (не колонки A/B выше): **semantic-only без verifier** дал 48/64
+unknown-expected false accepts; **с blind verifier** — 0/64, то есть
+verifier false accepts действительно снижает.
 
 Честное чтение: blind verifier работает как safety-гейт на этой
 синтетике (false accepts 48/64 semantic-only → 0/64), но на
@@ -124,6 +131,21 @@ safety-допустимом cosine-гейте не спасает paraphrase/cro
 Узкое место — граница proposer/гейт, а не oracle-утечка verifier. Это
 словарный парсер атрибутов, не NLI и не понимание; runtime retriever не
 изменялся и не включался.
+
+## Первичные артефакты и воспроизводимость
+
+ID экспериментов: `OBSERVER-RETRIEVAL-04-VERIFIER` (v4 oracle
+диагностика) и `OBSERVER-RETRIEVAL-04-BLIND-VERIFIER` (v4-blind).
+Runner, генераторы fixtures, замороженные fixtures с SHA манифестов,
+замороженные пороги, encoder lock, сырые отчёты
+(`REPORT.md`/`REPORT.json`), замороженные параметры и построчные
+результаты test лежат в
+[`observer_retrieval_2026_12_17_artifacts/`](observer_retrieval_2026_12_17_artifacts/README.md)
+с точными командами запуска. Сами зафиксированные файлы encoder не
+вендорятся: скачать их на зафиксированной ревизии и сверить SHA-256 с
+lock до запуска — любое несовпадение это STOP. Структурная проверка без
+модели: `python3 observer_retrieval_04_blind_verifier/run_v4_blind.py
+--check-only` внутри того каталога.
 
 ## Следствие для Titan
 

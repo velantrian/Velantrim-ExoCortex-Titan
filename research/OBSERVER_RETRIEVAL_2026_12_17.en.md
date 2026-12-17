@@ -13,10 +13,15 @@ keyword retrieval improves paraphrase and RU↔EN recall **without** increasing
 false accepts. Thresholds were frozen before the test split was run, including
 the owner's strict rule: **zero growth of false accepts in every category**.
 
-Base code state: Titan `main` at
+Base code states, kept separate: the early v1–v3 experiment was recorded
+against Titan `main` at
 `d4007f8573479287ffd97b996ccb1dd01622ddcb`
-(`fix(query): honor the configured retrieval budget`). That retrieval-budget
-behaviour is already in `main`; this note does not add or enable any retriever.
+(`fix(query): honor the configured retrieval budget`); the v4 / v4-blind
+sections below were added by PR #558 on top of Titan `main` at
+`88b80a9a29fac71bec956e052529a80d7e5c2039` (merge of PR #557). That
+retrieval-budget behaviour is already in `main`; this note does not add or
+enable any retriever, and the offline synthetic runs did not execute or
+modify Titan runtime code at either base.
 
 ## Result: FAIL (honest negative)
 
@@ -114,7 +119,10 @@ category. Dev selection (safety-first) froze A `min_kw=3`, B `tau=0.88`
 | All unknown-expected false accepts | 56/64 | 0/64 | PASS (growth 0) |
 | Conflict both-in-top3 | 8/8 | 6/8 | **FAIL (need >=7/8)** |
 | Context max chars | 378 | 252 | PASS (<=1200) |
-| Ablation: semantic-only unknown false | 48/64 | 0/64 with verifier | PASS (verifier reduces false) |
+
+Ablation (not the A/B columns above): **semantic-only without verifier**
+gave 48/64 unknown-expected false accepts; **with the blind verifier** it
+was 0/64 — the verifier does reduce false accepts.
 
 Honest reading: the blind verifier works as a safety gate on this
 synthetic set (false accepts 48/64 semantic-only → 0/64), but at the
@@ -122,6 +130,21 @@ safety-admissible cosine gate it rescues no paraphrase/cross-lingual
 recall. The bottleneck remains the proposer/gate frontier, not verifier
 oracle leakage. This is a dictionary attribute parser, not NLI or
 understanding; no runtime retriever was changed or enabled.
+
+## Primary artifacts and reproducibility
+
+Experiment IDs: `OBSERVER-RETRIEVAL-04-VERIFIER` (v4 oracle diagnostic)
+and `OBSERVER-RETRIEVAL-04-BLIND-VERIFIER` (v4-blind). Runners, fixture
+generators, frozen fixtures with manifest SHAs, frozen thresholds,
+encoder lock, raw reports (`REPORT.md`/`REPORT.json`), frozen parameters
+and per-query test rows are in
+[`observer_retrieval_2026_12_17_artifacts/`](observer_retrieval_2026_12_17_artifacts/README.md),
+with the exact commands. The pinned encoder files themselves are not
+vendored; download them at the pinned revision and verify SHA-256
+against the lock before running — any mismatch is a STOP. A model-free
+structural check is
+`python3 observer_retrieval_04_blind_verifier/run_v4_blind.py --check-only`
+inside that directory.
 
 ## Consequence for Titan
 

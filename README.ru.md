@@ -176,7 +176,10 @@ recall@3 5/96 → 0/96, conflict 6/8, при этом false accepts упали �
 (semantic-only ablation 48/64 — blind verifier false действительно
 снизил). Runtime retriever этими
 экспериментами не изменялся и не включался. См.
-[эксперимент Observer retrieval](research/OBSERVER_RETRIEVAL_2026_12_17.ru.md).
+[эксперимент Observer retrieval](research/OBSERVER_RETRIEVAL_2026_12_17.ru.md);
+первичные артефакты v4/v4-blind (runner, замороженные fixtures, сырые
+отчёты) — в
+[observer_retrieval_2026_12_17_artifacts](research/observer_retrieval_2026_12_17_artifacts/README.md).
 
 ### MCP precision
 

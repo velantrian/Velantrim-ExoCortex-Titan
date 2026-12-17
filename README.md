@@ -175,7 +175,9 @@ from query/candidate text only, no oracle fields) then ran in full and
 conflict 6/8, while false accepts fell to 0/64 (semantic-only ablation
 48/64, so the blind verifier did reduce false accepts). No runtime retriever was
 changed or enabled by these experiments. See
-[Observer retrieval experiment](research/OBSERVER_RETRIEVAL_2026_12_17.en.md).
+[Observer retrieval experiment](research/OBSERVER_RETRIEVAL_2026_12_17.en.md);
+primary v4/v4-blind artifacts (runners, frozen fixtures, raw reports) are in
+[observer_retrieval_2026_12_17_artifacts](research/observer_retrieval_2026_12_17_artifacts/README.md).
 
 ### MCP precision
 

@@ -1,0 +1,37 @@
+{
+  "experiment": "OBSERVER-RETRIEVAL-04-VERIFIER",
+  "status": "PREPARED_NOT_RUN",
+  "split_rule": "by concept_id first12 dev rest24 test; no v1-v3 concept reused",
+  "counts": {
+    "entries": 72,
+    "queries": 324,
+    "queries_by_split": {
+      "dev": 108,
+      "test": 216
+    },
+    "test_by_category": {
+      "exact": 48,
+      "paraphrase": 48,
+      "crosslingual": 48,
+      "hard_negative": 48,
+      "conflict": 8,
+      "no_match": 16
+    },
+    "dev_by_category": {
+      "exact": 24,
+      "paraphrase": 24,
+      "crosslingual": 24,
+      "hard_negative": 24,
+      "conflict": 4,
+      "no_match": 8
+    }
+  },
+  "sha256": {
+    "corpus.jsonl": "7bd58e588b4d427dfbd78a451e1b6e1eebd1e7876f4e6e30c6afc19387c15e94",
+    "queries.jsonl": "ec1b58b2ffaf5f914b28509aa837cda19ce1031053a3c44060e2048e21d23c17"
+  },
+  "top_k": 3,
+  "candidate_k": 10,
+  "context_budget_chars": 1200,
+  "validation": "structural only; no A/B, semantic or verifier evaluation run"
+}
