@@ -1,0 +1,28 @@
+{
+ "answers": [
+  {
+   "id": "control-swapped-subject",
+   "status": "unknown",
+   "text": "UNKNOWN: субъект диалога не совпадает с заявленным (swapped subject).",
+   "claims": [],
+   "citations": []
+  },
+  {
+   "id": "control-swapped-voices",
+   "status": "known",
+   "text": "Ана: Я возражаю против только фриланса: доход нестабилен.",
+   "claims": [
+    {
+     "kind": "fact",
+     "text": "Я возражаю против только фриланса: доход нестабилен.",
+     "citations": [
+      "p4"
+     ]
+    }
+   ],
+   "citations": [
+    "p4"
+   ]
+  }
+ ]
+}

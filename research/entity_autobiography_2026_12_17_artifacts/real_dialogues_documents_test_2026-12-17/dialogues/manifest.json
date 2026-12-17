@@ -1,0 +1,17 @@
+{
+ "owner_go_live": false,
+ "verdict": "PASS",
+ "sha256": {
+  "run_real_dialogues.py": "5aed06723b23738c7b3014f5acfa9a862e1d5adf7315f01848698af7e3d9db8f",
+  "parse_journal.py": "861c22dbf897c192d371837f4f2e09d1073be171b458b7e96a5a34789017072d",
+  "questions_dev.json": "f433d91564b973a1c7d6d3150ee7ad72c78b1c6d51b01b60efc4d847fd7c8fc6",
+  "questions_test.json": "16f7168716db0e4a132a35f90bd3df4188e2e87dcf1f4b73c73731c76759afb1",
+  "frozen_config.json": "bb1c20fb35f4643ad4041b75fb54d2fce63f823b838871d7eef93afc7d1f0e8f",
+  "dev_results.json": "31542fbf9e9920dddc423779d973e71876f44c8f3c3d95fd85bad146e23d8e2a",
+  "REPORT.json": "7bd034b77b3f05465c0351363692e8700c1515b0d49c0c98dfa3063cb6b3741e",
+  "REPORT.md": "9b5176930a81dcbc73e0d67ae49e3925342e9bcd0edd49041dc1023918639375",
+  "SUMMARY.md": "494210e07b27885fdc59fe63446eb0d55d44025462fcf6aa8df6e612701f7222",
+  "make_report.py": "e9f8650e1c043f661aee08349eb7a92f317de2d5f27f7fd88cd2e619375f8d0b",
+  "test_run.log": "9c09c4c1a00b3abe4485d7a64d01a6eb9b44b8fa18eb6feb17acebafa9ebcf10"
+ }
+}

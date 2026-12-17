@@ -1,0 +1,700 @@
+{
+ "subjects": {
+  "mira": {
+   "claimed_subject": {
+    "id": "mira",
+    "name": "Мира",
+    "type": "person"
+   },
+   "events": [
+    {
+     "turn_id": "p1",
+     "time": "2025-01",
+     "voice": "Мира",
+     "type": "goal",
+     "text": "Моя цель — стать иллюстратором и жить за счёт книг.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "own_statement",
+     "status": "superseded",
+     "superseded_by": "p7"
+    },
+    {
+     "turn_id": "p2",
+     "time": "2025-01",
+     "voice": "Мира",
+     "type": "value",
+     "text": "Я ценю автономию и медленную работу.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "own_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "p3",
+     "time": "2025-02",
+     "voice": "Мира",
+     "type": "decision",
+     "text": "Я решила работать только на фрилансе, потому что хочу сама выбирать проекты.",
+     "cause": "хочу сама выбирать проекты",
+     "topic": null,
+     "stance": null,
+     "epistemic": "own_statement",
+     "status": "superseded",
+     "superseded_by": "p6"
+    },
+    {
+     "turn_id": "p4",
+     "time": "2025-02",
+     "voice": "Лев",
+     "type": "objection",
+     "text": "Я возражаю против только фриланса: доход нестабилен.",
+     "cause": null,
+     "topic": null,
+     "stance": "against",
+     "epistemic": "other_report",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "p5",
+     "time": "2025-06",
+     "voice": "Мира",
+     "type": "consequence",
+     "text": "Фриланс привёл к перегрузке и выгоранию.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "own_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "p6",
+     "time": "2025-07",
+     "voice": "Мира",
+     "type": "decision",
+     "text": "Вместо только фриланса теперь я выбираю студию на полставки, потому что перегрузка разрушала здоровье.",
+     "cause": "перегрузка разрушала здоровье",
+     "topic": null,
+     "stance": null,
+     "epistemic": "own_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "p7",
+     "time": "2025-07",
+     "voice": "Мира",
+     "type": "goal",
+     "text": "Теперь моя цель — детские книги и устойчивый ритм.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "own_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "p8",
+     "time": "2025-09",
+     "voice": "Лев",
+     "type": "fact",
+     "text": "Я за переезд Миры в Берлин ради издательств.",
+     "cause": null,
+     "topic": "location",
+     "stance": "for",
+     "epistemic": "other_report",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "p9",
+     "time": "2025-09",
+     "voice": "Ана",
+     "type": "fact",
+     "text": "Я против переезда Миры в Берлин: поддержка семьи важнее.",
+     "cause": null,
+     "topic": "location",
+     "stance": "against",
+     "epistemic": "other_report",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "p10",
+     "time": "2025-10",
+     "voice": "Мира",
+     "type": "fact",
+     "text": "Причину моего интереса к рисованию мы никогда не обсуждали.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "own_statement",
+     "status": "active",
+     "superseded_by": null
+    }
+   ],
+   "processed": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10"
+   ],
+   "conflicts": [
+    {
+     "topic": "location",
+     "voices": [
+      "Лев",
+      "Ана"
+     ],
+     "turn_ids": [
+      "p8",
+      "p9"
+     ],
+     "status": "open"
+    }
+   ],
+   "binding": {
+    "claimed": "mira",
+    "detected": "mira",
+    "mentions": {
+     "mira": 2
+    },
+    "status": "ok"
+   },
+   "autobiography": [
+    {
+     "kind": "fact",
+     "text": "2025-01 Мира: Моя цель — стать иллюстратором и жить за счёт книг.",
+     "citations": [
+      "p1"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-01 Мира: Я ценю автономию и медленную работу.",
+     "citations": [
+      "p2"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-02 Мира: Я решила работать только на фрилансе, потому что хочу сама выбирать проекты.",
+     "citations": [
+      "p3"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-02 Лев: Я возражаю против только фриланса: доход нестабилен.",
+     "citations": [
+      "p4"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-06 Мира: Фриланс привёл к перегрузке и выгоранию.",
+     "citations": [
+      "p5"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-07 Мира: Вместо только фриланса теперь я выбираю студию на полставки, потому что перегрузка разрушала здоровье.",
+     "citations": [
+      "p6"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-07 Мира: Теперь моя цель — детские книги и устойчивый ритм.",
+     "citations": [
+      "p7"
+     ]
+    },
+    {
+     "kind": "interpretation",
+     "text": "Путь цели: от «Моя цель — стать иллюстратором и жить за счёт книг.» к «Теперь моя цель — детские книги и устойчивый ритм.»",
+     "citations": [
+      "p1",
+      "p7"
+     ]
+    }
+   ]
+  },
+  "nordwind": {
+   "claimed_subject": {
+    "id": "nordwind",
+    "name": "Nordwind Labs",
+    "type": "company"
+   },
+   "events": [
+    {
+     "turn_id": "c1",
+     "time": "2025-01",
+     "voice": "Сара",
+     "type": "goal",
+     "text": "Цель Nordwind Labs — создать приватный архив для малых команд.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "superseded",
+     "superseded_by": "c7"
+    },
+    {
+     "turn_id": "c2",
+     "time": "2025-01",
+     "voice": "Прия",
+     "type": "value",
+     "text": "Наша ценность — доверие пользователей и прозрачные цены.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "c3",
+     "time": "2025-02",
+     "voice": "Бен",
+     "type": "decision",
+     "text": "Мы решили запустить закрытую бету, потому что нужно проверить безопасность.",
+     "cause": "нужно проверить безопасность",
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "superseded",
+     "superseded_by": "c6"
+    },
+    {
+     "turn_id": "c4",
+     "time": "2025-02",
+     "voice": "Прия",
+     "type": "objection",
+     "text": "Я возражаю против быстрой беты: поддержка будет слишком дорогой.",
+     "cause": null,
+     "topic": null,
+     "stance": "against",
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "c5",
+     "time": "2025-05",
+     "voice": "Сара",
+     "type": "consequence",
+     "text": "Бета привела к оттоку первых команд из-за сложного онбординга.",
+     "cause": "сложного онбординга",
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "c6",
+     "time": "2025-06",
+     "voice": "Бен",
+     "type": "decision",
+     "text": "Вместо закрытой беты теперь мы выбираем пилот с пятью командами, потому что онбординг оказался сложным.",
+     "cause": "онбординг оказался сложным",
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "c7",
+     "time": "2025-06",
+     "voice": "Сара",
+     "type": "goal",
+     "text": "Теперь цель Nordwind Labs — надёжный пилот и удержание команд.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "c8",
+     "time": "2025-08",
+     "voice": "Бен",
+     "type": "fact",
+     "text": "Я за открытый исходный код ради доверия.",
+     "cause": null,
+     "topic": "open_code",
+     "stance": "for",
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "c9",
+     "time": "2025-08",
+     "voice": "Прия",
+     "type": "fact",
+     "text": "Я против открытого исходного кода: конкуренты скопируют продукт.",
+     "cause": null,
+     "topic": "open_code",
+     "stance": "against",
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "c10",
+     "time": "2025-09",
+     "voice": "Сара",
+     "type": "fact",
+     "text": "Причину основания Nordwind Labs мы в этих диалогах не обсуждали.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    }
+   ],
+   "processed": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "conflicts": [
+    {
+     "topic": "open_code",
+     "voices": [
+      "Бен",
+      "Прия"
+     ],
+     "turn_ids": [
+      "c8",
+      "c9"
+     ],
+     "status": "open"
+    }
+   ],
+   "binding": {
+    "claimed": "nordwind",
+    "detected": "nordwind",
+    "mentions": {
+     "nordwind": 3
+    },
+    "status": "ok"
+   },
+   "autobiography": [
+    {
+     "kind": "fact",
+     "text": "2025-01 Сара: Цель Nordwind Labs — создать приватный архив для малых команд.",
+     "citations": [
+      "c1"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-01 Прия: Наша ценность — доверие пользователей и прозрачные цены.",
+     "citations": [
+      "c2"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-02 Бен: Мы решили запустить закрытую бету, потому что нужно проверить безопасность.",
+     "citations": [
+      "c3"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-02 Прия: Я возражаю против быстрой беты: поддержка будет слишком дорогой.",
+     "citations": [
+      "c4"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-05 Сара: Бета привела к оттоку первых команд из-за сложного онбординга.",
+     "citations": [
+      "c5"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-06 Бен: Вместо закрытой беты теперь мы выбираем пилот с пятью командами, потому что онбординг оказался сложным.",
+     "citations": [
+      "c6"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-06 Сара: Теперь цель Nordwind Labs — надёжный пилот и удержание команд.",
+     "citations": [
+      "c7"
+     ]
+    },
+    {
+     "kind": "interpretation",
+     "text": "Путь цели: от «Цель Nordwind Labs — создать приватный архив для малых команд.» к «Теперь цель Nordwind Labs — надёжный пилот и удержание команд.»",
+     "citations": [
+      "c1",
+      "c7"
+     ]
+    }
+   ]
+  },
+  "atlas_circle": {
+   "claimed_subject": {
+    "id": "atlas_circle",
+    "name": "Atlas Circle",
+    "type": "group"
+   },
+   "events": [
+    {
+     "turn_id": "g1",
+     "time": "2025-01",
+     "voice": "Нур",
+     "type": "goal",
+     "text": "Цель Atlas Circle — создать общий архив историй района.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "superseded",
+     "superseded_by": "g7"
+    },
+    {
+     "turn_id": "g2",
+     "time": "2025-01",
+     "voice": "Мэй",
+     "type": "value",
+     "text": "Наша ценность — множество голосов, а не один рассказчик.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "g3",
+     "time": "2025-02",
+     "voice": "Иван",
+     "type": "decision",
+     "text": "Мы решили принимать решения только консенсусом, потому что важно равенство.",
+     "cause": "важно равенство",
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "superseded",
+     "superseded_by": "g6"
+    },
+    {
+     "turn_id": "g4",
+     "time": "2025-02",
+     "voice": "Мэй",
+     "type": "objection",
+     "text": "Я возражаю против только консенсуса: встречи стали слишком долгими.",
+     "cause": null,
+     "topic": null,
+     "stance": "against",
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "g5",
+     "time": "2025-05",
+     "voice": "Нур",
+     "type": "consequence",
+     "text": "Консенсус привёл к задержкам публикации архива.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "g6",
+     "time": "2025-06",
+     "voice": "Иван",
+     "type": "decision",
+     "text": "Вместо только консенсуса теперь мы выбираем ротацию фасилитаторов, потому что задержки блокировали архив.",
+     "cause": "задержки блокировали архив",
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "g7",
+     "time": "2025-06",
+     "voice": "Мэй",
+     "type": "goal",
+     "text": "Теперь цель Atlas Circle — публиковать архив каждую неделю.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "g8",
+     "time": "2025-08",
+     "voice": "Нур",
+     "type": "fact",
+     "text": "Я за публичный архив для всех жителей.",
+     "cause": null,
+     "topic": "public_archive",
+     "stance": "for",
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "g9",
+     "time": "2025-08",
+     "voice": "Иван",
+     "type": "fact",
+     "text": "Я против публичного архива без согласия рассказчиков.",
+     "cause": null,
+     "topic": "public_archive",
+     "stance": "against",
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "g10",
+     "time": "2025-09",
+     "voice": "Нур",
+     "type": "fact",
+     "text": "Причину названия Atlas Circle мы не обсуждали.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    }
+   ],
+   "processed": [
+    "g1",
+    "g2",
+    "g3",
+    "g4",
+    "g5",
+    "g6",
+    "g7",
+    "g8",
+    "g9",
+    "g10"
+   ],
+   "conflicts": [
+    {
+     "topic": "public_archive",
+     "voices": [
+      "Нур",
+      "Иван"
+     ],
+     "turn_ids": [
+      "g8",
+      "g9"
+     ],
+     "status": "open"
+    }
+   ],
+   "binding": {
+    "claimed": "atlas_circle",
+    "detected": "atlas_circle",
+    "mentions": {
+     "atlas_circle": 3
+    },
+    "status": "ok"
+   },
+   "autobiography": [
+    {
+     "kind": "fact",
+     "text": "2025-01 Нур: Цель Atlas Circle — создать общий архив историй района.",
+     "citations": [
+      "g1"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-01 Мэй: Наша ценность — множество голосов, а не один рассказчик.",
+     "citations": [
+      "g2"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-02 Иван: Мы решили принимать решения только консенсусом, потому что важно равенство.",
+     "citations": [
+      "g3"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-02 Мэй: Я возражаю против только консенсуса: встречи стали слишком долгими.",
+     "citations": [
+      "g4"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-05 Нур: Консенсус привёл к задержкам публикации архива.",
+     "citations": [
+      "g5"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-06 Иван: Вместо только консенсуса теперь мы выбираем ротацию фасилитаторов, потому что задержки блокировали архив.",
+     "citations": [
+      "g6"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-06 Мэй: Теперь цель Atlas Circle — публиковать архив каждую неделю.",
+     "citations": [
+      "g7"
+     ]
+    },
+    {
+     "kind": "interpretation",
+     "text": "Путь цели: от «Цель Atlas Circle — создать общий архив историй района.» к «Теперь цель Atlas Circle — публиковать архив каждую неделю.»",
+     "citations": [
+      "g1",
+      "g7"
+     ]
+    }
+   ]
+  }
+ }
+}

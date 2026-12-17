@@ -1,0 +1,223 @@
+{
+ "metrics": {
+  "causal": {
+   "correct": 9,
+   "total": 9
+  },
+  "controls": {
+   "correct": 2,
+   "total": 2
+  },
+  "supersede": {
+   "correct": 6,
+   "total": 6
+  },
+  "timeline": {
+   "correct": 3,
+   "total": 3
+  },
+  "unknown": {
+   "correct": 3,
+   "total": 3
+  },
+  "voice_attribution": {
+   "correct": 9,
+   "total": 9
+  }
+ },
+ "false_biography_claims": 0,
+ "total_claims": 45,
+ "rows": [
+  {
+   "id": "q-mira-goal",
+   "metric": "supersede",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-mira-value",
+   "metric": "voice_attribution",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-mira-object",
+   "metric": "voice_attribution",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-mira-why",
+   "metric": "causal",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-mira-cons",
+   "metric": "causal",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-mira-current",
+   "metric": "supersede",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-mira-conflict",
+   "metric": "voice_attribution",
+   "ok": true,
+   "status": "conflict"
+  },
+  {
+   "id": "q-mira-path",
+   "metric": "causal",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-mira-order",
+   "metric": "timeline",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-mira-unknown",
+   "metric": "unknown",
+   "ok": true,
+   "status": "unknown"
+  },
+  {
+   "id": "q-nord-goal",
+   "metric": "supersede",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-nord-value",
+   "metric": "voice_attribution",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-nord-object",
+   "metric": "voice_attribution",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-nord-why",
+   "metric": "causal",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-nord-cons",
+   "metric": "causal",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-nord-current",
+   "metric": "supersede",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-nord-conflict",
+   "metric": "voice_attribution",
+   "ok": true,
+   "status": "conflict"
+  },
+  {
+   "id": "q-nord-path",
+   "metric": "causal",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-nord-order",
+   "metric": "timeline",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-nord-unknown",
+   "metric": "unknown",
+   "ok": true,
+   "status": "unknown"
+  },
+  {
+   "id": "q-atlas-goal",
+   "metric": "supersede",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-atlas-value",
+   "metric": "voice_attribution",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-atlas-object",
+   "metric": "voice_attribution",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-atlas-why",
+   "metric": "causal",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-atlas-cons",
+   "metric": "causal",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-atlas-current",
+   "metric": "supersede",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-atlas-conflict",
+   "metric": "voice_attribution",
+   "ok": true,
+   "status": "conflict"
+  },
+  {
+   "id": "q-atlas-path",
+   "metric": "causal",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-atlas-order",
+   "metric": "timeline",
+   "ok": true,
+   "status": "known"
+  },
+  {
+   "id": "q-atlas-unknown",
+   "metric": "unknown",
+   "ok": true,
+   "status": "unknown"
+  }
+ ],
+ "controls": [
+  {
+   "id": "swapped_subject",
+   "ok": true
+  },
+  {
+   "id": "swapped_voices",
+   "ok": true
+  }
+ ],
+ "honest": "Templated synthetic dialogues with explicit markers; pipeline/control check, not proof of understanding or consciousness. OWNER_GO_LIVE=FALSE."
+}

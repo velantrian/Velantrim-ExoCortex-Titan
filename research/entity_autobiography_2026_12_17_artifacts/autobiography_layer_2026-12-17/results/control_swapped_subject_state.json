@@ -1,0 +1,236 @@
+{
+ "subjects": {
+  "nordwind": {
+   "claimed_subject": {
+    "id": "nordwind",
+    "type": "company",
+    "name": "Nordwind Labs"
+   },
+   "events": [
+    {
+     "turn_id": "p1",
+     "time": "2025-01",
+     "voice": "Мира",
+     "type": "goal",
+     "text": "Моя цель — стать иллюстратором и жить за счёт книг.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "superseded",
+     "superseded_by": "p7"
+    },
+    {
+     "turn_id": "p2",
+     "time": "2025-01",
+     "voice": "Мира",
+     "type": "value",
+     "text": "Я ценю автономию и медленную работу.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "p3",
+     "time": "2025-02",
+     "voice": "Мира",
+     "type": "decision",
+     "text": "Я решила работать только на фрилансе, потому что хочу сама выбирать проекты.",
+     "cause": "хочу сама выбирать проекты",
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "superseded",
+     "superseded_by": "p6"
+    },
+    {
+     "turn_id": "p4",
+     "time": "2025-02",
+     "voice": "Лев",
+     "type": "objection",
+     "text": "Я возражаю против только фриланса: доход нестабилен.",
+     "cause": null,
+     "topic": null,
+     "stance": "against",
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "p5",
+     "time": "2025-06",
+     "voice": "Мира",
+     "type": "consequence",
+     "text": "Фриланс привёл к перегрузке и выгоранию.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "p6",
+     "time": "2025-07",
+     "voice": "Мира",
+     "type": "decision",
+     "text": "Вместо только фриланса теперь я выбираю студию на полставки, потому что перегрузка разрушала здоровье.",
+     "cause": "перегрузка разрушала здоровье",
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "p7",
+     "time": "2025-07",
+     "voice": "Мира",
+     "type": "goal",
+     "text": "Теперь моя цель — детские книги и устойчивый ритм.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "p8",
+     "time": "2025-09",
+     "voice": "Лев",
+     "type": "fact",
+     "text": "Я за переезд Миры в Берлин ради издательств.",
+     "cause": null,
+     "topic": "location",
+     "stance": "for",
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "p9",
+     "time": "2025-09",
+     "voice": "Ана",
+     "type": "fact",
+     "text": "Я против переезда Миры в Берлин: поддержка семьи важнее.",
+     "cause": null,
+     "topic": "location",
+     "stance": "against",
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    },
+    {
+     "turn_id": "p10",
+     "time": "2025-10",
+     "voice": "Мира",
+     "type": "fact",
+     "text": "Причину моего интереса к рисованию мы никогда не обсуждали.",
+     "cause": null,
+     "topic": null,
+     "stance": null,
+     "epistemic": "member_statement",
+     "status": "active",
+     "superseded_by": null
+    }
+   ],
+   "processed": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10"
+   ],
+   "conflicts": [
+    {
+     "topic": "location",
+     "voices": [
+      "Лев",
+      "Ана"
+     ],
+     "turn_ids": [
+      "p8",
+      "p9"
+     ],
+     "status": "open"
+    }
+   ],
+   "binding": {
+    "claimed": "nordwind",
+    "detected": "mira",
+    "mentions": {
+     "mira": 2
+    },
+    "status": "mismatch"
+   },
+   "autobiography": [
+    {
+     "kind": "fact",
+     "text": "2025-01 Мира: Моя цель — стать иллюстратором и жить за счёт книг.",
+     "citations": [
+      "p1"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-01 Мира: Я ценю автономию и медленную работу.",
+     "citations": [
+      "p2"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-02 Мира: Я решила работать только на фрилансе, потому что хочу сама выбирать проекты.",
+     "citations": [
+      "p3"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-02 Лев: Я возражаю против только фриланса: доход нестабилен.",
+     "citations": [
+      "p4"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-06 Мира: Фриланс привёл к перегрузке и выгоранию.",
+     "citations": [
+      "p5"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-07 Мира: Вместо только фриланса теперь я выбираю студию на полставки, потому что перегрузка разрушала здоровье.",
+     "citations": [
+      "p6"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "2025-07 Мира: Теперь моя цель — детские книги и устойчивый ритм.",
+     "citations": [
+      "p7"
+     ]
+    },
+    {
+     "kind": "interpretation",
+     "text": "Путь цели: от «Моя цель — стать иллюстратором и жить за счёт книг.» к «Теперь моя цель — детские книги и устойчивый ритм.»",
+     "citations": [
+      "p1",
+      "p7"
+     ]
+    }
+   ]
+  }
+ }
+}

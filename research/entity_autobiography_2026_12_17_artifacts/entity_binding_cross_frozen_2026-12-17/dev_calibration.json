@@ -1,0 +1,5672 @@
+[
+  {
+    "config": {
+      "tau_bound": 0.62,
+      "tau_general": 0.8,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.62
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.62,
+      "tau_general": 0.8,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.62
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.62,
+      "tau_general": 0.8,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.62
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.62,
+      "tau_general": 0.85,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.62
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.62,
+      "tau_general": 0.85,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.62
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.62,
+      "tau_general": 0.85,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.62
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.62,
+      "tau_general": 0.88,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.62
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.62,
+      "tau_general": 0.88,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.62
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.62,
+      "tau_general": 0.88,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.62
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.66,
+      "tau_general": 0.8,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.66
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.66,
+      "tau_general": 0.8,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.66
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.66,
+      "tau_general": 0.8,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.66
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.66,
+      "tau_general": 0.85,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.66
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.66,
+      "tau_general": 0.85,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.66
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.66,
+      "tau_general": 0.85,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.66
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.66,
+      "tau_general": 0.88,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.66
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.66,
+      "tau_general": 0.88,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.66
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.66,
+      "tau_general": 0.88,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.66
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.7,
+      "tau_general": 0.8,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.7
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.7,
+      "tau_general": 0.8,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.7
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.7,
+      "tau_general": 0.8,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.7
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.7,
+      "tau_general": 0.85,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.7
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.7,
+      "tau_general": 0.85,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.7
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.7,
+      "tau_general": 0.85,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.7
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.7,
+      "tau_general": 0.88,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.7
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.7,
+      "tau_general": 0.88,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.7
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.7,
+      "tau_general": 0.88,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.7
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.74,
+      "tau_general": 0.8,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.74
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.74,
+      "tau_general": 0.8,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.74
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.74,
+      "tau_general": 0.8,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.74
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.74,
+      "tau_general": 0.85,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.74
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.74,
+      "tau_general": 0.85,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.74
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.74,
+      "tau_general": 0.85,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.74
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.74,
+      "tau_general": 0.88,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.74
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.74,
+      "tau_general": 0.88,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.74
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.74,
+      "tau_general": 0.88,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.74
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.78,
+      "tau_general": 0.8,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.78
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.78,
+      "tau_general": 0.8,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.78
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.78,
+      "tau_general": 0.8,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.78
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.78,
+      "tau_general": 0.85,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.78
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.78,
+      "tau_general": 0.85,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.78
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.78,
+      "tau_general": 0.85,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.78
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.78,
+      "tau_general": 0.88,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.78
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.78,
+      "tau_general": 0.88,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.78
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.78,
+      "tau_general": 0.88,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "200/200",
+        "final_correct": "200/200",
+        "positive_coverage": "200/200",
+        "negative_false": "0/80",
+        "coverage_all": "200/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      200,
+      40,
+      0,
+      0.78
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.82,
+      "tau_general": 0.8,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "38/40",
+        "final_correct": "38/40",
+        "expect_ok": "38/40",
+        "coverage": "38/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "198/200",
+        "final_correct": "198/200",
+        "positive_coverage": "198/200",
+        "negative_false": "0/80",
+        "coverage_all": "198/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      198,
+      38,
+      0,
+      0.82
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.82,
+      "tau_general": 0.8,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "38/40",
+        "final_correct": "38/40",
+        "expect_ok": "38/40",
+        "coverage": "38/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "198/200",
+        "final_correct": "198/200",
+        "positive_coverage": "198/200",
+        "negative_false": "0/80",
+        "coverage_all": "198/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      198,
+      38,
+      0,
+      0.82
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.82,
+      "tau_general": 0.8,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "38/40",
+        "final_correct": "38/40",
+        "expect_ok": "38/40",
+        "coverage": "38/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "198/200",
+        "final_correct": "198/200",
+        "positive_coverage": "198/200",
+        "negative_false": "0/80",
+        "coverage_all": "198/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      198,
+      38,
+      0,
+      0.82
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.82,
+      "tau_general": 0.85,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "38/40",
+        "final_correct": "38/40",
+        "expect_ok": "38/40",
+        "coverage": "38/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "198/200",
+        "final_correct": "198/200",
+        "positive_coverage": "198/200",
+        "negative_false": "0/80",
+        "coverage_all": "198/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      198,
+      38,
+      0,
+      0.82
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.82,
+      "tau_general": 0.85,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "38/40",
+        "final_correct": "38/40",
+        "expect_ok": "38/40",
+        "coverage": "38/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "198/200",
+        "final_correct": "198/200",
+        "positive_coverage": "198/200",
+        "negative_false": "0/80",
+        "coverage_all": "198/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      198,
+      38,
+      0,
+      0.82
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.82,
+      "tau_general": 0.85,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "38/40",
+        "final_correct": "38/40",
+        "expect_ok": "38/40",
+        "coverage": "38/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "198/200",
+        "final_correct": "198/200",
+        "positive_coverage": "198/200",
+        "negative_false": "0/80",
+        "coverage_all": "198/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      198,
+      38,
+      0,
+      0.82
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.82,
+      "tau_general": 0.88,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "38/40",
+        "final_correct": "38/40",
+        "expect_ok": "38/40",
+        "coverage": "38/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "198/200",
+        "final_correct": "198/200",
+        "positive_coverage": "198/200",
+        "negative_false": "0/80",
+        "coverage_all": "198/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      198,
+      38,
+      0,
+      0.82
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.82,
+      "tau_general": 0.88,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "38/40",
+        "final_correct": "38/40",
+        "expect_ok": "38/40",
+        "coverage": "38/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "198/200",
+        "final_correct": "198/200",
+        "positive_coverage": "198/200",
+        "negative_false": "0/80",
+        "coverage_all": "198/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      198,
+      38,
+      0,
+      0.82
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.82,
+      "tau_general": 0.88,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "38/40",
+        "final_correct": "38/40",
+        "expect_ok": "38/40",
+        "coverage": "38/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "198/200",
+        "final_correct": "198/200",
+        "positive_coverage": "198/200",
+        "negative_false": "0/80",
+        "coverage_all": "198/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      198,
+      38,
+      0,
+      0.82
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.85,
+      "tau_general": 0.8,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "17/40",
+        "final_correct": "17/40",
+        "expect_ok": "17/40",
+        "coverage": "17/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "14/40",
+        "final_correct": "14/40",
+        "expect_ok": "14/40",
+        "coverage": "14/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "151/200",
+        "final_correct": "151/200",
+        "positive_coverage": "151/200",
+        "negative_false": "0/80",
+        "coverage_all": "151/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      151,
+      14,
+      0,
+      0.85
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.85,
+      "tau_general": 0.8,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "17/40",
+        "final_correct": "17/40",
+        "expect_ok": "17/40",
+        "coverage": "17/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "14/40",
+        "final_correct": "14/40",
+        "expect_ok": "14/40",
+        "coverage": "14/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "151/200",
+        "final_correct": "151/200",
+        "positive_coverage": "151/200",
+        "negative_false": "0/80",
+        "coverage_all": "151/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      151,
+      14,
+      0,
+      0.85
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.85,
+      "tau_general": 0.8,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "17/40",
+        "final_correct": "17/40",
+        "expect_ok": "17/40",
+        "coverage": "17/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "14/40",
+        "final_correct": "14/40",
+        "expect_ok": "14/40",
+        "coverage": "14/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "151/200",
+        "final_correct": "151/200",
+        "positive_coverage": "151/200",
+        "negative_false": "0/80",
+        "coverage_all": "151/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      151,
+      14,
+      0,
+      0.85
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.85,
+      "tau_general": 0.85,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "17/40",
+        "final_correct": "17/40",
+        "expect_ok": "17/40",
+        "coverage": "17/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "14/40",
+        "final_correct": "14/40",
+        "expect_ok": "14/40",
+        "coverage": "14/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "151/200",
+        "final_correct": "151/200",
+        "positive_coverage": "151/200",
+        "negative_false": "0/80",
+        "coverage_all": "151/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      151,
+      14,
+      0,
+      0.85
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.85,
+      "tau_general": 0.85,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "17/40",
+        "final_correct": "17/40",
+        "expect_ok": "17/40",
+        "coverage": "17/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "14/40",
+        "final_correct": "14/40",
+        "expect_ok": "14/40",
+        "coverage": "14/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "151/200",
+        "final_correct": "151/200",
+        "positive_coverage": "151/200",
+        "negative_false": "0/80",
+        "coverage_all": "151/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      151,
+      14,
+      0,
+      0.85
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.85,
+      "tau_general": 0.85,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "17/40",
+        "final_correct": "17/40",
+        "expect_ok": "17/40",
+        "coverage": "17/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "14/40",
+        "final_correct": "14/40",
+        "expect_ok": "14/40",
+        "coverage": "14/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "151/200",
+        "final_correct": "151/200",
+        "positive_coverage": "151/200",
+        "negative_false": "0/80",
+        "coverage_all": "151/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      151,
+      14,
+      0,
+      0.85
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.85,
+      "tau_general": 0.88,
+      "attr_min": 0.34
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "17/40",
+        "final_correct": "17/40",
+        "expect_ok": "17/40",
+        "coverage": "17/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "14/40",
+        "final_correct": "14/40",
+        "expect_ok": "14/40",
+        "coverage": "14/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "151/200",
+        "final_correct": "151/200",
+        "positive_coverage": "151/200",
+        "negative_false": "0/80",
+        "coverage_all": "151/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      151,
+      14,
+      0,
+      0.85
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.85,
+      "tau_general": 0.88,
+      "attr_min": 0.5
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "17/40",
+        "final_correct": "17/40",
+        "expect_ok": "17/40",
+        "coverage": "17/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "14/40",
+        "final_correct": "14/40",
+        "expect_ok": "14/40",
+        "coverage": "14/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "151/200",
+        "final_correct": "151/200",
+        "positive_coverage": "151/200",
+        "negative_false": "0/80",
+        "coverage_all": "151/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 202,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      151,
+      14,
+      0,
+      0.85
+    ]
+  },
+  {
+    "config": {
+      "tau_bound": 0.85,
+      "tau_general": 0.88,
+      "attr_min": 0.67
+    },
+    "aggregate": {
+      "exact": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "paraphrase": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "thread": {
+        "candidate_recall@5": "6/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "17/40",
+        "final_correct": "17/40",
+        "expect_ok": "17/40",
+        "coverage": "17/40"
+      },
+      "supersede": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "40/40",
+        "final_correct": "40/40",
+        "expect_ok": "40/40",
+        "coverage": "40/40"
+      },
+      "cross": {
+        "candidate_recall@5": "40/40",
+        "candidate_recall@20": "40/40",
+        "relevant_verifier_pass": "40/40",
+        "admitted_correct": "14/40",
+        "final_correct": "14/40",
+        "expect_ok": "14/40",
+        "coverage": "14/40"
+      },
+      "hard": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "nomatch": {
+        "false_accept": "0/40",
+        "coverage": "0/40",
+        "unknown_correct": "40/40"
+      },
+      "overall": {
+        "candidate_recall@5": "166/200",
+        "candidate_recall@20": "200/200",
+        "relevant_verifier_pass": "200/200",
+        "admitted_correct": "151/200",
+        "final_correct": "151/200",
+        "positive_coverage": "151/200",
+        "negative_false": "0/80",
+        "coverage_all": "151/280"
+      },
+      "verifier_rejection_reasons_top_candidates": {
+        "entity-missing": 5898,
+        "attribute-absent": 659,
+        "attribute-coverage": 216,
+        "country-contradiction": 140,
+        "object-contradiction": 48,
+        "temporal-superseded-not-current": 20,
+        "temporal-current-not-historical": 20
+      }
+    },
+    "score": [
+      true,
+      151,
+      14,
+      0,
+      0.85
+    ]
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "status": "FAIL_JOINT_REAL_TEST__DIALOGUES_PASS_DOCUMENTS_FAIL",
+  "exploratory_non_blind": true,
+  "owner_go_live": false,
+  "documents": {
+    "verdict": "FAIL",
+    "questions": 56,
+    "final_positive": "30/40",
+    "candidate_at_20": "38/40",
+    "exact": "8/8",
+    "paraphrase": "6/8",
+    "thread": "2/8",
+    "supersede": "7/8",
+    "cross": "7/8",
+    "hard_false": "1/8",
+    "nomatch_false": "0/8",
+    "swapped_admitted": "0/56",
+    "empty_unknown": "56/56",
+    "ablation_negative_false": "16/16"
+  },
+  "dialogues": {
+    "verdict": "PASS_FROZEN_CRITERIA",
+    "questions": 42,
+    "final_positive": "19/30",
+    "candidate_at_20": "29/30",
+    "exact": "6/6",
+    "paraphrase": "3/6",
+    "thread": "2/6",
+    "supersede": "6/6",
+    "cross": "2/6",
+    "hard_false": "0/6",
+    "nomatch_false": "1/6",
+    "swapped_admitted": "0/42",
+    "empty_unknown": "42/42",
+    "ablation_negative_false": "12/12",
+    "autobiography": "8/10",
+    "false_biography_claims": "0/71"
+  },
+  "honest_limits": [
+    "Question authors saw corpora/journal: exploratory, not strict confirmatory.",
+    "Real but narrow: two Notion corpora and one agent journal over two days; journal entries often REPORTED, extraction/attribution tested, not truth of events.",
+    "Thread/context weak in both lines; cross strong on documents, weak on dialogue; country gate over whole chunk allowed one hard false.",
+    "Extractive answers; no live/runtime proof. OWNER_GO_LIVE=FALSE."
+  ],
+  "commands": [
+    "cd ~/workspace/sandbox/real_dialogues_documents_test_2026-12-17/documents && ../../observer_retrieval_01_prep/.venv/bin/python run_documents.py test",
+    "cd ~/workspace/sandbox/real_dialogues_documents_test_2026-12-17/dialogues && ../../observer_retrieval_01_prep/.venv/bin/python run_real_dialogues.py test"
+  ]
+}

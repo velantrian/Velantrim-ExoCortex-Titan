@@ -1,0 +1,11 @@
+{
+ "answers": [
+  {
+   "id": "control-swapped-subject",
+   "status": "unknown",
+   "text": "UNKNOWN: субъект диалога не совпадает с заявленным (swapped subject).",
+   "claims": [],
+   "citations": []
+  }
+ ]
+}

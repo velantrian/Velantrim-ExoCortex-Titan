@@ -1,3 +1,48 @@
+## 2026-12-17 — Entity binding + cross RU↔EN frozen PASS; autobiography layer design/prototype (offline synthetic, no runtime change)
+
+Base `main@80e42192948c88cd4131e8d5a3350dc47ad3585c` (merge of PR #558).
+Documentation/research-only EN/RU record plus primary artifacts under
+`research/entity_autobiography_2026_12_17_artifacts/`.
+
+Entity/dialogue-binding verifier (query text + dialogue/entity context +
+candidate text/provenance only; no relevant id, category, expected answer,
+gold entity, or ready-made attributes): dialogue provenance and
+entity match after transliteration/RU↔EN alias canonicalisation, with
+country/object/direction/number contradiction, supersede-status, and
+absent-attribute rejection, otherwise honest `UNKNOWN`. Calibrated on dev
+only and frozen before test (`tau_bound=0.78`, `tau_general=0.80`,
+`attr_min=0.34`; code/data SHA-256 in frozen config/manifest). Frozen test
+on 3 unseen templated synthetic dialogues × 300 turns, 420 questions:
+final 300/300, cross RU↔EN 60/60, negative false accepts 0/120, swapped
+memory admitted 0/420 (also 0/420 metadata-stripped), empty/closed-book
+unknown 420/420; no-verifier ablation final 191/300, false 120/120.
+Joint frozen gate PASS on this synthetic set only; proposer thread
+candidate@5 remains weak (14/60, candidate@20 60/60).
+
+Parallel autobiography-layer design + prototype for growing dialogues
+(person/company/group): episodes with separate voices and provenance,
+decisions/causes/consequences, supersede without deletion, open conflicts
+without a silent winner, borrowed autobiography ≠ own experience,
+extractive narrative with turn citations and honest `UNKNOWN`. Templated
+synthetic evidence (3 subjects, 30 turns in 3 growth stages with reload,
+30 questions + 2 controls): voices 9/9, timeline 3/3, supersede 6/6,
+causal groundedness 9/9, UNKNOWN 3/3, controls 2/2, false biography
+claims 0/45.
+
+Neither result proves real long-dialogue memory or understanding, changes
+or enables runtime retrieval, or lifts DEF-08/11 HOLD. `OWNER_GO_LIVE=FALSE`.
+Non-templated real-material follow-up (exploratory/non-blind; question
+authors saw the corpora/journal): joint FAIL. Documents (56 questions)
+final 30/40, candidate@20 38/40, cross 7/8, thread 2/8, negative false
+1/16 (hard 1/8 above the 10% threshold), swapped 0/56, ablation false
+16/16 — FAIL on thread and hard false. Dialogue/journal (42 questions)
+final 19/30, candidate@20 29/30, cross 2/6, thread 2/6, negative false
+1/12, swapped 0/42, ablation false 12/12 — PASS by its frozen criteria.
+Real-journal autobiography 8/10, false biography claims 0/71,
+decision+reason+consequence 0/2. Aggregate artifacts only; real corpora,
+journal, questions, and per-row excerpts are not vendored (privacy), SHA
+manifests retained. Documentation impact: `GITHUB_ONLY`.
+
 ## 2026-12-17 — PR #558 review HOLD addressed: bases, ablation labels, primary artifacts
 
 Independent review (Cue) of PR #558 at reviewed head `7eda3b0241e0099471aed39c7059670ac07d3e5c` on base `main@88b80a9a29fac71bec956e052529a80d7e5c2039`: 7/7 check-runs SUCCESS on that exact head, but overall PR status pending — aggregate `Titan aggregate merge evidence` reports "pull request is Draft", so no aggregate success is claimed for a draft head. This follow-up separates the early v1–v3 base (`d4007f85…`) from the v4/v4-blind PR base (`88b80a9a…`) in EN/RU, labels the ablation explicitly (semantic-only without verifier 48/64; with blind verifier 0/64), and adds the primary artifacts under `research/observer_retrieval_2026_12_17_artifacts/` (experiment IDs `OBSERVER-RETRIEVAL-04-VERIFIER` / `OBSERVER-RETRIEVAL-04-BLIND-VERIFIER`, runners, fixture generators, frozen fixtures + manifest SHAs, thresholds, encoder lock, raw `REPORT.md`/`REPORT.json`, frozen params, test rows; encoder files not vendored, SHA-verified download required). Exact-head CI and aggregate state for the new head are recorded on the PR, not claimed here. No runtime/DEF-08/11/HOLD change. Documentation impact: `GITHUB_ONLY`.

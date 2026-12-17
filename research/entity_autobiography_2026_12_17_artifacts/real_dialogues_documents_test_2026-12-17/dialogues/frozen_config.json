@@ -1,0 +1,42 @@
+{
+ "status": "FROZEN_BEFORE_TEST",
+ "date": "2026-12-17",
+ "owner_go_live": false,
+ "non_blind_exploratory": true,
+ "split": "dev dt<2026-12-16 17:00; test dt>=2026-12-16 17:00",
+ "config": {
+  "tau_bound": 0.78,
+  "tau_general": 0.8,
+  "attr_min": 0.34
+ },
+ "criteria": {
+  "candidate_recall_at_20_positive_min_rate": 0.75,
+  "final_correct_positive_overall_min_rate": 0.55,
+  "final_correct_each_positive_category_min_rate": 0.33,
+  "hard_false_max": "2/6",
+  "nomatch_false_max": "1/6",
+  "swapped_with_provenance_admitted_max_rate": 0.1,
+  "empty_unknown_rate": 1.0,
+  "ablation_negative_false_gte_verifier": true,
+  "autobiography_correct_min": "7/10",
+  "false_biography_claims_max_rate": 0.05
+ },
+ "sha256": {
+  "run_real_dialogues.py": "5aed06723b23738c7b3014f5acfa9a862e1d5adf7315f01848698af7e3d9db8f",
+  "parse_journal.py": "861c22dbf897c192d371837f4f2e09d1073be171b458b7e96a5a34789017072d",
+  "questions_dev.json": "f433d91564b973a1c7d6d3150ee7ad72c78b1c6d51b01b60efc4d847fd7c8fc6",
+  "questions_test.json": "16f7168716db0e4a132a35f90bd3df4188e2e87dcf1f4b73c73731c76759afb1"
+ },
+ "journal_snapshot_sha256": "5ed0177ee1b02d50545bb6e52cbbf3f0f72f3c3354aa94afa76406ac5aa6d68f",
+ "verifier_inputs": [
+  "query text",
+  "context dialogue_id",
+  "candidate heading/text/voice/dt/dialogue_id"
+ ],
+ "verifier_excluded": [
+  "rel",
+  "category",
+  "expect",
+  "ground truth"
+ ]
+}
