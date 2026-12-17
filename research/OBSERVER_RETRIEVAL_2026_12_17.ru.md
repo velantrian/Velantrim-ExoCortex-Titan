@@ -73,6 +73,29 @@ paraphrase/cross-lingual recall. Это честная граница safety/rec
 этой синтетики и этого encoder, а не доказательство, что никакой дизайн
 её не перейдёт. Runtime retriever не изменялся и не включался.
 
+## v4 диагностика: proposer + oracle verifier (не PASS verifier)
+
+Четвёртый дизайн разделил semantic proposer (top-10 кандидатов) и
+атрибутный verifier. Аудит до запуска нашёл: verifier получал
+`query_attributes` с истинным entity — oracle-подсказку. Запуск (GO
+владельца, 2026-12-17) записан только как **диагностика proposer**;
+blind verifier не тестировался, PASS verifier не заявляется. Новый
+frozen split dev 108 / test 216.
+
+| Метрика (v4 test) | Результат |
+|---|---:|
+| Proposer paraphrase+cross-lingual recall@10 | 33/96 |
+| Proposer paraphrase+cross-lingual recall@3 | 18/96 |
+| Semantic-only top-3 unknown false accepts | 64/64 |
+| Oracle-verifier B paraphrase+cross recall@3 | 33/96 (ниже порога 70%) |
+| Oracle-verifier B unknown false accepts | 0/64 (oracle, не доказательство) |
+| Exact / conflict | 48/48, 8/8 |
+
+Даже с oracle recall ниже порога: relevant запись часто не попадала в
+top-10 proposer (paraphrase 22/48, cross-lingual 11/48 recall@10).
+Следующий шаг, если продолжать: blind verifier (атрибуты только из
+текста запроса) на новом frozen split.
+
 ## Следствие для Titan
 
 - Не подключать semantic similarity к retrieval Titan на основании одного

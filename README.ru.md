@@ -167,7 +167,9 @@ extras/configuration и деградируют к более узким путя
 по замороженному правилу нуля роста. Safety-first продолжения тоже не
 прошли: v2 — INCONCLUSIVE_DEV (допустимых dev-точек 0/168, test не
 открывался), v3 удержал false accepts 0/64, но recall не спас
-(paraphrase/cross-lingual 0/96 → 0/96, FAIL). Runtime retriever этими
+(paraphrase/cross-lingual 0/96 → 0/96, FAIL). Запуск v4 proposer+verifier — только диагностика: у verifier была
+oracle-подсказка (истинный entity), proposer paraphrase/cross-lingual
+recall@10 — 33/96, PASS verifier не заявляется. Runtime retriever этими
 экспериментами не изменялся и не включался. См.
 [эксперимент Observer retrieval](research/OBSERVER_RETRIEVAL_2026_12_17.ru.md).
 

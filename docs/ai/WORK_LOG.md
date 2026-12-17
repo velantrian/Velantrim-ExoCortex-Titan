@@ -1,3 +1,13 @@
+## 2026-12-17 — Observer v4 diagnostic: oracle verifier, no PASS claimed
+
+Base `main@88b80a9a29fac71bec956e052529a80d7e5c2039`. Documentation-only EN/RU record: v4 semantic
+proposer + attribute verifier ran as a diagnostic after a pre-run audit
+found the verifier received true entity (oracle). Test proposer
+paraphrase/cross-lingual recall@10 33/96, semantic-only unknown false
+accepts 64/64, oracle-B recall@3 33/96 and false 0/64 (oracle, not
+evidence). Blind verifier NOT tested, no runtime/DEF-08/11/HOLD change.
+Documentation impact: `GITHUB_ONLY`.
+
 ## 2026-12-17 — Observer retrieval offline experiment: FAIL, no runtime change
 
 Base `main@d4007f8573479287ffd97b996ccb1dd01622ddcb`. Documentation-only
