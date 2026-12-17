@@ -1,3 +1,16 @@
+## 2026-12-17 — Observer retrieval offline experiment: FAIL, no runtime change
+
+Base `main@d4007f8573479287ffd97b996ccb1dd01622ddcb`. Documentation-only
+record (EN/RU) of a synthetic offline A/B: semantic-only selection raised
+paraphrase/cross-lingual recall@3 0/64 → 52/64 but grew unknown-expected
+false accepts 0/22 → 17/22, FAIL under the owner's frozen zero-growth rule.
+Safety-first follow-ups: v2 INCONCLUSIVE_DEV (0/168 admissible dev points;
+keyword path bypassed abstention, test not opened); v3 fixed the abstention
+gate, new frozen split dev 108 / test 216, froze alpha=0.2 tau=0.92
+delta=0.06, and FAILED on recall (paraphrase/cross-lingual 0/96 → 0/96)
+while holding false accepts at 0/64 (growth 0). No code, wiring, activation, DEF-08/11
+status, or HOLD change. Documentation impact: `GITHUB_ONLY`.
+
 ## 2026-12-11 — O-5 / P1: reasoning text is no longer returned as the answer (draft, not merged)
 
 Base `main@2a7154cd1f83635c9fb9a0ff6b7a6665102e0ddc`. Branch carries two accepted commits: `ab4b1833f3c949ad1d05c813a770afaf6cdb95da` (structural: `_openai_message_text` returns visible `content` only) and `bea792f852b5a1ac20b144d6884bceec14d1df02` (diagnostics: `reason` / `finish_reason` on the empty-response error), plus this documentation commit.

@@ -1,0 +1,81 @@
+# 🔍 Observer retrieval experiment — 2026-12-17
+
+**English** · [Русский](OBSERVER_RETRIEVAL_2026_12_17.ru.md)
+
+> Status: offline synthetic experiment. **No Titan runtime change.**
+> `OWNER_GO_LIVE=FALSE`. Similarity is a candidate signal, never evidence.
+
+## What was tested
+
+Whether adding a local multilingual semantic signal
+(`intfloat/multilingual-e5-small`, pinned revision, ONNX fp32, CPU) to
+keyword retrieval improves paraphrase and RU↔EN recall **without** increasing
+false accepts. Thresholds were frozen before the test split was run, including
+the owner's strict rule: **zero growth of false accepts in every category**.
+
+Base code state: Titan `main` at
+`d4007f8573479287ffd97b996ccb1dd01622ddcb`
+(`fix(query): honor the configured retrieval budget`). That retrieval-budget
+behaviour is already in `main`; this note does not add or enable any retriever.
+
+## Result: FAIL (honest negative)
+
+Test split, 122 synthetic queries, keyword-only (A) vs the frozen runner (B):
+
+| Metric | A | B | Verdict |
+|---|---:|---:|---|
+| Paraphrase + cross-lingual recall@3 | 0/64 | 52/64 | PASS |
+| Exact recall@3 | 32/32 | 32/32 | PASS |
+| Hard-negative false accepts | 0/16 | 16/16 | **FAIL (+16)** |
+| No-match false accepts | 0/6 | 1/6 | **FAIL (+1)** |
+| All unknown-expected false accepts | 0/22 | 17/22 | **FAIL (+17)** |
+| Conflict both-in-top3 | 4/4 | 4/4 | PASS |
+
+## Why it failed
+
+Dev-set selection chose `alpha=1.0`, i.e. effectively semantic-only, and the
+dev objective traded safety for recall (already 8/10 false accepts on dev).
+The FAIL is valid for that frozen runner; it does **not** prove that a
+safety-first keyword+semantic design cannot work.
+
+## Safety-first follow-ups: v2 INCONCLUSIVE_DEV, v3 FAIL (recall)
+
+A second design (v2) used a new frozen split, lexicographic dev selection
+(false accepts = 0 first, recall second), `alpha` restricted below 1, and a
+dual cosine/margin abstain gate. After the owner lowered its RAM gate, v2 ran
+and was **INCONCLUSIVE_DEV**: 0/168 dev grid points were admissible because
+its keyword path (`keyword hit >= 1`) bypassed keyword-only abstention
+(`min_kw=3`); the test split was not opened.
+
+A third design (v3) fixed that gate: a candidate passes only via
+`kw_count >= a_min_kw`, or as the single semantic top-1 with
+`cosine >= tau` and `margin >= delta`; otherwise the answer is honest
+`unknown`. New frozen split (dev 108 / test 216 synthetic queries),
+thresholds frozen before the run, zero false-accept growth per category.
+Dev selection found 56/168 admissible points and froze
+`alpha=0.2, tau=0.92, delta=0.06` (A `min_kw=3`). Test result: **FAIL**.
+
+| Metric (v3 test) | A | B | Verdict |
+|---|---:|---:|---|
+| Paraphrase + cross-lingual recall@3 | 0/96 | 0/96 | **FAIL (gain 0 pp, need +15 pp and >=70%)** |
+| Exact recall@3 | 48/48 | 48/48 | PASS |
+| Hard-negative false accepts | 0/48 | 0/48 | PASS (growth 0) |
+| No-match false / correct unknown | 0/16, 16/16 | 0/16, 16/16 | PASS |
+| All unknown-expected false accepts | 0/64 | 0/64 | PASS (growth 0) |
+| Conflict both-in-top3 | 8/8 | 8/8 | PASS |
+| Context max chars | 365 | 251 | PASS (<=1200) |
+
+Safety held exactly, but the admissible semantic-rescue point rescued
+nothing: every dev point with zero false accepts also had zero
+paraphrase/cross-lingual recall. That is the honest safety/recall frontier
+for this synthetic setup and encoder, not proof that no design can cross it.
+No runtime retriever was changed or enabled.
+
+## Consequence for Titan
+
+- Do not wire semantic similarity into Titan retrieval on the basis of
+  recall alone; honest `unknown` / abstain behaviour is a hard gate.
+- Any future confirmatory run needs a new frozen split, pre-declared
+  safety-first objective, and zero false-accept growth per category.
+- DEF-08/DEF-11 status is unchanged by this experiment: owner decision 1A
+  stands, P-105 is not accepted, and the overall HOLD was not lifted here.
