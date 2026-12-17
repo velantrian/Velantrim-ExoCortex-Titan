@@ -161,6 +161,13 @@ executes every signal on every request. The base package has no mandatory third-
 dependencies; dense and some enhanced retrieval paths require optional extras/configuration
 and degrade to narrower paths when unavailable.
 
+An offline synthetic experiment on 2026-12-17 found that a semantic-only
+configuration raised paraphrase/cross-lingual recall@3 (0/64 → 52/64) but
+broke honest `unknown` behaviour (false accepts 0/22 → 17/22): **FAIL**
+under the frozen zero-growth rule. No runtime retriever was changed or
+enabled by that experiment. See
+[Observer retrieval experiment](research/OBSERVER_RETRIEVAL_2026_12_17.en.md).
+
 ### MCP precision
 
 MCP is more than a dormant module on the current audited base. `server.py` imports

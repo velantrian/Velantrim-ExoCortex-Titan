@@ -161,6 +161,13 @@ embeddings, optional graph signals и ranking fusion. Это **не** значи
 сторонних зависимостей; dense и некоторые enhanced retrieval paths требуют optional
 extras/configuration и деградируют к более узким путям, когда они недоступны.
 
+Офлайн-эксперимент на синтетике 2026-12-17 показал: semantic-only
+конфигурация подняла paraphrase/cross-lingual recall@3 (0/64 → 52/64), но
+сломала честное поведение `unknown` (false accepts 0/22 → 17/22): **FAIL**
+по замороженному правилу нуля роста. Runtime retriever этим экспериментом
+не изменялся и не включался. См.
+[эксперимент Observer retrieval](research/OBSERVER_RETRIEVAL_2026_12_17.ru.md).
+
 ### MCP precision
 
 На текущей проверенной базе MCP — больше, чем dormant-модуль. `server.py` импортирует
