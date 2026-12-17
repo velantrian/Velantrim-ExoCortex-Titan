@@ -1,0 +1,48 @@
+{
+  "experiment": "OBSERVER-RETRIEVAL-04-BLIND-VERIFIER",
+  "status": "PREPARED_NOT_RUN",
+  "supersedes": "observer_retrieval_04_verifier (oracle query_attributes, never run)",
+  "blind_rule": "verifier receives only query text + candidate text; no query_attributes, concept_id, relevant_ids or entry id",
+  "split_rule": "by concept_id first12 dev rest24 test; concepts reused from never-run v4",
+  "counts": {
+    "entries": 216,
+    "queries": 324,
+    "variants_per_concept_lang": 3,
+    "queries_by_split": {
+      "dev": 108,
+      "test": 216
+    },
+    "test_by_category": {
+      "exact": 48,
+      "paraphrase": 48,
+      "crosslingual": 48,
+      "hard_negative": 48,
+      "conflict": 8,
+      "no_match": 16
+    },
+    "dev_by_category": {
+      "exact": 24,
+      "paraphrase": 24,
+      "crosslingual": 24,
+      "hard_negative": 24,
+      "conflict": 4,
+      "no_match": 8
+    }
+  },
+  "sha256": {
+    "corpus.jsonl": "171d672b4f9fcee364508ef41c722670f70e5d76e4d1341b114f3f818f55adc0",
+    "queries.jsonl": "e5ac325799acce744c3516314060a831b77b320e7b423979a5b2e3ddf706419a"
+  },
+  "top_k": 3,
+  "candidate_k": 10,
+  "context_budget_chars": 1200,
+  "tau_grid": [
+    0.7,
+    0.76,
+    0.8,
+    0.84,
+    0.88,
+    0.92
+  ],
+  "validation": "structural only; no A/B, semantic or verifier evaluation run"
+}

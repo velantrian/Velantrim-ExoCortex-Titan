@@ -167,9 +167,17 @@ broke honest `unknown` behaviour (false accepts 0/22 → 17/22): **FAIL**
 under the frozen zero-growth rule. Safety-first follow-ups also did not
 pass: v2 was INCONCLUSIVE_DEV (0/168 admissible dev points, test not
 opened) and v3 kept false accepts at 0/64 but rescued no recall
-(paraphrase/cross-lingual 0/96 → 0/96, FAIL). No runtime retriever was
+(paraphrase/cross-lingual 0/96 → 0/96, FAIL). A v4 proposer+verifier run was diagnostic only: the verifier had an oracle
+hint (true entity), proposer paraphrase/cross-lingual recall@10 was 33/96,
+and no verifier PASS is claimed. The blind-verifier follow-up (attributes
+from query/candidate text only, no oracle fields) then ran in full and
+**FAILED on recall**: paraphrase/cross-lingual recall@3 5/96 → 0/96 and
+conflict 6/8, while false accepts fell to 0/64 (semantic-only ablation
+48/64, so the blind verifier did reduce false accepts). No runtime retriever was
 changed or enabled by these experiments. See
-[Observer retrieval experiment](research/OBSERVER_RETRIEVAL_2026_12_17.en.md).
+[Observer retrieval experiment](research/OBSERVER_RETRIEVAL_2026_12_17.en.md);
+primary v4/v4-blind artifacts (runners, frozen fixtures, raw reports) are in
+[observer_retrieval_2026_12_17_artifacts](research/observer_retrieval_2026_12_17_artifacts/README.md).
 
 ### MCP precision
 

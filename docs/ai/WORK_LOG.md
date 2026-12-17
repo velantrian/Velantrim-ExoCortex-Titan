@@ -1,3 +1,21 @@
+## 2026-12-17 — PR #558 review HOLD addressed: bases, ablation labels, primary artifacts
+
+Independent review (Cue) of PR #558 at reviewed head `7eda3b0241e0099471aed39c7059670ac07d3e5c` on base `main@88b80a9a29fac71bec956e052529a80d7e5c2039`: 7/7 check-runs SUCCESS on that exact head, but overall PR status pending — aggregate `Titan aggregate merge evidence` reports "pull request is Draft", so no aggregate success is claimed for a draft head. This follow-up separates the early v1–v3 base (`d4007f85…`) from the v4/v4-blind PR base (`88b80a9a…`) in EN/RU, labels the ablation explicitly (semantic-only without verifier 48/64; with blind verifier 0/64), and adds the primary artifacts under `research/observer_retrieval_2026_12_17_artifacts/` (experiment IDs `OBSERVER-RETRIEVAL-04-VERIFIER` / `OBSERVER-RETRIEVAL-04-BLIND-VERIFIER`, runners, fixture generators, frozen fixtures + manifest SHAs, thresholds, encoder lock, raw `REPORT.md`/`REPORT.json`, frozen params, test rows; encoder files not vendored, SHA-verified download required). Exact-head CI and aggregate state for the new head are recorded on the PR, not claimed here. No runtime/DEF-08/11/HOLD change. Documentation impact: `GITHUB_ONLY`.
+
+## 2026-12-17 — Observer v4-blind: FAIL (recall), safety held, no runtime change
+
+Base `main@88b80a9a29fac71bec956e052529a80d7e5c2039`. Documentation-only EN/RU record: blind verifier (texts only, no oracle fields) ran in full on new frozen fixtures dev 108 / test 216; dev froze A `min_kw=3`, B `tau=0.88`. Test paraphrase/cross-lingual recall@3 5/96 → 0/96 FAIL, conflict 6/8 FAIL, unknown false accepts 56/64 → 0/64 (semantic-only ablation 48/64), exact 48/48. No runtime/DEF-08/11/HOLD change. Documentation impact: `GITHUB_ONLY`.
+
+## 2026-12-17 — Observer v4 diagnostic: oracle verifier, no PASS claimed
+
+Base `main@88b80a9a29fac71bec956e052529a80d7e5c2039`. Documentation-only EN/RU record: v4 semantic
+proposer + attribute verifier ran as a diagnostic after a pre-run audit
+found the verifier received true entity (oracle). Test proposer
+paraphrase/cross-lingual recall@10 33/96, semantic-only unknown false
+accepts 64/64, oracle-B recall@3 33/96 and false 0/64 (oracle, not
+evidence). Blind verifier NOT tested, no runtime/DEF-08/11/HOLD change.
+Documentation impact: `GITHUB_ONLY`.
+
 ## 2026-12-17 — Observer retrieval offline experiment: FAIL, no runtime change
 
 Base `main@d4007f8573479287ffd97b996ccb1dd01622ddcb`. Documentation-only

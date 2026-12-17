@@ -167,9 +167,19 @@ extras/configuration и деградируют к более узким путя
 по замороженному правилу нуля роста. Safety-first продолжения тоже не
 прошли: v2 — INCONCLUSIVE_DEV (допустимых dev-точек 0/168, test не
 открывался), v3 удержал false accepts 0/64, но recall не спас
-(paraphrase/cross-lingual 0/96 → 0/96, FAIL). Runtime retriever этими
+(paraphrase/cross-lingual 0/96 → 0/96, FAIL). Запуск v4 proposer+verifier — только диагностика: у verifier была
+oracle-подсказка (истинный entity), proposer paraphrase/cross-lingual
+recall@10 — 33/96, PASS verifier не заявляется. Затем blind-verifier
+продолжение (атрибуты только из текстов запроса/кандидата, без oracle)
+запущено целиком и **FAILED по recall**: paraphrase/cross-lingual
+recall@3 5/96 → 0/96, conflict 6/8, при этом false accepts упали до 0/64
+(semantic-only ablation 48/64 — blind verifier false действительно
+снизил). Runtime retriever этими
 экспериментами не изменялся и не включался. См.
-[эксперимент Observer retrieval](research/OBSERVER_RETRIEVAL_2026_12_17.ru.md).
+[эксперимент Observer retrieval](research/OBSERVER_RETRIEVAL_2026_12_17.ru.md);
+первичные артефакты v4/v4-blind (runner, замороженные fixtures, сырые
+отчёты) — в
+[observer_retrieval_2026_12_17_artifacts](research/observer_retrieval_2026_12_17_artifacts/README.md).
 
 ### MCP precision
 
