@@ -2219,20 +2219,15 @@ class SQLiteGraphStore(GraphStore):
     # ── get_fact ────────────────────────────────────────────────────────────
 
     def get_fact(self, fact_id: str) -> dict | None:
-        cached = self._l0_get(fact_id)
-        if cached is not None:
-            return copy.deepcopy(cached)
-        with self._db() as conn:
-            row = conn.execute(
-                "SELECT * FROM facts WHERE fact_id = ?", (fact_id,)
-            ).fetchone()
-            if row:
-                result = dict(row)
-                result["metadata"] = json.loads(result["metadata"])
-                result["history"]  = json.loads(result.get("history") or "[]")
-                self._l0_put(fact_id, result)
-                return copy.deepcopy(result)
-        return None
+        # SQLite is authoritative for point reads: another Store/process can
+        # erase or update this fact without invalidating this instance's L0.
+        # Keep L0 warm for internal consumers, but validate every returned row.
+        result = self._get_fact_durable(fact_id)
+        if result is None:
+            self._l0_del(fact_id)
+            return None
+        self._l0_put(fact_id, result)
+        return copy.deepcopy(result)
 
     def _get_fact_durable(self, fact_id: str) -> dict | None:
         """
@@ -2240,21 +2235,19 @@ class SQLiteGraphStore(GraphStore):
 
         SECURITY (review finding on PR #6): store_fact()'s no-op upsert path
         publishes a fresh `updated_at` to L0 without touching the durable SQL
-        row (see the no-op branch below) — an idempotent POST /facts can leave
-        L0 pointing at a timestamp the DB row doesn't have. Any decision that
-        has security consequences (validate_and_promote's TruthGate snapshot
-        and CAS token) must read L1 directly, never L0, or it can act on a
-        divergent value. Ordinary reads (get_fact) still prefer L0 for speed —
-        only the validation boundary needs this stronger guarantee.
+        row (see the no-op branch below), so L0 can diverge from its DB row.
+        Any decision with security consequences (validate_and_promote's
+        TruthGate snapshot and CAS token) must read L1 directly, never L0.
 
-        Deliberately does NOT publish the result to L0 (review finding on
-        PR #6): this snapshot is taken before the CAS-guarded write, so if
-        that write later loses the race, caching here would leave L0
-        holding a now-stale pre-race row for every other reader in this
-        process until the next real write or eviction. The only caller
-        (validate_and_promote) always re-reads durably on every call, so it
-        gets no benefit from populating this cache and shouldn't poison it
-        for everyone else.
+        Instance-local L0 also cannot observe erasures or writes performed by
+        another Store/process; point and batch lookup paths must validate
+        against L1 before returning a row.
+
+        Deliberately does NOT publish the result to L0 here. Callers may
+        publish a durable snapshot only after applying their own read/write
+        rules. In particular, a CAS-bound writer must not cache a snapshot
+        taken before its write: if the write loses a race, the cached row can
+        become stale.
         """
         with self._db() as conn:
             row = conn.execute(
@@ -2623,28 +2616,32 @@ class SQLiteGraphStore(GraphStore):
         """
         if not fact_ids:
             return []
-        # Проверяем L0-кэш сначала — избегаем SQL для горячих фактов
+        # SQLite is authoritative: a cached row may have been erased or
+        # restricted by another Store/process without local invalidation.
+        # Stay below SQLite's traditional 999 bind-variable limit; retrieval
+        # can request up to 1,000 IDs when NGram filtering is unavailable.
+        chunk_size = 900
         result = []
-        miss_ids = []
-        for fid in fact_ids:
-            cached = self._l0_get(fid)
-            if cached is not None:
-                result.append(copy.deepcopy(cached))
-            else:
-                miss_ids.append(fid)
-        if miss_ids:
-            placeholders = ",".join("?" * len(miss_ids))
-            with self._db() as conn:
+        found_ids = set()
+        with self._db() as conn:
+            for start in range(0, len(fact_ids), chunk_size):
+                batch_ids = fact_ids[start : start + chunk_size]
+                placeholders = ",".join("?" * len(batch_ids))
                 rows = conn.execute(
                     f"SELECT * FROM facts WHERE fact_id IN ({placeholders})",
-                    miss_ids,
+                    batch_ids,
                 ).fetchall()
                 for row in rows:
                     r = dict(row)
+                    if r["fact_id"] in found_ids:
+                        continue
                     r["metadata"] = json.loads(r["metadata"])
                     r["history"]  = json.loads(r.get("history") or "[]")
+                    found_ids.add(r["fact_id"])
                     self._l0_put(r["fact_id"], r)
                     result.append(copy.deepcopy(r))
+        for fid in set(fact_ids) - found_ids:
+            self._l0_del(fid)
         # GDPR Art. 18: restricted facts are excluded from recall / answers.
         return [f for f in result if not (f.get("metadata") or {}).get("restricted")]
 
