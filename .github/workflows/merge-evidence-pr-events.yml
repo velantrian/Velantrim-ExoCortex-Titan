@@ -34,4 +34,5 @@ jobs:
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_ACTION: ${{ github.event.action }}
-        run: echo "PR #${PR_NUMBER} ${PR_ACTION}; Aggregate merge evidence re-evaluates via workflow_run."
+        run: |
+          echo "PR #${PR_NUMBER} ${PR_ACTION}; Aggregate merge evidence re-evaluates via workflow_run."
