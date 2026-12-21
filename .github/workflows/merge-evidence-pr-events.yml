@@ -1,0 +1,38 @@
+name: Merge evidence PR events
+
+# Unprivileged relay for PR metadata and head changes.
+#
+# GitHub blocks `pull_request_target` by default in public repositories since
+# 2026-12-02, so the aggregate gate no longer listens to PR events directly.
+# This workflow runs under `pull_request` with no token permissions and no
+# secrets, executes no repository code, and exists only so that its completion
+# triggers the trusted `Aggregate merge evidence` gate through `workflow_run`.
+# The gate re-reads every PR fact from the GitHub API and never trusts this run.
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
+      - converted_to_draft
+      - edited
+
+permissions: {}
+
+concurrency:
+  group: merge-evidence-pr-events-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Signal the trusted aggregate gate
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_ACTION: ${{ github.event.action }}
+        run: |
+          echo "PR #${PR_NUMBER} ${PR_ACTION}; Aggregate merge evidence re-evaluates via workflow_run."

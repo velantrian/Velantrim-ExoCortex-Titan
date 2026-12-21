@@ -14,10 +14,18 @@ context with an up-to-date branch.
 ## Trusted execution model
 
 `.github/workflows/merge-evidence-gate.yml` executes the evaluator from the trusted default
-branch. It is triggered by PR metadata/head changes, completion of primary workflows and
-pushes to `main` that may make open PR bases stale.
+branch. It runs on `workflow_run` (completion of the primary workflows and of the PR-event
+relay) and on pushes to `main` that may make open PR bases stale.
 
-It does not check out or execute untrusted PR-head code under `pull_request_target`.
+PR metadata/head changes (opened, reopened, synchronize, ready/draft, edited) reach the gate
+through `.github/workflows/merge-evidence-pr-events.yml`, an unprivileged `pull_request`
+relay with `permissions: {}` that executes no repository code. The gate never trusts the
+relay run itself; it re-reads every PR fact from the GitHub API.
+
+The gate no longer uses `pull_request_target`: GitHub blocks that trigger by default in
+public repositories since 2026-12-02, which made every PR-event run fail at startup.
+`workflow_run` resolves PR numbers only for same-repository PRs, so a fork PR receives no
+aggregate status and cannot satisfy the required context.
 
 ## Required workflow classification
 
