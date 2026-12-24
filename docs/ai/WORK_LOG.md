@@ -1,3 +1,27 @@
+## 2026-12-24 — PR #560: action-pin policy tests synchronized with Dependabot bump
+
+Dependabot PR #560 bumped `astral-sh/setup-uv` v10.4.0 → v10.4.2
+(`36300bab3f61b84e19f32b6bd26b7897f3c7e951`) and `github/codeql-action`
+v4.39.5 → v4.39.7 (`536ab0cf61cdc964bbc218ac93b5274e7c297b2c`) in the
+workflows, but the exact-pin policy tests still asserted the previous SHAs,
+so the PR broke itself (`lint-and-test` 1 failed / 665 passed, coverage
+2 failed / 5231 passed on the Dependabot head).
+
+Fix on the PR branch only (no merge): `tests/test_codeql_policy.py`
+`ACTION_SHA` and `tests/test_dependency_audit_ci.py` setup-uv assertion
+updated to the adopted pins, and `docs/operations/github-actions-pins.md`
+synchronized (setup-uv v10.4.2, codeql-action v4.39.7). Policy tests were
+not weakened; they still assert exact immutable SHAs.
+
+CI on fix head `7ed1f3c184a39a206ce164e88ca5f78f05788b17`:
+`lint-and-test` success, `Coverage ratchet (core ≥74%)` success,
+CodeQL / Analyze Python success, Reproducible Titan wheel success,
+Deterministic lock SBOM success, signal success.
+`Dependency vulnerability audit` failed (14s, 2 annotations); it was green
+on `main@00cce028` on 2026-12-21 and is not caused by the policy-test SHA
+synchronization — root cause (new advisory vs setup-uv bump) not yet
+diagnosed, left for a separate decision. Merge remains Velan's decision.
+
 ## 2026-12-17 — Entity binding + cross RU↔EN frozen PASS; autobiography layer design/prototype (offline synthetic, no runtime change)
 
 Base `main@80e42192948c88cd4131e8d5a3350dc47ad3585c` (merge of PR #558).
