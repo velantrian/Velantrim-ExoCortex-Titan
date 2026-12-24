@@ -12,9 +12,9 @@ This inventory reflects every third-party action reference found under `.github/
 | `actions/setup-python` | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` | v7.1.0 | CI, ARM03 contracts, CAS contention, Continuity contracts, Pages, Stage 9, Stage 10 |
 | `actions/upload-artifact` | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` | v7.0.2 | CI, CAS contention, Docker evidence |
 | `astral-sh/setup-uv` | `ae62891fec2bb8e7d6c99fc78c9fec3a63790f8d` | v10.0.0 | `.github/actions/sync-python-deps` |
-| `astral-sh/setup-uv` | `1db35dd8eee11c5894872e0b383ae6c406cf738d` | v10.4.0 | CI dependency-audit and reproducible-wheel jobs |
-| `github/codeql-action/init` | `915412ff23e8b7659517e607487dbeae018f2934` | v4.39.5 | CodeQL |
-| `github/codeql-action/analyze` | `915412ff23e8b7659517e607487dbeae018f2934` | v4.39.5 | CodeQL |
+| `astral-sh/setup-uv` | `36300bab3f61b84e19f32b6bd26b7897f3c7e951` | v10.4.2 | CI dependency-audit and reproducible-wheel jobs |
+| `github/codeql-action/init` | `536ab0cf61cdc964bbc218ac93b5274e7c297b2c` | v4.39.7 | CodeQL |
+| `github/codeql-action/analyze` | `536ab0cf61cdc964bbc218ac93b5274e7c297b2c` | v4.39.7 | CodeQL |
 | `JamesIves/github-pages-deploy-action` | `fa24774553152dd7873cd16ebd8d959b010c5445` | v4 | Pages |
 
 `actions/cache` is not listed: the frozen-uv CI path removed the previous pip cache steps. Repository-local composite actions under `.github/actions/**` are referenced by path and are not third-party action pins.
